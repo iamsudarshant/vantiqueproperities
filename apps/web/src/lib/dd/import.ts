@@ -193,14 +193,14 @@ export async function importVerification(opts: { dir?: string } = {}): Promise<O
         const ps = [fp, pathPrefixLike(`${fp}.`), pathPrefixLike(`${fp}[`)];
         if (ck.verdict === "confirmed") {
           await c.query(
-            `UPDATE extracted_fields SET verification_status = 'verified', verified_at = UTC_TIMESTAMP(), note = CONCAT_WS('; ', note, ?)
+            `UPDATE extracted_fields SET verification_status = 'verified', verified_at = UTC_TIMESTAMP(), note = CONCAT_WS('; ', note, CAST(? AS text))
               WHERE extraction_id = ? AND ${exact} AND verification_status IN ('unverified','manual_review')`,
             [note, baseId, ...ps],
           );
           sum.confirmed++;
         } else if (ck.verdict === "not_present" || ck.verdict === "corrected") {
           await c.query(
-            `UPDATE extracted_fields SET verification_status = 'rejected', verified_at = UTC_TIMESTAMP(), note = CONCAT_WS('; ', note, ?)
+            `UPDATE extracted_fields SET verification_status = 'rejected', verified_at = UTC_TIMESTAMP(), note = CONCAT_WS('; ', note, CAST(? AS text))
               WHERE extraction_id = ? AND ${exact}`, [note, baseId, ...ps],
           );
           sum.rejected++;
@@ -209,7 +209,7 @@ export async function importVerification(opts: { dir?: string } = {}): Promise<O
           if (ck.observed != null) added.push(verifierRow(fp, ck, note));
         } else if (ck.verdict === "unreadable") {
           await c.query(
-            `UPDATE extracted_fields SET verification_status = 'manual_review', note = CONCAT_WS('; ', note, ?)
+            `UPDATE extracted_fields SET verification_status = 'manual_review', note = CONCAT_WS('; ', note, CAST(? AS text))
               WHERE extraction_id = ? AND ${exact} AND verification_status = 'unverified'`, [note, baseId, ...ps],
           );
           sum.unreadable++;

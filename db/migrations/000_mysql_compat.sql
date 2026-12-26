@@ -110,6 +110,12 @@ CREATE OR REPLACE FUNCTION "if"(boolean, anycompatible, anycompatible) RETURNS a
   LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT CASE WHEN $1 THEN $2 ELSE $3 END $$;
 CREATE OR REPLACE FUNCTION "if"(bigint, anycompatible, anycompatible) RETURNS anycompatible
   LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT CASE WHEN $1 <> 0 THEN $2 ELSE $3 END $$;
+-- Text condition (also what an untyped `IF(?, …)` parameter resolves to): MySQL reads the leading number, so
+-- '1' / '2.5' are true and '0', '', 'abc' and NULL are false.
+CREATE OR REPLACE FUNCTION "if"(text, anycompatible, anycompatible) RETURNS anycompatible
+  LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT CASE WHEN COALESCE(CAST(substring($1 FROM '^\s*([-+]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][-+]?[0-9]+)?)') AS double precision), 0) <> 0
+              THEN $2 ELSE $3 END $$;
 
 CREATE OR REPLACE FUNCTION ifnull(anycompatible, anycompatible) RETURNS anycompatible
   LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT COALESCE($1, $2) $$;

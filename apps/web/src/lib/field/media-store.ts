@@ -419,7 +419,7 @@ export async function setCover(projectId: number, mediaId: number, userId: numbe
   if (!m || m.kind !== "image") throw new Error("Only a photo can be the cover.");
   if (!Number(m.is_public)) throw new Error("Give this photo display rights first: hidden photos cannot be the cover.");
   await pool().query(
-    "UPDATE media_assets m JOIN project_media pm ON pm.media_id = m.id SET m.is_primary = (m.id = ?) WHERE pm.project_id = ? AND m.kind = 'image'",
+    "UPDATE media_assets m SET is_primary = CASE WHEN m.id = ? THEN 1 ELSE 0 END FROM project_media pm WHERE pm.media_id = m.id AND pm.project_id = ? AND m.kind = 'image'",
     [mediaId, projectId],
   );
   await pool().query("UPDATE media_assets SET display_approved = 1, review_status = 'approved', reviewed_by = ?, reviewed_at = UTC_TIMESTAMP() WHERE id = ?", [userId, mediaId]);

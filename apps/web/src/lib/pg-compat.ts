@@ -383,7 +383,10 @@ export function translate(sql: string, rawValues: unknown = []): Translated {
     } else {
       const ph = addParam(v);
       // untyped parameter in "? IS [NOT] NULL" — give it a type PostgreSQL can resolve
-      text += /^\s+IS\s+(NOT\s+)?NULL\b/i.test(s.slice(i + 1)) ? `CAST(${ph} AS text)` : ph;
+      // and in "? - INTERVAL n UNIT" (MySQL date arithmetic on a date string; PostgreSQL would read it as an interval)
+      const rest = s.slice(i + 1);
+      text += /^\s+IS\s+(NOT\s+)?NULL\b/i.test(rest) ? `CAST(${ph} AS text)`
+        : /^\s*[-+]\s*\(CAST\([^()]* AS numeric\) \* INTERVAL\b/i.test(rest) ? `CAST(${ph} AS timestamp)` : ph;
     }
   }
   if (upsertSet === undefined && vi < values.length) {
@@ -601,9 +604,8 @@ export function createPool(url: string, options: CreatePoolOptions = {}): Pool {
     statement_timeout: options.statementTimeoutMs ?? 30000,
     idleTimeoutMillis: 30000,
     application_name: "vpapp",
-  });
-  pool.on("connect", (c) => {
-    c.query("SET TIME ZONE 'UTC'").catch(() => {});
+    // UTC for every session, set at connection start (no extra query racing the first statement).
+    options: "-c TimeZone=UTC",
   });
   // A dropped idle connection must not crash the process.
   pool.on("error", (e) => console.error("[db] idle client error:", e.message));
@@ -639,9 +641,13 @@ export function createPool(url: string, options: CreatePoolOptions = {}): Pool {
   };
 }
 
-/** A single connection (mysql2 createConnection). Same API as a pool connection. */
+/**
+ * A single connection (mysql2 createConnection). Same API as a pool connection.
+ * The pool allows a second client only for the one-time schema lookup (INSERTs need it for insertId / upserts);
+ * with a limit of 1 that lookup would wait forever for the checked-out connection.
+ */
 export async function createConnection(url: string, options: CreatePoolOptions = {}): Promise<PoolConnection & { pool: Pool }> {
-  const p = createPool(url, { ...options, connectionLimit: 1 });
+  const p = createPool(url, { ...options, connectionLimit: 2 });
   const c = await p.getConnection();
   return { ...c, pool: p, end: async () => { c.release(); await p.end(); } };
 }

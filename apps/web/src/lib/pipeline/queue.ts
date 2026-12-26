@@ -146,7 +146,7 @@ export async function requeue(phase: number, statuses: readonly JobStatus[] = ["
   );
   if (r.affectedRows) {
     await pool().query(
-      "UPDATE pipeline_batches b SET b.status = 'running' WHERE b.phase = ? AND b.status = 'done' AND EXISTS (SELECT 1 FROM pipeline_jobs j WHERE j.batch_id = b.id AND j.status = 'queued')",
+      "UPDATE pipeline_batches b SET status = 'running' WHERE b.phase = ? AND b.status = 'done' AND EXISTS (SELECT 1 FROM pipeline_jobs j WHERE j.batch_id = b.id AND j.status = 'queued')",
       [phase],
     );
   }

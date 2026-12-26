@@ -77,7 +77,7 @@ export async function ensurePrimary(projectId: number): Promise<number | null> {
   const pick = choosePrimary(assets);
   if (!pick) return null;
   const ids = assets.map((a) => a.id);
-  await pool().query("UPDATE media_assets SET is_primary = (id = ?) WHERE id IN (?)", [pick.id, ids]);
+  await pool().query("UPDATE media_assets SET is_primary = CASE WHEN id = ? THEN 1 ELSE 0 END WHERE id IN (?)", [pick.id, ids]);
   return pick.id;
 }
 

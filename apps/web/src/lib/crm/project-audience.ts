@@ -48,7 +48,7 @@ export async function projectAudience(actor: CrmActor, projectId: number, recent
       [projectId, ...s.params],
     ),
     query<{ month: number; last30: number; spam: number }>(
-      `SELECT COALESCE(SUM(e.created_at >= ?), 0) month, COALESCE(SUM(e.created_at >= UTC_TIMESTAMP() - INTERVAL 30 DAY), 0) last30,
+      `SELECT COALESCE(SUM(e.created_at >= ?), 0) AS month, COALESCE(SUM(e.created_at >= UTC_TIMESTAMP() - INTERVAL 30 DAY), 0) last30,
               COALESCE(SUM(e.status = 'spam'), 0) spam
          FROM enquiries e WHERE e.project_id = ? AND ${s.sql}`,
       [monthStart, projectId, ...s.params],

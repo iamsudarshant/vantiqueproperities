@@ -216,5 +216,5 @@ describe.skipIf(!TEST_URL)("Agent Q quality + profile (integration)", () => {
     expect(a1.projects).toBe(2);
     expect(readFileSync(a1.file, "utf8")).toBe(readFileSync(a2.file, "utf8"));
     expect(readFileSync(a1.file, "utf8").split("\r\n")[0]).toContain("auditor_verdict");
-  });
+  }, 180_000); // four tsx child processes
 });

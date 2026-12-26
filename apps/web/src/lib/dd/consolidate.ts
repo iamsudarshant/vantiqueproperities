@@ -91,9 +91,10 @@ export async function writeDiscrepancies(projects: Consolidated[], shared: Map<s
       }
       for (const v of c.values) {
         await pool().query(
-          `UPDATE extracted_fields ef JOIN file_extractions e ON e.id = ef.extraction_id
-              SET ef.verification_status = 'conflict', ef.note = CONCAT_WS('; ', ef.note, 'differs between captures of the same registration')
-            WHERE ef.file_id = ? AND ef.field_path = ? AND e.engine <> 'claude-verifier' AND ef.verification_status IN ('unverified','manual_review')`,
+          `UPDATE extracted_fields ef
+              SET verification_status = 'conflict', note = CONCAT_WS('; ', ef.note, 'differs between captures of the same registration')
+             FROM file_extractions e
+            WHERE e.id = ef.extraction_id AND ef.file_id = ? AND ef.field_path = ? AND e.engine <> 'claude-verifier' AND ef.verification_status IN ('unverified','manual_review')`,
           [v.fileId, c.field],
         );
       }

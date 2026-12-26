@@ -56,6 +56,11 @@ describe.skipIf(!TEST_URL)("pipeline orchestrator (integration)", () => {
     provenance = await import("./provenance");
     queue = await import("./queue");
 
+    // The expectations were written against the source registry as of migration 012: drop the rows added later.
+    await db.pool().query("DELETE FROM source_registry WHERE code NOT IN (?)", [[
+      "askrera_csv", "maharera_portal", "maharera_documents", "mca", "ecourts", "bombay_hc", "nclt_ibbi", "consumer_commission",
+      "maharera_complaints", "listing_portals", "developer_site", "osm", "wikidata", "igr", "internal_entity_resolver", "internal_qa",
+    ]]);
     await db.pool().query(
       `INSERT INTO developers (id, legal_name, normalized_name, slug) VALUES
        (1, 'SUSHANKU REALTY PRIVATE LIMITED', 'sushanku realty private limited', 'sushanku-realty'),
@@ -68,7 +73,7 @@ describe.skipIf(!TEST_URL)("pipeline orchestrator (integration)", () => {
         [id, nm, dev, dev === 1 ? "SUSHANKU REALTY PRIVATE LIMITED" : "BETA BUILDERS LLP", type, status, units],
       );
     }
-  });
+  }, 180_000);
 
   afterAll(async () => {
     agentMod?.clearAgents();

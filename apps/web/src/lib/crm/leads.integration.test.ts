@@ -1,6 +1,6 @@
 /**
  * CRM integration tests against a real test database (runs only with TEST_DATABASE_URL; the database name must end
- * with _test and is DROPPED and recreated, then migrated up to 032_crm.sql):
+ * with _test; it is emptied and every migration is applied):
  *  - a public createEnquiry creates or links a buyer (dedupe by phone) and writes stage history + audit;
  *  - an agent cannot read or move another agent's lead (reported as "not found");
  *  - a move with a stale expectedFrom is rejected, and of two concurrent moves from the same stage only one wins;

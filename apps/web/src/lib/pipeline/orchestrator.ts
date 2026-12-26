@@ -236,7 +236,7 @@ async function runJob(job: JobRow, agent: PipelineAgent, fetcher: PipelineFetche
     else if (status === "done" || status === "partial" || status === "not_found") {
       const conn = await pool().getConnection();
       try {
-        await conn.query("SET time_zone = '+00:00'");
+        // Sessions already run in UTC (pg-compat sets TimeZone=UTC on connect).
         await conn.beginTransaction();
         persist = agent.persist ? { tables: await agent.persist(handoff, task, conn) } : await persistHandOff(conn, handoff, task);
         await conn.commit();

@@ -140,7 +140,11 @@ let portalListedOk: boolean | null = null;
 async function cacheSupportsPortalListed(): Promise<boolean> {
   if (portalListedOk == null) {
     const [r] = await query<{ t: string }>(
-      "SELECT COLUMN_TYPE t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'project_public_price' AND COLUMN_NAME = 'basis'",
+      // ENUM columns became varchar + CHECK on PostgreSQL: read the allowed values from the CHECK definition.
+      `SELECT COALESCE(string_agg(pg_get_constraintdef(c.oid), ' '), '') t
+         FROM pg_constraint c
+        WHERE c.conrelid = to_regclass('project_public_price') AND c.contype = 'c'
+          AND pg_get_constraintdef(c.oid) ILIKE '%basis%'`,
     );
     portalListedOk = !!r && r.t.includes("portal_listed");
   }

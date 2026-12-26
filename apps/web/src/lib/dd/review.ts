@@ -18,7 +18,7 @@ export async function setFieldStatus(fieldId: number, status: "verified" | "reje
   const cleanNote = note?.trim().slice(0, 500) || null;
   const [res] = await pool().query<ResultSetHeader>(
     `UPDATE extracted_fields SET verification_status = ?, verified_by = ?, verified_at = UTC_TIMESTAMP(),
-            note = IF(? IS NULL, note, CONCAT_WS('; ', note, ?)) WHERE id = ?`,
+            note = IF(? IS NULL, note, CONCAT_WS('; ', note, CAST(? AS text))) WHERE id = ?`,
     [status, userId, cleanNote, cleanNote ? `${status} by reviewer: ${cleanNote}` : null, fieldId],
   );
   if (!res.affectedRows) throw new Error("Field not found.");

@@ -52,7 +52,9 @@ async function columns(conn: PoolConnection, table: string): Promise<Columns> {
   const hit = columnCache.get(table);
   if (hit) return hit;
   const [rows] = await conn.query<RowDataPacket[]>(
-    "SELECT COLUMN_NAME AS c, EXTRA AS e FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?",
+    // Identity (auto-increment) and generated columns are never written.
+    `SELECT column_name AS c, CASE WHEN is_identity = 'YES' OR is_generated <> 'NEVER' THEN 'generated' ELSE '' END AS e
+       FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = ?`,
     [table],
   );
   const set = new Set(rows.filter((r) => !/GENERATED|VIRTUAL|STORED|auto_increment/i.test(String(r.e ?? ""))).map((r) => String(r.c)));

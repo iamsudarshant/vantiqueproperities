@@ -139,9 +139,10 @@ export async function scanProjects(opts: { root?: string; onStart?: (total: numb
   for (const r of withExt) await reclassify(Number(r.file_id));
   // Exact duplicates share their canonical file's classification and registration.
   await pool().query(
-    `UPDATE source_files d JOIN source_files c ON c.id = d.duplicate_of
-        SET d.classification = c.classification, d.related_rera_id = COALESCE(d.related_rera_id, c.related_rera_id)
-      WHERE d.status = 'duplicate'`,
+    `UPDATE source_files d
+        SET classification = c.classification, related_rera_id = COALESCE(d.related_rera_id, c.related_rera_id)
+       FROM source_files c
+      WHERE c.id = d.duplicate_of AND d.status = 'duplicate'`,
   );
 
   await pool().query("INSERT INTO audit_log (actor_id, action, entity_type, entity_id, diff_json) VALUES (NULL, 'dd.scan', 'source_files', ?, ?)", [

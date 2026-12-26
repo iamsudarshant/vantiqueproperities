@@ -237,7 +237,7 @@ export async function planPhase(opts: PlanOptions): Promise<PlanResult> {
     const conn = await pool().getConnection();
     try {
       await conn.beginTransaction();
-      const [[mx]] = await conn.query<RowDataPacket[]>("SELECT COALESCE(MAX(batch_no), 0) AS m FROM pipeline_batches WHERE phase = ? FOR UPDATE", [opts.phase]);
+      const [[mx]] = await conn.query<RowDataPacket[]>("SELECT COALESCE(MAX(batch_no), 0) AS m FROM (SELECT batch_no FROM pipeline_batches WHERE phase = ? FOR UPDATE) b", [opts.phase]);
       const batchNo = Number(mx.m) + 1;
       const planStats = {
         plan: {

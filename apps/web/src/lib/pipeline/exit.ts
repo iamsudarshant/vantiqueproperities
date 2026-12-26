@@ -79,7 +79,7 @@ export async function evaluateExit(phase: number): Promise<ExitResult> {
       const fill = await coreFillRate(ids.map((r) => r.entity_id as string));
       criteria.push({ label: "Core MahaRERA field fill rate (pilot projects)", value: `${fmt(fill.rate)} over ${fill.projects}`, target: "≥ 95%", met: (fill.rate ?? 0) >= 0.95 });
       const [[u]] = await pool().query<RowDataPacket[]>(
-        `SELECT COALESCE(SUM(JSON_VALUE(stats_json, '$.final.unhandled_exceptions')), 0) AS n FROM pipeline_batches WHERE phase = 0`,
+        `SELECT COALESCE(SUM(CAST(JSON_VALUE(stats_json, '$.final.unhandled_exceptions') AS DECIMAL(20,0))), 0) AS n FROM pipeline_batches WHERE phase = 0`,
       );
       const unhandled = Number(u.n) + sum(rows, (r) => r.error_code === "unhandled_exception");
       criteria.push({ label: "Unhandled exceptions", value: String(unhandled), target: "0", met: unhandled === 0 });

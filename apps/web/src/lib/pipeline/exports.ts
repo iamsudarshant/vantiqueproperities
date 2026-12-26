@@ -38,7 +38,7 @@ export async function manualQueueRows(opts: { limit?: number; source?: string } 
      FROM pipeline_jobs j
      LEFT JOIN source_registry s ON s.code = j.source
      LEFT JOIN rera_registrations r ON j.entity_type = 'rera' AND r.rera_id = j.entity_id
-     LEFT JOIN developers d ON j.entity_type = 'promoter' AND d.id = j.entity_id
+     LEFT JOIN developers d ON j.entity_type = 'promoter' AND CAST(d.id AS CHAR) = j.entity_id
      WHERE j.status IN ('manual_queue','blocked_captcha','blocked_auth') ${opts.source ? "AND j.source = ?" : ""}
      ORDER BY j.phase, j.source, j.id LIMIT ?`,
     opts.source ? [opts.source, lim] : [lim],
@@ -195,7 +195,7 @@ function norm(s: string) {
 
 export async function pilotReport(): Promise<string> {
   const [[meta]] = await pool().query<RowDataPacket[]>(
-    "SELECT DATABASE() AS db, (SELECT COUNT(*) FROM rera_registrations) AS registry, (SELECT COUNT(DISTINCT entity_id) FROM pipeline_jobs WHERE phase = 0 AND entity_type = 'rera') AS projects, (SELECT COUNT(DISTINCT entity_id) FROM pipeline_jobs WHERE phase = 0 AND entity_type = 'promoter') AS promoters",
+    "SELECT current_database() AS db, (SELECT COUNT(*) FROM rera_registrations) AS registry, (SELECT COUNT(DISTINCT entity_id) FROM pipeline_jobs WHERE phase = 0 AND entity_type = 'rera') AS projects, (SELECT COUNT(DISTINCT entity_id) FROM pipeline_jobs WHERE phase = 0 AND entity_type = 'promoter') AS promoters",
   );
   const [batches] = await pool().query<RowDataPacket[]>("SELECT id, batch_no, status, stats_json, started_at, finished_at FROM pipeline_batches WHERE phase = 0 ORDER BY batch_no");
   const [sample] = await pool().query<RowDataPacket[]>(

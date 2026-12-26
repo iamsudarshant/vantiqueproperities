@@ -39,7 +39,7 @@ export type ReportData = {
 };
 
 async function tableExists(q: QueryFn, name: string): Promise<boolean> {
-  const r = await q<Row>("SELECT COUNT(*) n FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?", [name]);
+  const r = await q<Row>("SELECT COUNT(*) n FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = ?", [name]);
   return Number(r[0]?.n ?? 0) > 0;
 }
 

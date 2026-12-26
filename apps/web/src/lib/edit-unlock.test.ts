@@ -13,7 +13,7 @@ describe("safeAdminNext (where the MPIN confirmation redirects)", () => {
 
 describe("unlockValid (edit confirmation cookie)", async () => {
   process.env.AUTH_SECRET ??= "unit-test-secret-0123456789abcdef0123456789";
-  process.env.DATABASE_URL ??= "mysql://root@127.0.0.1:3306/unused_test";
+  process.env.DATABASE_URL ??= "postgres://vpapp@127.0.0.1:5433/unused_test";
   const { unlockValid, EDIT_UNLOCK_MINUTES } = await import("./edit-unlock");
   const { keyedHash } = await import("./crypto");
   const { env } = await import("./env");
