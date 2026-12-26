@@ -1,0 +1,4 @@
+# Known false positives for gitleaks (CI secret scan). Each line is a finding fingerprint: commit:file:rule:line.
+# Fake AWS key used by the log-redaction test (apps/web/src/lib/jobs/kinds.test.ts) — not a real credential.
+c760a74a2e66cd9e0f4c99f4b7372c958bbd31cb:apps/web/src/lib/jobs/kinds.test.ts:aws-access-token:70
+c760a74a2e66cd9e0f4c99f4b7372c958bbd31cb:apps/web/src/lib/jobs/kinds.test.ts:aws-access-token:75

@@ -89,7 +89,8 @@ describe.skipIf(!TEST_URL)("explore map viewport + location cascade (integration
   it("builds the Taluka → Locality → Village options from the data, each level depending on the one above", async () => {
     const { locationFacets } = await import("./projects");
     const { parseFilters } = await import("./filters");
-    expect(await locationFacets(parseFilters({}))).toEqual({ talukas: [], localities: [], villages: [] });
+    // No district: no location options (the result also carries the other filters' facet counts).
+    expect(await locationFacets(parseFilters({}))).toMatchObject({ talukas: [], localities: [], villages: [] });
     const district = await locationFacets(parseFilters({ district: "mumbai-suburban" }));
     expect(district.talukas.map((t) => [t.value, t.n])).toEqual(expect.arrayContaining([["borivali", 4], ["andheri", 1]]));
     expect(district.localities.map((l) => l.value).sort()).toEqual(["400053", "400064", "400067", "400095"]);
