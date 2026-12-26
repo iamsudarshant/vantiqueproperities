@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b2333" />
+    <meta name="color-scheme" content="light" />
+    <title>Vantique Offline</title>
+  </head>
+  <body>
+    <!-- Hidden until the PIN lock (src/lock.ts) is passed. -->
+    <div id="app" hidden>
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">V</span>
+          <div class="brand-text">
+            <div class="brand-name">Vantique Properties <span class="team-badge">Team only</span></div>
+            <div class="brand-sub" id="meta-line">Loading offline data…</div>
+          </div>
+          <button id="sync-pill" class="sync-pill" type="button" aria-describedby="sync-live">
+            <span class="dot" aria-hidden="true"></span><span id="sync-text">Offline</span>
+          </button>
+          <button id="user-btn" class="user-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+            <span class="avatar" id="user-avatar" aria-hidden="true">?</span>
+            <span class="user-meta"><span class="user-name" id="user-name">Not signed in</span><span class="user-role" id="user-role"></span></span>
+            <span class="sr-only">Account menu</span>
+          </button>
+        </div>
+        <div id="user-menu" class="menu" role="menu" aria-labelledby="user-btn" hidden></div>
+        <div id="banner" class="banner" hidden></div>
+        <div class="proj-controls" id="proj-controls">
+          <label class="search">
+            <span class="sr-only">Search projects</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+            <input id="q" type="search" placeholder="Project, developer, area, RERA ID or PIN" autocomplete="off" enterkeyhint="search" />
+          </label>
+          <div class="filters" role="group" aria-label="Filters">
+            <select id="f-district" aria-label="District"><option value="">All districts</option></select>
+            <select id="f-status" aria-label="Status"><option value="">Any status</option></select>
+            <select id="f-type" aria-label="Project type"><option value="">Any type</option></select>
+            <select id="f-sort" aria-label="Sort">
+              <option value="name">Name A–Z</option>
+              <option value="completion">Completion (soonest)</option>
+              <option value="units">Units (most)</option>
+              <option value="price">Price (lowest)</option>
+            </select>
+            <label class="chip"><input id="f-pinned" type="checkbox" /> On map only</label>
+            <button id="f-reset" class="chip ghost" type="button">Reset</button>
+          </div>
+        </div>
+      </header>
+      <p id="sync-live" class="sr-only" role="status" aria-live="polite"></p>
+
+      <main id="main">
+        <section id="view-list" class="view active" aria-label="Projects">
+          <p class="count" id="count" aria-live="polite"></p>
+          <ul id="list" class="list"></ul>
+          <div id="more" class="more" aria-hidden="true"></div>
+        </section>
+        <section id="view-map" class="view" aria-label="Map">
+          <div id="map"></div>
+        </section>
+        <section id="view-leads" class="view page" aria-label="Leads"></section>
+        <section id="view-settings" class="view page" aria-label="Settings"></section>
+      </main>
+
+      <nav class="tabs" aria-label="Views">
+        <button type="button" data-view="list" class="tab active" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span class="tab-label" data-wide="Projects">List</span>
+        </button>
+        <button type="button" data-view="map" class="tab tab-map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" /></svg><span class="tab-label">Map</span>
+        </button>
+        <button type="button" data-view="leads" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.8.7 3 2.5 3.5 5.4" /></svg><span class="tab-label">Leads</span>
+        </button>
+        <button type="button" data-view="settings" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg><span class="tab-label">Settings</span><span class="tab-dot" id="tab-dot" hidden></span>
+        </button>
+      </nav>
+
+      <div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="d-name" hidden>
+        <div class="detail-bar">
+          <button id="d-back" type="button" class="back" aria-label="Back">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <span class="detail-title">Project</span>
+          <button id="d-map" type="button" class="chip">Show on map</button>
+        </div>
+        <div id="d-body" class="detail-body" tabindex="-1"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

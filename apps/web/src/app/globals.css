@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/*
+ * Design tokens: "Warm editorial". See design-system/mmr-property-map/MASTER.md.
+ * Ivory/stone surfaces, ink-navy text, one muted brass accent. Text tokens are >= 4.5:1 on --surface,
+ * --surface-2 AND --surface-3 (checked with a script; ratios in MASTER.md). Never use raw hex in components.
+ */
+:root {
+  /* Surfaces & lines */
+  --surface: #fffdf9; /* cards, panels, inputs */
+  --surface-2: #f6f2ea; /* page background, table heads, subtle fills */
+  --surface-3: #ede7dc; /* hover fills, skeletons, neutral chips */
+  --line: #e6dfd2;
+  --line-strong: #cfc5b3;
+
+  /* Ink */
+  --ink: #1b2333; /* 15.5:1 on surface */
+  --ink-2: #4a5263; /* 7.7:1 */
+  --ink-3: #5e6573; /* 5.8:1 on surface, 5.3:1 on surface-2, 4.8:1 on surface-3. Never lighter */
+  --navy: #1b2333;
+  --navy-2: #2a3448;
+  --on-accent: #fffdf9; /* text/icons on navy, accent and solid status fills */
+
+  /* Brass accent */
+  --accent: #7e6028; /* links, focus ring, active nav: 5.8:1 / 5.2:1 / 4.8:1 */
+  --accent-strong: #6b5020; /* hover, text on --accent-soft (6.3:1) */
+  --accent-soft: #f3ebdb;
+
+  /* Confidence & feedback (text colours are AA on their -soft fill and on every surface) */
+  --verified: #2e6b3f;
+  --verified-soft: #e7f0e6;
+  --indicative: #a1520f;
+  --indicative-strong: #7e3f0b; /* text on --indicative-soft (7.1:1) */
+  --indicative-soft: #fbeedd;
+  --estimated: #4a5263;
+  --danger: #a8321f;
+  --danger-soft: #f9e6e1;
+  --info: #2f5a87;
+  --info-soft: #e7eef5;
+
+  /* Risk bands (always shown with a text label; colour is never the only signal) */
+  --risk-low: #2e6b3f;
+  --risk-low-soft: #e6f0e7;
+  --risk-moderate: #7f6410;
+  --risk-moderate-soft: #f6efd8;
+  --risk-high: #a44e14;
+  --risk-high-soft: #fbeadb;
+  --risk-very-high: #a3301e;
+  --risk-very-high-soft: #f8e3de;
+  --risk-critical: #7a1f2b;
+  --risk-critical-soft: #f3dee1;
+
+  /* Map pins (>= 3:1 against the sand basemap; each pin also has a white ring + legend text) */
+  --pin-ongoing: #12706f;
+  --pin-ongoing-soft: #e6f0ee;
+  --pin-extended: #b5651d;
+  --pin-completed: #2d5e9e;
+  --pin-other: #857f72;
+}
+
+/* Radius & elevation: literal theme values so they exist as CSS variables AND as utilities
+   (rounded-sm/md/lg/xl, shadow-1/2/3). Tailwind's shadow-xs/sm/md/lg/xl are remapped onto the same 3 levels. */
+@theme {
+  --radius-sm: 4px; /* tags, tiny chips */
+  --radius-md: 8px; /* controls: buttons, inputs, segmented items */
+  --radius-lg: 12px; /* cards, panels, tables */
+  --radius-xl: 16px; /* sheets, dialogs, map popups */
+
+  --shadow-1: 0 1px 2px rgb(27 35 51 / 0.05), 0 1px 1px rgb(27 35 51 / 0.03);
+  --shadow-2: 0 6px 16px -4px rgb(27 35 51 / 0.09), 0 2px 4px rgb(27 35 51 / 0.04);
+  --shadow-3: 0 18px 44px -10px rgb(27 35 51 / 0.2), 0 4px 12px rgb(27 35 51 / 0.06);
+  --shadow-xs: var(--shadow-1);
+  --shadow-sm: var(--shadow-2);
+  --shadow-md: var(--shadow-2);
+  --shadow-lg: var(--shadow-3);
+  --shadow-xl: var(--shadow-3);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-on-accent: var(--on-accent);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-verified: var(--verified);
+  --color-verified-soft: var(--verified-soft);
+  --color-indicative: var(--indicative);
+  --color-indicative-strong: var(--indicative-strong);
+  --color-indicative-soft: var(--indicative-soft);
+  --color-estimated: var(--estimated);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-risk-low: var(--risk-low);
+  --color-risk-low-soft: var(--risk-low-soft);
+  --color-risk-moderate: var(--risk-moderate);
+  --color-risk-moderate-soft: var(--risk-moderate-soft);
+  --color-risk-high: var(--risk-high);
+  --color-risk-high-soft: var(--risk-high-soft);
+  --color-risk-very-high: var(--risk-very-high);
+  --color-risk-very-high-soft: var(--risk-very-high-soft);
+  --color-risk-critical: var(--risk-critical);
+  --color-risk-critical-soft: var(--risk-critical-soft);
+  --color-pin-ongoing: var(--pin-ongoing);
+  --color-pin-ongoing-soft: var(--pin-ongoing-soft);
+  --color-pin-extended: var(--pin-extended);
+  --color-pin-completed: var(--pin-completed);
+  --color-pin-other: var(--pin-other);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), "Iowan Old Style", Georgia, ui-serif, serif;
+}
+
+html,
+body {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial headings: h1-h3 use the display serif by default; small headings (eyebrows, table/card labels)
+   stay in Inter for legibility. Utilities (font-sans / font-display) still win because base is a lower layer. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+    font-variant-numeric: lining-nums; /* Playfair defaults to old-style figures; data needs lining */
+  }
+  :is(h1, h2, h3):is(.text-xs, .text-sm, .text-base, .font-mono, .sr-only) {
+    font-family: var(--font-sans);
+    letter-spacing: normal;
+  }
+  .font-display {
+    font-variant-numeric: lining-nums;
+  }
+  table,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tailwind 4 preflight resets the cursor on buttons; restore it for anything interactive. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary,
+select,
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  cursor: pointer;
+}
+
+/* Touch: ≥44px hit area on coarse pointers (phones/tablets) without changing desktop density. */
+@media (pointer: coarse) {
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Mobile: 16px form text prevents iOS auto-zoom on focus. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Skip link — first focusable element; visible only when focused. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  border-radius: var(--radius-md);
+  background: var(--navy);
+  color: var(--on-accent);
+  padding: 8px 12px;
+  font-weight: 600;
+  transition: top 150ms ease-out;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Long IDs/URLs wrap instead of overflowing. */
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Map popups: ivory card, serif title, brass rule, soft warm shadow. */
+.maplibregl-popup-content { border-radius: var(--radius-lg); padding: 12px 14px; background: var(--surface); box-shadow: var(--shadow-3); font-family: var(--font-sans); color: var(--ink-2); }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip, .maplibregl-popup-anchor-top-left .maplibregl-popup-tip, .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--surface); }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--surface); }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--surface); }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--surface); }
+.vp-popup { display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); }
+.vp-popup-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.vp-popup-title:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.vp-popup-sub { color: var(--ink-2); }
+.vp-popup-row { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.vp-popup-link { margin-top: 4px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Accessibility: links in the map attribution are underlined, not colour-only. */
+.maplibregl-ctrl-attrib a { text-decoration: underline; }
+
+/* Map popup card (project preview) */
+.vp-card-popup .maplibregl-popup-content { padding: 0; overflow: hidden; border-radius: var(--radius-xl); width: min(300px, calc(100vw - 32px)); box-shadow: var(--shadow-3); }
+.vp-card-popup .maplibregl-popup-close-button { width: 44px; height: 44px; z-index: 2; top: 2px; right: 2px; border-radius: 9999px; background: radial-gradient(circle, var(--surface) 0 15px, rgb(27 35 51 / 0.16) 15.5px 16.5px, transparent 17px); color: var(--ink); font-size: 18px; line-height: 1; }
+.vp-card-popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.vp-card-hero { height: 92px; display: grid; place-items: center; background: radial-gradient(120% 140% at 0% 0%, var(--navy-2) 0%, var(--navy) 60%); border-bottom: 2px solid var(--accent); }
+.vp-card-mono { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 9999px; background: var(--surface); color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: 19px; box-shadow: 0 0 0 3px rgb(255 253 249 / 0.25), var(--shadow-2); }
+.vp-card-body { display: grid; gap: 4px; padding: 14px 16px; font-size: 12px; color: var(--ink-2); }
+.vp-card-title { font-family: var(--font-display); font-variant-numeric: lining-nums; font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.22; letter-spacing: -0.005em; }
+.vp-card-title:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.vp-card-dev { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+.vp-card-price { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--accent); width: fit-content; font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.vp-card-price-src { margin-top: -2px; font-size: 11px; color: var(--ink-3); }
+.vp-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.vp-card-chip { display: inline-block; border: 1px solid var(--line-strong); border-radius: 9999px; padding: 0 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); background: var(--surface-2); }
+.vp-card-loc { font-size: 11px; color: var(--ink-3); }
+.vp-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.vp-card-btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; border-radius: var(--radius-md); border: 1px solid var(--line-strong); font-weight: 600; font-size: 13px; color: var(--ink); background: var(--surface); transition: background-color 150ms, border-color 150ms; }
+.vp-card-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+.vp-card-btn-primary { background: var(--navy); border-color: var(--navy); color: var(--on-accent); }
+.vp-card-btn-primary:hover { background: var(--navy-2); border-color: var(--navy-2); }
+.vp-card-ext { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 11px; color: var(--ink-3); }
+.vp-card-ext a { color: var(--accent); text-decoration: underline; }
+.vp-card-mono img, .vp-stack-badge img { width: 80%; height: 80%; object-fit: contain; }
+/* White-on-transparent developer logos (made for dark headers) are invisible on white: navy disc instead. */
+.vp-card-mono.is-light, .vp-stack-badge.is-light { background: var(--navy); }
+.vp-card-hero-img { position: relative; height: 132px; display: block; background: var(--surface-3); border-bottom: 2px solid var(--accent); }
+.vp-card-hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vp-card-credit { position: absolute; left: 6px; bottom: 6px; max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: var(--radius-sm); background: rgb(27 35 51 / 0.72); padding: 1px 6px; font-size: 10px; color: var(--on-accent); }
+.vp-card a:focus-visible, .vp-card button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vp-card-btn { min-height: 44px; }
+
+/* Stacked projects (several projects on one map spot): list inside the card popup. */
+.vp-stack { display: grid; gap: 0; color: var(--ink-2); font-size: 12px; overflow-x: hidden; }
+.vp-stack-head { margin: 0; padding: 14px 48px 10px 16px; font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); }
+.vp-stack-list { margin: 0; padding: 4px 0; list-style: none; max-height: min(320px, 50vh); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.vp-stack-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 2px 8px 2px 4px; }
+.vp-stack-row + .vp-stack-row { border-top: 1px solid var(--line); }
+.vp-stack-item { display: flex; min-width: 0; min-height: 44px; align-items: center; gap: 10px; border-radius: var(--radius-md); padding: 6px 8px; text-align: left; background: transparent; cursor: pointer; }
+.vp-stack-item:hover { background: var(--surface-2); }
+.vp-stack-badge-wrap { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 9999px; border: 3px solid var(--pin-other); background: var(--surface); }
+.vp-stack-badge { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 9999px; overflow: hidden; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--navy); }
+.vp-stack-text { display: grid; min-width: 0; gap: 2px; justify-items: start; }
+.vp-stack-name { max-width: 100%; overflow-wrap: anywhere; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.vp-stack-dev { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+.vp-stack-link { display: inline-flex; min-height: 44px; align-items: center; border-radius: var(--radius-md); padding: 0 10px; font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.vp-stack-link:hover { background: var(--accent-soft); color: var(--accent-strong); }
+.vp-stack-more, .vp-stack-note { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); font-size: 11px; color: var(--ink-3); }
+.vp-stack-back { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 6px; padding: 0 48px 0 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; }
+.vp-stack-back:hover { background: var(--surface-3); }
+@media (prefers-reduced-motion: reduce) { .vp-card-popup, .vp-card-popup * { transition: none !important; animation: none !important; } }
+
+/* Highlighted project pin (project pages, admin pin tool): map-pin shape with the developer's logo or initials.
+   Neighbouring projects are drawn faded by MapLibre; this DOM marker always sits above them. */
+.vp-pin { position: relative; width: 44px; height: 56px; cursor: default; filter: drop-shadow(0 2px 3px rgb(27 35 51 / 0.35)); }
+.vp-pin[data-draggable="true"] { cursor: grab; }
+.vp-pin[data-draggable="true"]:active { cursor: grabbing; }
+.vp-pin svg { position: absolute; inset: 0; width: 44px; height: 56px; overflow: visible; }
+.vp-pin-body { fill: var(--navy); stroke: var(--surface); stroke-width: 2.5; }
+.vp-pin[data-draft="true"] .vp-pin-body { fill: var(--navy-2); stroke-dasharray: 4 3; }
+.vp-pin-disc { position: absolute; top: 5px; left: 5px; display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden; border-radius: 9999px; background: var(--surface); color: var(--navy); font-family: var(--font-sans); font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; }
+.vp-pin-disc img { width: 80%; height: 80%; object-fit: contain; }
+.vp-card-addr { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.vp-card-approx { font-size: 11px; font-weight: 600; color: var(--indicative-strong); }
+
+/* Project cards sit above the map's own overlays (legend, search), so their buttons are never covered. */
+.maplibregl-popup.vp-card-popup { z-index: 15; }
+/* Desktop hover preview (owner request 2026-11-18): same card, a little shorter hero; no close button needed. */
+.vp-card-hover .maplibregl-popup-close-button { display: none; }
+.vp-card-hover .vp-card-hero-img { height: 112px; }
+
+/* Narrow screens: the preview is a compact bottom card (MapView .vp-sheet, max 40% of the viewport) instead of a
+   popup covering the screen. Hero, street-level links and the location note are left to the project page. */
+.vp-sheet .vp-card-hero, .vp-sheet .vp-card-ext, .vp-sheet .vp-card-loc, .vp-sheet .vp-card-price-src { display: none; }
+.vp-sheet .vp-card-body { gap: 2px; padding: 4px 16px 12px; }
+.vp-sheet .vp-card-title { font-size: 17px; padding-right: 8px; }
+.vp-sheet .vp-card-price { margin-top: 4px; padding-top: 4px; }
+.vp-sheet .vp-card-actions { margin-top: 8px; }
+.vp-sheet .vp-stack-head { padding: 4px 16px 8px; }
+.vp-sheet .vp-stack-list { max-height: none; }
+.vp-sheet .vp-stack-back { padding: 0 16px; }
+/* The zoom / locate buttons under the open card are hidden (half-covered buttons are not usable targets). */
+[data-sheet-open] .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group, [data-sheet-open] .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .vp-sheet:not([hidden]) { animation: vp-sheet-in 180ms ease-out; } }
+@keyframes vp-sheet-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }

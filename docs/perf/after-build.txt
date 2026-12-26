@@ -1,0 +1,195 @@
+AFTER measurement, built 2026-11-24 with: NEXT_DIST_DIR=.next/perf-after npx next build (apps/web, env from .env.local)
+Dist dir differs from the baseline's .next-perf because .next-perf is in use by another running 'next start -p 3101' (an e2e server from the integration step); rebuilding it would have broken that server. Same Next.js version, same command otherwise.
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /account
+├ ƒ /account/security
+├ ƒ /admin
+├ ƒ /admin/agents
+├ ƒ /admin/assets
+├ ƒ /admin/audit
+├ ƒ /admin/buyers
+├ ƒ /admin/buyers/[id]
+├ ƒ /admin/buyers/new
+├ ƒ /admin/closing
+├ ƒ /admin/content
+├ ƒ /admin/content/blog
+├ ƒ /admin/content/blog/[id]
+├ ƒ /admin/content/careers
+├ ƒ /admin/content/careers/[id]
+├ ƒ /admin/content/settings
+├ ƒ /admin/data-imports
+├ ƒ /admin/data-quality
+├ ƒ /admin/developers
+├ ƒ /admin/developers/[id]
+├ ƒ /admin/enquiries
+├ ƒ /admin/enrichment
+├ ƒ /admin/follow-ups
+├ ƒ /admin/health
+├ ƒ /admin/imports
+├ ƒ /admin/imports/[id]
+├ ƒ /admin/jobs
+├ ƒ /admin/leads
+├ ƒ /admin/leads/[id]
+├ ƒ /admin/leads/board
+├ ƒ /admin/leads/new
+├ ƒ /admin/legal
+├ ƒ /admin/locations
+├ ƒ /admin/market
+├ ƒ /admin/negotiations
+├ ƒ /admin/notifications
+├ ƒ /admin/pipeline
+├ ƒ /admin/pipeline/export
+├ ƒ /admin/projects
+├ ƒ /admin/projects/[id]
+├ ƒ /admin/promoters
+├ ƒ /admin/promoters/[id]
+├ ƒ /admin/promoters/brands
+├ ƒ /admin/public-access
+├ ƒ /admin/reports
+├ ƒ /admin/rera
+├ ƒ /admin/rera/[reraId]
+├ ƒ /admin/rera/[reraId]/checks
+├ ƒ /admin/review
+├ ƒ /admin/security
+├ ƒ /admin/site-visits
+├ ƒ /admin/source-files
+├ ƒ /admin/source-files/[id]
+├ ƒ /admin/users
+├ ƒ /api/admin/crm/leads
+├ ƒ /api/admin/crm/metrics
+├ ƒ /api/admin/dd/files/[id]
+├ ƒ /api/admin/geocode
+├ ƒ /api/geo/boundaries
+├ ƒ /api/health
+├ ƒ /api/infra
+├ ƒ /api/projects
+├ ƒ /api/projects/facets
+├ ƒ /api/projects/map
+├ ƒ /api/projects/map/cards
+├ ƒ /api/search/suggest
+├ ○ /apple-icon.png
+├ ƒ /areas
+├ ƒ /areas/[...path]
+├ ƒ /blog
+├ ƒ /blog/[slug]
+├ ƒ /blog/rss.xml
+├ ƒ /builders
+├ ƒ /builders/[slug]
+├ ƒ /careers
+├ ƒ /compare
+├ ƒ /contact
+├ ƒ /developers
+├ ƒ /developers/[slug]
+├ ƒ /disclaimer
+├ ƒ /faq
+├ ○ /icon.png
+├ ƒ /llms.txt
+├ ƒ /login
+├ ƒ /privacy
+├ ƒ /projects
+├ ƒ /projects/[slug]
+├ ○ /robots.txt
+├ ƒ /sitemap.xml
+└ ƒ /terms
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+First Load JS per route (from .next/perf-after/diagnostics/route-bundle-stats.json; kB = 1024 bytes; gzip computed with zlib level 6, same method as baseline-build.txt)
+
+Route                             uncompressed        gzip  chunks
+/                                     692.8 kB   205.0 kB    11
+/_not-found                           637.8 kB   188.4 kB     9
+/about                                637.8 kB   188.4 kB     9
+/account                              640.4 kB   189.5 kB    10
+/account/security                     655.8 kB   194.1 kB    10
+/admin                                742.3 kB   216.4 kB    11
+/admin/agents                         742.3 kB   216.4 kB    11
+/admin/assets                         790.1 kB   230.3 kB    12
+/admin/audit                          754.1 kB   220.1 kB    12
+/admin/buyers                         754.1 kB   220.1 kB    12
+/admin/buyers/[id]                    748.6 kB   218.6 kB    12
+/admin/buyers/new                     748.6 kB   218.6 kB    12
+/admin/closing                        742.3 kB   216.4 kB    11
+/admin/content                        742.3 kB   216.4 kB    11
+/admin/content/blog                   742.3 kB   216.4 kB    11
+/admin/content/blog/[id]              761.4 kB   222.4 kB    12
+/admin/content/careers                742.3 kB   216.4 kB    11
+/admin/content/careers/[id]           753.9 kB   220.3 kB    12
+/admin/content/settings               753.3 kB   220.2 kB    12
+/admin/data-imports                   775.6 kB   225.6 kB    12
+/admin/data-quality                   758.1 kB   221.7 kB    12
+/admin/developers                     766.8 kB   222.8 kB    12
+/admin/developers/[id]                766.8 kB   222.8 kB    12
+/admin/enquiries                      742.3 kB   216.4 kB    11
+/admin/enrichment                     791.8 kB   230.8 kB    12
+/admin/follow-ups                     760.2 kB   221.7 kB    12
+/admin/health                         765.3 kB   223.5 kB    12
+/admin/imports                        760.1 kB   221.9 kB    12
+/admin/imports/[id]                   748.5 kB   218.8 kB    12
+/admin/jobs                           754.1 kB   220.1 kB    12
+/admin/leads                          754.1 kB   220.1 kB    12
+/admin/leads/[id]                     748.6 kB   218.6 kB    12
+/admin/leads/board                    776.3 kB   227.0 kB    12
+/admin/leads/new                      748.6 kB   218.6 kB    12
+/admin/legal                          779.8 kB   227.9 kB    13
+/admin/locations                     1926.6 kB   543.1 kB    14
+/admin/market                         779.7 kB   227.0 kB    12
+/admin/negotiations                   742.3 kB   216.4 kB    11
+/admin/notifications                  748.6 kB   218.6 kB    12
+/admin/pipeline                       769.1 kB   224.5 kB    12
+/admin/projects                       742.3 kB   216.4 kB    11
+/admin/projects/[id]                 1964.3 kB   552.3 kB    14
+/admin/promoters                      754.1 kB   220.1 kB    12
+/admin/promoters/[id]                 762.3 kB   222.1 kB    12
+/admin/promoters/brands               778.5 kB   226.6 kB    12
+/admin/public-access                  759.1 kB   221.1 kB    12
+/admin/reports                        742.3 kB   216.4 kB    11
+/admin/rera                           754.1 kB   220.1 kB    12
+/admin/rera/[reraId]                  793.9 kB   230.4 kB    12
+/admin/rera/[reraId]/checks           770.0 kB   224.3 kB    12
+/admin/review                         774.4 kB   225.9 kB    12
+/admin/security                       770.7 kB   224.4 kB    12
+/admin/site-visits                    754.1 kB   220.1 kB    12
+/admin/source-files                   783.7 kB   228.4 kB    12
+/admin/source-files/[id]              754.5 kB   220.7 kB    12
+/admin/users                          779.4 kB   227.1 kB    12
+/areas                                637.8 kB   188.4 kB     9
+/areas/[...path]                      637.8 kB   188.4 kB     9
+/blog                                 637.8 kB   188.4 kB     9
+/blog/[slug]                          637.8 kB   188.4 kB     9
+/builders                             637.8 kB   188.4 kB     9
+/builders/[slug]                      637.8 kB   188.4 kB     9
+/careers                              637.8 kB   188.4 kB     9
+/compare                              646.6 kB   191.6 kB    10
+/contact                              651.1 kB   193.0 kB    10
+/developers                           637.8 kB   188.4 kB     9
+/developers/[slug]                    637.8 kB   188.4 kB     9
+/disclaimer                           637.8 kB   188.4 kB     9
+/faq                                  637.8 kB   188.4 kB     9
+/login                                670.0 kB   197.8 kB    10
+/privacy                              637.8 kB   188.4 kB     9
+/projects                             637.8 kB   188.4 kB     9
+/projects/[slug]                      674.9 kB   200.1 kB    11
+/terms                                637.8 kB   188.4 kB     9
+
+Largest first-load chunks:
+.next/perf-after/static/chunks/24qahkpyq5f9e.js  1117.1 kB   306.3 kB  (contains maplibre)
+.next/perf-after/static/chunks/1bd05co8naexs.js   223.7 kB    70.0 kB
+.next/perf-after/static/chunks/2t171052qzin9.js   165.5 kB    45.3 kB
+.next/perf-after/static/chunks/1n5geie3naa8k.js   122.4 kB    35.6 kB
+.next/perf-after/static/chunks/2dooecpvf93a4.js    97.0 kB    26.2 kB
+.next/perf-after/static/chunks/0a1ahjuspp4k4.js    60.8 kB    18.0 kB
+.next/perf-after/static/chunks/3u2uzfo_-dyf1.js    59.3 kB    16.6 kB  (contains maplibre)
+.next/perf-after/static/chunks/1i8_8okomzr1h.js    51.6 kB    13.9 kB
+
+First-load chunks containing "maplibre": 4
+
+Routes whose first load includes the 1117.1 kB maplibre chunk (24qahkpyq5f9e.js): /admin/projects/[id], /admin/locations. /projects/[slug] no longer does (it loads MapView lazily via next/dynamic).

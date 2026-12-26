@@ -1,0 +1,36 @@
+{
+  "measuredAt": "2026-11-24",
+  "build": "next build (NEXT_DIST_DIR=.next/perf-r2) + next start -p 3200, .env.local (live DB vpapp_mmr, read-only use)",
+  "browser": "Playwright chromium headless, --enable-unsafe-swiftshader --use-angle=swiftshader --disable-features=CrossOriginOpenerPolicy (COOP stall isolated; owned by the security workstream), 1280x800, DPR 1, fresh context per run",
+  "note": "Interleaved A/B runs on the same build at the same time, so host load affects both sides equally. The host was shared with three other workstreams during measurement, so absolute long-task numbers are noisy; compare A against B within each experiment only.",
+  "experiments": [
+    {
+      "name": "MapView DPR re-clamp (zoom sweep on /)",
+      "question": "Does the round-1 pixelRatio re-clamp (matchMedia resolution listener + setPixelRatio) cause the sweep long tasks?",
+      "method": "CPU profile (CDP Profiler, 200 us sampling) over the vitals.mjs sweep steps; B = re-clamp disabled by stubbing matchMedia('(resolution: ...)') in an init script. Busy = non-idle sampled main-thread time.",
+      "runs": [
+        { "reclamp": true, "sweepLongTasks": 17, "sweepLongTaskMs": 1703, "busyMs": 3171 },
+        { "reclamp": false, "sweepLongTasks": 21, "sweepLongTaskMs": 2148, "busyMs": 3733 },
+        { "reclamp": true, "sweepLongTasks": 21, "sweepLongTaskMs": 2030, "busyMs": 3636 },
+        { "reclamp": false, "sweepLongTasks": 17, "sweepLongTaskMs": 1433, "busyMs": 3166 },
+        { "reclamp": true, "sweepLongTasks": 16, "sweepLongTaskMs": 1409, "busyMs": 3006 },
+        { "reclamp": false, "sweepLongTasks": 14, "sweepLongTaskMs": 1202, "busyMs": 2981 }
+      ],
+      "median": { "reclampOn": { "busyMs": 3171, "sweepLongTaskMs": 1703 }, "reclampOff": { "busyMs": 3166, "sweepLongTaskMs": 1433 } },
+      "verdict": "Ruled out: no measurable difference. Sweep cost is MapLibre frame rendering under software WebGL (draw, bindVertexArray, drawElements, renderTileClippingMasks, style transitions); frames sit near the 50 ms long-task threshold, so the long-task count is bimodal (~0 on a quiet host, 20-30 tasks under host load). Measured on a quiet moment the same build gave 0-172 ms sweep long tasks (3 runs, home-only probe)."
+    },
+    {
+      "name": "Badge rasterisation readback (load of /)",
+      "question": "What is the largest app-owned main-thread cost on / load?",
+      "finding": "CPU profile: renderBadge (minified `bp`) was the top JS self-time function on load (571 ms of 1344 ms JS at CPU 1x; ~1 s at 4x throttle). Each of the 40 badge images in the opening view created a new canvas and read it back with getImageData: 40 canvases, 456 ms inside getImageData (GPU readback stall per badge).",
+      "fix": "MapView.tsx: one reusable 2D context per badge size created with { willReadFrequently: true } (CPU-backed, no GPU round-trip); a tainted canvas is dropped and recreated before the initials-only retry.",
+      "after": { "canvasContexts": 2, "getImageDataMs": [45.9, 81.4] },
+      "interleavedAB": {
+        "method": "5 pairs, same build; A strips willReadFrequently from getContext (pre-fix readback path, canvas reuse kept)",
+        "A_preFixReadback": { "longTaskMsMedian": 1258, "getImageDataMsMedian": 167 },
+        "B_fixed": { "longTaskMsMedian": 1316, "getImageDataMsMedian": 32 }
+      },
+      "verdict": "Readback cost cut ~10x (456 -> 46-81 ms in getImageData; 40 -> 2 canvases). Total load long-task time stays dominated by MapLibre itself (WebGL context setup _setupPainter, shader compile, tile rendering) and host noise."
+    }
+  ]
+}

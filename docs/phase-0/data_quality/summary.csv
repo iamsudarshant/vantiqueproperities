@@ -1,0 +1,16 @@
+,value
+total_rows,50566
+mmr_rows,22674
+dup_same_name_same_promoter_rows,178
+dup_same_name_same_promoter_groups,82
+dup_same_name_same_pincode_diff_promoter_rows,423
+mmr_missing_units,12431
+anomaly:ongoing_but_completion_date_passed,166
+anomaly:missing_promoter,132
+anomaly:placeholder_like_project_name,79
+anomaly:thane_district_with_panvel_pincode,47
+anomaly:proposed_before_original_completion,25
+anomaly:pincode_outside_mmr_ranges,18
+anomaly:invalid_or_missing_pincode,9
+anomaly:very_large_unit_count_review,6
+anomaly:completion_before_registration,5

@@ -1,0 +1,941 @@
+{
+  "measuredAt": "2026-11-23T19:09:43.740Z",
+  "base": "http://localhost:3200",
+  "runs": 3,
+  "cpuThrottle": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "note": "Lab numbers: headless chromium, no network throttling, fresh context per run (cold cache). Times in ms, sizes in encoded bytes.",
+  "pages": {
+    "/": {
+      "median": {
+        "ttfb": 188.3,
+        "fcp": 380,
+        "lcp": 1008,
+        "cls": 0.0358,
+        "longTasks": 13,
+        "longTaskMs": 1474,
+        "tbt": 745,
+        "requests": 75,
+        "jsFiles": 13,
+        "jsBytes": 541213,
+        "totalBytes": 1117910,
+        "mapApiRequests": 1
+      },
+      "maplibreChunk": true,
+      "runs": [
+        {
+          "status": 200,
+          "wallLoadMs": 413,
+          "ttfb": 203.2,
+          "fcp": 532,
+          "lcp": 532,
+          "lcpElement": "p",
+          "cls": 0.3184,
+          "longTasks": 11,
+          "longTaskMs": 1474,
+          "tbt": 924,
+          "domContentLoaded": 339.3,
+          "loadEvent": 403.4,
+          "requests": 75,
+          "jsFiles": 13,
+          "jsBytes": 541213,
+          "totalBytes": 1117913,
+          "mapApiRequests": 1,
+          "maplibreChunk": true,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/24qahkpyq5f9e.js",
+              "bytes": 315225,
+              "maplibre": true
+            },
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 518,
+          "ttfb": 175.2,
+          "fcp": 372,
+          "lcp": 1044,
+          "lcpElement": "p",
+          "cls": 0.0358,
+          "longTasks": 13,
+          "longTaskMs": 1282,
+          "tbt": 632,
+          "domContentLoaded": 230.8,
+          "loadEvent": 501,
+          "requests": 75,
+          "jsFiles": 13,
+          "jsBytes": 541213,
+          "totalBytes": 1117895,
+          "mapApiRequests": 1,
+          "maplibreChunk": true,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/24qahkpyq5f9e.js",
+              "bytes": 315225,
+              "maplibre": true
+            },
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 516,
+          "ttfb": 188.3,
+          "fcp": 380,
+          "lcp": 1008,
+          "lcpElement": "p",
+          "cls": 0.0358,
+          "longTasks": 16,
+          "longTaskMs": 1545,
+          "tbt": 745,
+          "domContentLoaded": 343.4,
+          "loadEvent": 435.3,
+          "requests": 75,
+          "jsFiles": 13,
+          "jsBytes": 541213,
+          "totalBytes": 1117910,
+          "mapApiRequests": 1,
+          "maplibreChunk": true,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/24qahkpyq5f9e.js",
+              "bytes": 315225,
+              "maplibre": true
+            },
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            }
+          ]
+        }
+      ]
+    },
+    "/projects": {
+      "median": {
+        "ttfb": 237.6,
+        "fcp": 456,
+        "lcp": 456,
+        "cls": 0,
+        "longTasks": 2,
+        "longTaskMs": 113,
+        "tbt": 15,
+        "requests": 48,
+        "jsFiles": 9,
+        "jsBytes": 204563,
+        "totalBytes": 428687,
+        "mapApiRequests": 0
+      },
+      "maplibreChunk": false,
+      "runs": [
+        {
+          "status": 200,
+          "wallLoadMs": 544,
+          "ttfb": 218.8,
+          "fcp": 392,
+          "lcp": 392,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 2,
+          "longTaskMs": 113,
+          "tbt": 13,
+          "domContentLoaded": 296.2,
+          "loadEvent": 485.7,
+          "requests": 49,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 430207,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 615,
+          "ttfb": 269.3,
+          "fcp": 456,
+          "lcp": 456,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 2,
+          "longTaskMs": 156,
+          "tbt": 56,
+          "domContentLoaded": 331.2,
+          "loadEvent": 568,
+          "requests": 48,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 428681,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 579,
+          "ttfb": 237.6,
+          "fcp": 456,
+          "lcp": 456,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 65,
+          "tbt": 15,
+          "domContentLoaded": 433.2,
+          "loadEvent": 566,
+          "requests": 48,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 428687,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        }
+      ]
+    },
+    "/projects/solitaire-b-p51700000197": {
+      "median": {
+        "ttfb": 68.1,
+        "fcp": 256,
+        "lcp": 256,
+        "cls": 0,
+        "longTasks": 1,
+        "longTaskMs": 106,
+        "tbt": 56,
+        "requests": 39,
+        "jsFiles": 11,
+        "jsBytes": 219090,
+        "totalBytes": 417336,
+        "mapApiRequests": 0
+      },
+      "maplibreChunk": false,
+      "runs": [
+        {
+          "status": 200,
+          "wallLoadMs": 469,
+          "ttfb": 87.9,
+          "fcp": 260,
+          "lcp": 260,
+          "lcpElement": "span",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 106,
+          "tbt": 56,
+          "domContentLoaded": 231.2,
+          "loadEvent": 359.6,
+          "requests": 39,
+          "jsFiles": 11,
+          "jsBytes": 219090,
+          "totalBytes": 417336,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2-d0wj_hop3u_.js",
+              "bytes": 13048,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 413,
+          "ttfb": 68.1,
+          "fcp": 240,
+          "lcp": 240,
+          "lcpElement": "span",
+          "cls": 0,
+          "longTasks": 2,
+          "longTaskMs": 157,
+          "tbt": 57,
+          "domContentLoaded": 139.1,
+          "loadEvent": 324.5,
+          "requests": 39,
+          "jsFiles": 11,
+          "jsBytes": 219090,
+          "totalBytes": 417338,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2-d0wj_hop3u_.js",
+              "bytes": 13048,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 442,
+          "ttfb": 67.4,
+          "fcp": 256,
+          "lcp": 256,
+          "lcpElement": "span",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 94,
+          "tbt": 44,
+          "domContentLoaded": 123.8,
+          "loadEvent": 348.1,
+          "requests": 39,
+          "jsFiles": 11,
+          "jsBytes": 219090,
+          "totalBytes": 417333,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2-d0wj_hop3u_.js",
+              "bytes": 13048,
+              "maplibre": false
+            }
+          ]
+        }
+      ]
+    },
+    "/builders": {
+      "median": {
+        "ttfb": 98.6,
+        "fcp": 252,
+        "lcp": 252,
+        "cls": 0,
+        "longTasks": 1,
+        "longTaskMs": 70,
+        "tbt": 20,
+        "requests": 66,
+        "jsFiles": 9,
+        "jsBytes": 204563,
+        "totalBytes": 476420,
+        "mapApiRequests": 0
+      },
+      "maplibreChunk": false,
+      "runs": [
+        {
+          "status": 200,
+          "wallLoadMs": 403,
+          "ttfb": 104.7,
+          "fcp": 280,
+          "lcp": 280,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 74,
+          "tbt": 24,
+          "domContentLoaded": 184.6,
+          "loadEvent": 346.1,
+          "requests": 66,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 476431,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 363,
+          "ttfb": 82.9,
+          "fcp": 244,
+          "lcp": 244,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 61,
+          "tbt": 11,
+          "domContentLoaded": 221.3,
+          "loadEvent": 337.8,
+          "requests": 66,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 476412,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 362,
+          "ttfb": 98.6,
+          "fcp": 252,
+          "lcp": 252,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 70,
+          "tbt": 20,
+          "domContentLoaded": 172,
+          "loadEvent": 349.4,
+          "requests": 66,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 476420,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        }
+      ]
+    },
+    "/areas": {
+      "median": {
+        "ttfb": 196.5,
+        "fcp": 340,
+        "lcp": 340,
+        "cls": 0,
+        "longTasks": 1,
+        "longTaskMs": 50,
+        "tbt": 0,
+        "requests": 51,
+        "jsFiles": 9,
+        "jsBytes": 204563,
+        "totalBytes": 416921,
+        "mapApiRequests": 0
+      },
+      "maplibreChunk": false,
+      "runs": [
+        {
+          "status": 200,
+          "wallLoadMs": 452,
+          "ttfb": 202.8,
+          "fcp": 356,
+          "lcp": 356,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 50,
+          "tbt": 0,
+          "domContentLoaded": 280.9,
+          "loadEvent": 430.1,
+          "requests": 51,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 416921,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 431,
+          "ttfb": 196.1,
+          "fcp": 340,
+          "lcp": 340,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskMs": 79,
+          "tbt": 29,
+          "domContentLoaded": 320.6,
+          "loadEvent": 420,
+          "requests": 51,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 416921,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        },
+        {
+          "status": 200,
+          "wallLoadMs": 431,
+          "ttfb": 196.5,
+          "fcp": 340,
+          "lcp": 340,
+          "lcpElement": "p",
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "tbt": 0,
+          "domContentLoaded": 324.1,
+          "loadEvent": 416.8,
+          "requests": 51,
+          "jsFiles": 9,
+          "jsBytes": 204563,
+          "totalBytes": 416919,
+          "mapApiRequests": 0,
+          "maplibreChunk": false,
+          "largestScripts": [
+            {
+              "url": "/_next/static/chunks/1bd05co8naexs.js",
+              "bytes": 73012,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/2t171052qzin9.js",
+              "bytes": 47714,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/1n5geie3naa8k.js",
+              "bytes": 37770,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/0a1ahjuspp4k4.js",
+              "bytes": 19762,
+              "maplibre": false
+            },
+            {
+              "url": "/_next/static/chunks/40ni8nnq91dr4.js",
+              "bytes": 8929,
+              "maplibre": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zoomSweep": {
+    "medianSweepMapApiRequests": 0,
+    "runs": [
+      {
+        "initialMapApiRequests": 1,
+        "sweepMapApiRequests": 0,
+        "sweepLongTasks": 23,
+        "sweepLongTaskMs": 2207,
+        "sweepCls": 0,
+        "perStep": [
+          {
+            "step": "zoom 125% (dpr1.25 1024x640)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 150% (dpr1.5 853x533)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 200% (dpr2 640x400)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 150% (dpr1.5 853x533)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 100% (dpr1 1280x800)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1100x800",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1440x900",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1280x800",
+            "mapApiRequests": 0
+          }
+        ]
+      },
+      {
+        "initialMapApiRequests": 1,
+        "sweepMapApiRequests": 0,
+        "sweepLongTasks": 28,
+        "sweepLongTaskMs": 2619,
+        "sweepCls": 0,
+        "perStep": [
+          {
+            "step": "zoom 125% (dpr1.25 1024x640)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 150% (dpr1.5 853x533)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 200% (dpr2 640x400)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 150% (dpr1.5 853x533)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 100% (dpr1 1280x800)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1100x800",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1440x900",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1280x800",
+            "mapApiRequests": 0
+          }
+        ]
+      },
+      {
+        "initialMapApiRequests": 1,
+        "sweepMapApiRequests": 0,
+        "sweepLongTasks": 25,
+        "sweepLongTaskMs": 2359,
+        "sweepCls": 0,
+        "perStep": [
+          {
+            "step": "zoom 125% (dpr1.25 1024x640)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 150% (dpr1.5 853x533)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 200% (dpr2 640x400)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 150% (dpr1.5 853x533)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "zoom 100% (dpr1 1280x800)",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1100x800",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1440x900",
+            "mapApiRequests": 0
+          },
+          {
+            "step": "resize 1280x800",
+            "mapApiRequests": 0
+          }
+        ]
+      }
+    ]
+  }
+}

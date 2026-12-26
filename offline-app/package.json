@@ -1,0 +1,30 @@
+{
+  "name": "vantique-offline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vantique Properties offline team app (separate from apps/web). Android APK + iOS project via Capacitor.",
+  "type": "module",
+  "scripts": {
+    "data": "cd ../apps/web && npx tsx --tsconfig ./tsconfig.json --conditions=react-server --env-file=.env.local ../../offline-app/scripts/export-data.ts",
+    "tiles": "node scripts/fetch-tiles.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test \"tests/*.test.ts\"",
+    "sync": "npm run build && npx cap sync",
+    "apk": "npm run build && npx cap sync android && cd android && .\\gradlew.bat assembleRelease && cd .. && node scripts/copy-apk.mjs",
+    "ios": "npm run build && npx cap sync ios"
+  },
+  "dependencies": {
+    "@protomaps/basemaps": "^5.7.2",
+    "maplibre-gl": "^5.24.1",
+    "pmtiles": "^4.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}

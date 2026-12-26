@@ -1,0 +1,155 @@
+BEFORE baseline, built 2026-11-23T13:30Z with: NEXT_DIST_DIR=.next-perf npx next build (apps/web)
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /account
+├ ƒ /account/security
+├ ƒ /admin
+├ ƒ /admin/assets
+├ ƒ /admin/audit
+├ ƒ /admin/content
+├ ƒ /admin/content/blog
+├ ƒ /admin/content/blog/[id]
+├ ƒ /admin/content/careers
+├ ƒ /admin/content/careers/[id]
+├ ƒ /admin/content/settings
+├ ƒ /admin/data-imports
+├ ƒ /admin/data-quality
+├ ƒ /admin/developers
+├ ƒ /admin/developers/[id]
+├ ƒ /admin/enquiries
+├ ƒ /admin/enrichment
+├ ƒ /admin/health
+├ ƒ /admin/imports
+├ ƒ /admin/imports/[id]
+├ ƒ /admin/jobs
+├ ƒ /admin/legal
+├ ƒ /admin/locations
+├ ƒ /admin/market
+├ ƒ /admin/pipeline
+├ ƒ /admin/pipeline/export
+├ ƒ /admin/projects
+├ ƒ /admin/projects/[id]
+├ ƒ /admin/promoters
+├ ƒ /admin/promoters/[id]
+├ ƒ /admin/promoters/brands
+├ ƒ /admin/rera
+├ ƒ /admin/rera/[reraId]
+├ ƒ /admin/rera/[reraId]/checks
+├ ƒ /admin/review
+├ ƒ /admin/source-files
+├ ƒ /admin/source-files/[id]
+├ ƒ /admin/users
+├ ƒ /api/admin/dd/files/[id]
+├ ƒ /api/admin/geocode
+├ ƒ /api/geo/boundaries
+├ ƒ /api/health
+├ ƒ /api/infra
+├ ƒ /api/projects
+├ ƒ /api/projects/facets
+├ ƒ /api/projects/map
+├ ƒ /api/projects/map/cards
+├ ƒ /api/search/suggest
+├ ○ /apple-icon.png
+├ ƒ /areas
+├ ƒ /areas/[...path]
+├ ƒ /blog
+├ ƒ /blog/[slug]
+├ ƒ /blog/rss.xml
+├ ƒ /builders
+├ ƒ /builders/[slug]
+├ ƒ /careers
+├ ƒ /compare
+├ ƒ /contact
+├ ƒ /developers
+├ ƒ /developers/[slug]
+├ ƒ /disclaimer
+├ ƒ /faq
+├ ○ /icon.png
+├ ƒ /login
+├ ƒ /privacy
+├ ƒ /projects
+├ ƒ /projects/[slug]
+├ ○ /robots.txt
+├ ƒ /sitemap.xml
+└ ƒ /terms
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+First Load JS per route (from .next-perf/diagnostics/route-bundle-stats.json; gzip computed with zlib level 6)
+Next.js 16.4.6 Turbopack build no longer prints a First Load JS column, so these sizes are derived from the build's own route stats.
+
+Route                             uncompressed        gzip  chunks
+/                                    692.5 kB   204.9 kB    11
+/_not-found                          637.8 kB   188.4 kB     9
+/about                               637.8 kB   188.4 kB     9
+/account                             640.2 kB   189.5 kB    10
+/account/security                    655.7 kB   194.2 kB    10
+/admin                               699.8 kB   205.6 kB    11
+/admin/assets                        747.4 kB   219.3 kB    12
+/admin/audit                         711.5 kB   209.2 kB    12
+/admin/content                       699.8 kB   205.6 kB    11
+/admin/content/blog                  699.8 kB   205.6 kB    11
+/admin/content/blog/[id]             718.9 kB   211.6 kB    12
+/admin/content/careers               699.8 kB   205.6 kB    11
+/admin/content/careers/[id]          711.3 kB   209.5 kB    12
+/admin/content/settings              710.8 kB   209.3 kB    12
+/admin/data-imports                  733.0 kB   214.8 kB    12
+/admin/data-quality                  715.5 kB   210.9 kB    12
+/admin/developers                    724.3 kB   211.9 kB    12
+/admin/developers/[id]               724.3 kB   211.9 kB    12
+/admin/enquiries                     721.1 kB   211.8 kB    12
+/admin/enrichment                    749.2 kB   219.9 kB    12
+/admin/health                        722.7 kB   212.6 kB    12
+/admin/imports                       717.5 kB   211.0 kB    12
+/admin/imports/[id]                  706.0 kB   207.9 kB    12
+/admin/jobs                          711.5 kB   209.2 kB    12
+/admin/legal                         737.1 kB   217.0 kB    13
+/admin/locations                    1883.0 kB   530.5 kB    13
+/admin/market                        737.1 kB   216.1 kB    12
+/admin/pipeline                      726.5 kB   213.6 kB    12
+/admin/projects                      699.8 kB   205.6 kB    11
+/admin/projects/[id]                1906.0 kB   537.7 kB    14
+/admin/promoters                     711.5 kB   209.2 kB    12
+/admin/promoters/[id]                719.8 kB   211.3 kB    12
+/admin/promoters/brands              735.8 kB   215.7 kB    12
+/admin/rera                          711.5 kB   209.2 kB    12
+/admin/rera/[reraId]                 751.3 kB   219.5 kB    12
+/admin/rera/[reraId]/checks          727.5 kB   213.4 kB    12
+/admin/review                        731.8 kB   215.0 kB    12
+/admin/source-files                  741.1 kB   217.5 kB    12
+/admin/source-files/[id]             712.0 kB   209.8 kB    12
+/admin/users                         736.8 kB   216.2 kB    12
+/areas                               637.8 kB   188.4 kB     9
+/areas/[...path]                     637.8 kB   188.4 kB     9
+/blog                                637.8 kB   188.4 kB     9
+/blog/[slug]                         637.8 kB   188.4 kB     9
+/builders                            637.8 kB   188.4 kB     9
+/builders/[slug]                     637.8 kB   188.4 kB     9
+/careers                             637.8 kB   188.4 kB     9
+/compare                             646.5 kB   191.6 kB    10
+/contact                             651.0 kB   193.0 kB    10
+/developers                          637.8 kB   188.4 kB     9
+/developers/[slug]                   637.8 kB   188.4 kB     9
+/disclaimer                          637.8 kB   188.4 kB     9
+/faq                                 637.8 kB   188.4 kB     9
+/login                               669.6 kB   197.8 kB    10
+/privacy                             637.8 kB   188.4 kB     9
+/projects                            637.8 kB   188.4 kB     9
+/projects/[slug]                    1787.2 kB   505.2 kB    11
+/terms                               637.8 kB   188.4 kB     9
+
+Largest first-load chunks:
+.next-perf/static/chunks/43l32j1_mzkt_.js     1116.2 kB   306.1 kB  (contains maplibre)
+.next-perf/static/chunks/1bd05co8naexs.js      223.7 kB    70.0 kB
+.next-perf/static/chunks/2t171052qzin9.js      165.5 kB    45.3 kB
+.next-perf/static/chunks/1n5geie3naa8k.js      122.4 kB    35.6 kB
+.next-perf/static/chunks/31i28cmcjw4kr.js       66.9 kB    18.9 kB  (contains maplibre)
+.next-perf/static/chunks/2l7mkl3g2pijg.js       60.9 kB    18.1 kB
+.next-perf/static/chunks/2yjt-2r-_elh-.js       51.8 kB    14.6 kB
+.next-perf/static/chunks/0qz-gn79it2ss.js       51.5 kB    13.9 kB

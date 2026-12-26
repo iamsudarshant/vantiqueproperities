@@ -1,0 +1,21 @@
+# Build context = repository root. Send only what the image needs: apps/web and db.
+*
+!apps/web/
+!db/
+
+# never inside the image
+**/node_modules
+**/.next
+apps/web/.next-*
+apps/web/var
+apps/web/public/uploads
+apps/web/test-results
+apps/web/playwright-report
+apps/web/e2e
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+db/export
