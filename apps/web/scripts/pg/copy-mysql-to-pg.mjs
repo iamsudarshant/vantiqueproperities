@@ -62,7 +62,8 @@ if (toFile) {
   fd = fs.openSync(outFile, "w");
   fs.writeSync(fd, "-- VPapp data export (MySQL → PostgreSQL). Apply with scripts/pg/apply-sql-file.mjs\n");
 } else {
-  pgc = new pg.Client({ connectionString: dst });
+  const ssl = process.env.DATABASE_SSL === "require" ? { rejectUnauthorized: false } : process.env.DATABASE_SSL === "verify" ? true : undefined;
+  pgc = new pg.Client({ connectionString: dst, ssl });
   await pgc.connect();
   await pgc.query("SET TIME ZONE 'UTC'");
 }

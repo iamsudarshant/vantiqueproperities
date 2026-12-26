@@ -14,6 +14,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import pg from "pg";
+import { sslFromEnv } from "../src/lib/pg-compat";
 
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 const MIGRATIONS_DIR = path.join(ROOT, "db", "migrations");
@@ -32,7 +33,7 @@ async function main() {
   if (!url) throw new Error("DATABASE_URL is not set (see apps/web/.env.example)");
   if (!/^postgres(ql)?:\/\//.test(url)) throw new Error("DATABASE_URL must start with postgres://");
 
-  const client = new pg.Client({ connectionString: url });
+  const client = new pg.Client({ connectionString: url, ssl: sslFromEnv() });
   await client.connect();
   await client.query("SET TIME ZONE 'UTC'");
   await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (

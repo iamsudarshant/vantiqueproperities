@@ -588,10 +588,21 @@ async function run(
 
 export interface CreatePoolOptions extends ExecOptions {
   connectionLimit?: number;
-  /** pg ssl option; default: none for local hosts, otherwise taken from the URL (?sslmode=). */
+  /** pg ssl option; default: sslFromEnv() (DATABASE_SSL), else whatever the URL says (?sslmode=). */
   ssl?: pg.PoolConfig["ssl"];
   /** Statement timeout in ms (default 30000). */
   statementTimeoutMs?: number;
+}
+
+/**
+ * pg ssl option from DATABASE_SSL: "require" = encrypted, certificate not verified (self-signed servers);
+ * "verify" = encrypted and verified; unset = undefined (no SSL unless the URL asks for it).
+ * Keep sslmode out of DATABASE_URL when using this: pg lets the URL's sslmode override the ssl option.
+ */
+export function sslFromEnv(value = process.env.DATABASE_SSL): pg.PoolConfig["ssl"] {
+  if (value === "require") return { rejectUnauthorized: false };
+  if (value === "verify") return true;
+  return undefined;
 }
 
 /** Create a mysql2-compatible pool on PostgreSQL. */
@@ -600,7 +611,7 @@ export function createPool(url: string, options: CreatePoolOptions = {}): Pool {
   const pool = new pg.Pool({
     connectionString: url,
     max: options.connectionLimit ?? 10,
-    ssl: options.ssl,
+    ssl: options.ssl ?? sslFromEnv(),
     statement_timeout: options.statementTimeoutMs ?? 30000,
     idleTimeoutMillis: 30000,
     application_name: "vpapp",
