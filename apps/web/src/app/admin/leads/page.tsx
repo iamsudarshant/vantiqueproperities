@@ -160,7 +160,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                     <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{sourceLabel(r.lead_source)}</td>
                     {manage && <td className={`${tdCls} text-ink-2`}>{r.assignee ?? <span className="text-indicative">Unassigned</span>}</td>}
                     <td className={`${tdCls} whitespace-nowrap ${overdue ? "font-semibold text-danger" : "text-ink-2"}`}>
-                      {r.next_follow_up_at ? `${overdue ? "Overdue · " : ""}${formatIst(r.next_follow_up_at)}` : "—"}
+                      {r.next_follow_up_at ? `${overdue ? "Overdue · " : ""}${formatIst(r.next_follow_up_at)}` : "–"}
                     </td>
                     <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{formatIst(r.last_contact_at)}</td>
                     <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{formatDay(r.created_at)}</td>

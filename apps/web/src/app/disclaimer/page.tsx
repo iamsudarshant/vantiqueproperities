@@ -4,17 +4,18 @@ import { ContentPage, EffectiveDate, Prose } from "@/components/content/ContentP
 import { formatLongDate } from "@/lib/content/dates";
 import { getSiteSettings } from "@/lib/content/settings";
 import { DATA_DISCLAIMER, MAHARERA_ASSESSMENT_DATE } from "@/lib/dd/source-label";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "How to read the information, risk scores and assessments on Vantique Properties, and why they are not advice.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Disclaimer",
   description: DESCRIPTION,
   alternates: { canonical: "/disclaimer" },
   openGraph: { title: "Disclaimer · Vantique Properties", description: DESCRIPTION, url: "/disclaimer", type: "article" },
-};
+});
 
 export default async function DisclaimerPage() {
   const s = await getSiteSettings();

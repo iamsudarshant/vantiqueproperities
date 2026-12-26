@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { query } from "@/lib/db";
 import { displayName } from "@/lib/format";
 import { ConsultationForm } from "./ConsultationForm";
+import { pageMeta } from "@/lib/seo/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Request a consultation",
   description: "Tell us what you are looking for. A Vantique Properties advisor will call you back. No account needed.",
-};
+  alternates: { canonical: "/consultation" },
+});
 
 export default async function ConsultationPage({ searchParams }: { searchParams: Promise<{ project?: string | string[] }> }) {
   const sp = await searchParams;

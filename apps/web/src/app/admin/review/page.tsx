@@ -50,11 +50,11 @@ function ConflictList({ rows, location }: { rows: ConflictRow[]; location: boole
           <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
             <div className="rounded-md bg-surface-2 p-2">
               <dt className="text-xs font-semibold uppercase tracking-wide text-ink-2">{location ? "Expected" : "MahaRERA"} <span className="font-normal normal-case">({c.sourceA})</span></dt>
-              <dd className="wrap-anywhere text-ink">{c.valueA ?? "—"}</dd>
+              <dd className="wrap-anywhere text-ink">{c.valueA ?? "–"}</dd>
             </div>
             <div className="rounded-md bg-surface-2 p-2">
               <dt className="text-xs font-semibold uppercase tracking-wide text-ink-2">{location ? "Coordinates" : "Other source"} <span className="font-normal normal-case">({c.sourceB})</span></dt>
-              <dd className="wrap-anywhere text-ink">{c.valueB ?? "—"}</dd>
+              <dd className="wrap-anywhere text-ink">{c.valueB ?? "–"}</dd>
             </div>
           </dl>
           <div className="mt-3 border-t border-line pt-3"><ConflictResolve conflictId={c.id} location={location} /></div>
@@ -88,7 +88,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     ) : (
       <ul className="space-y-3">
         {lit.rows.map((l) => {
-          const target = [l.reraId && `${l.reraId}${l.projectName ? ` · ${displayName(l.projectName)}` : ""}`, l.developerName && displayName(l.developerName)].filter(Boolean).join(" — ");
+          const target = [l.reraId && `${l.reraId}${l.projectName ? ` · ${displayName(l.projectName)}` : ""}`, l.developerName && displayName(l.developerName)].filter(Boolean).join(" · ");
           return (
             <li key={l.id} className="rounded-lg border border-line bg-surface p-4">
               <p className="flex flex-wrap items-center gap-2">
@@ -97,7 +97,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
                 <span className="font-semibold text-ink">{l.caseNo}</span>
                 <Badge tone="indicative">{l.matchConfidence.toFixed(2)} · {METHOD_LABEL[l.matchMethod] ?? l.matchMethod}</Badge>
               </p>
-              <p className="mt-1 text-sm text-ink">Matched to: {target || "—"}</p>
+              <p className="mt-1 text-sm text-ink">Matched to: {target || "–"}</p>
               {l.parties && <p className="mt-1 text-sm text-ink-2 wrap-anywhere"><span className="font-medium">Parties:</span> {l.parties}</p>}
               <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-3">
                 {l.filingDate && <span>Filed {l.filingDate}</span>}

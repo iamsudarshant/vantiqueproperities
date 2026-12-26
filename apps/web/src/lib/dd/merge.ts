@@ -18,7 +18,7 @@ import { cleanText, distanceM, nameKey, normalizeIfsc, parseNumber, sameName, CI
  *  - Only values whose extracted_fields status is 'unverified' or 'verified' are used; manual_review / conflict /
  *    rejected values (unreadable, inferred, sanity-flagged, differing between captures) never reach L3.
  *  - Never downgrade: a different current value whose provenance confidence is ≥ ours is kept and the disagreement is
- *    logged to conflict_log (resolution NULL — conflicts are never auto-resolved). A strictly lower-confidence value is
+ *    logged to conflict_log (resolution NULL - conflicts are never auto-resolved). A strictly lower-confidence value is
  *    replaced, with record_history and an unresolved conflict_log row keeping both values.
  *  - Row sections already held from another source are never replaced; a differing set is logged as a conflict.
  *  - Admin edits win (owner request 2026-11-18): a field, row section, person list or legal list an editor changed in

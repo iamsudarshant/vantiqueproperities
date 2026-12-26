@@ -62,7 +62,7 @@ function RecordItem({ r, showPromoter }: { r: PublicLegalRecord; showPromoter: b
         {sentence}
         {r.sourceUrl && /^https?:\/\//.test(r.sourceUrl) ? (
           <>
-            {" — "}
+            {" · "}
             <a href={r.sourceUrl} target="_blank" rel="noopener nofollow" className={linkInText}>source</a>
           </>
         ) : null}

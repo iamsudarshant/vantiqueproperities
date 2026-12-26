@@ -2,7 +2,7 @@ import { MAHARERA_ASSESSMENT_SHORT } from "./source-label";
 
 /** Admin label for an evidence record (owner decision 2026-11-18: file names and paths are never displayed). */
 export function recordLabel(id: number, reraId: string | null | undefined, projectName: string | null | undefined): string {
-  return `MahaRERA assessment record #${id} — ${[reraId ?? "registration not identified", projectName].filter(Boolean).join(" ")}`;
+  return `MahaRERA assessment record #${id} · ${[reraId ?? "registration not identified", projectName].filter(Boolean).join(" ")}`;
 }
 
 /**

@@ -43,7 +43,7 @@ export const OPTION_LABEL: Record<string, string> = {
   home_loan: "Home loan", self_funded: "Self-funded", mixed: "Loan + own funds", undecided: "Undecided",
   low: "Low", normal: "Normal", high: "High", urgent: "Urgent",
 };
-export const optionLabel = (v: string | null | undefined) => (v ? OPTION_LABEL[v] ?? v.replace(/_/g, " ") : "—");
+export const optionLabel = (v: string | null | undefined) => (v ? OPTION_LABEL[v] ?? v.replace(/_/g, " ") : "–");
 
 const IST_OFFSET_MS = 330 * 60_000;
 const LOCAL_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/;
@@ -76,20 +76,20 @@ export function parseUtc(utc: string | null | undefined): number | null {
 const fmtDateTime = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 const fmtDate = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
 
-/** "23 Nov 2026, 3:30 pm IST" (or "—"). */
+/** "23 Nov 2026, 3:30 pm IST" (or "–"). */
 export function formatIst(utc: string | null | undefined): string {
   const t = parseUtc(utc);
-  return t == null ? "—" : `${fmtDateTime.format(t)} IST`;
+  return t == null ? "–" : `${fmtDateTime.format(t)} IST`;
 }
 /** "23 Nov 2026" for a DATE column (calendar date, no time-zone shift) or a UTC datetime shown in IST. */
 export function formatDay(value: string | null | undefined): string {
-  if (!value) return "—";
+  if (!value) return "–";
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     const [y, m, d] = value.split("-").map(Number);
     return new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(Date.UTC(y, m - 1, d));
   }
   const t = parseUtc(value);
-  return t == null ? "—" : fmtDate.format(t);
+  return t == null ? "–" : fmtDate.format(t);
 }
 
 /** Today's date in IST as YYYY-MM-DD. */

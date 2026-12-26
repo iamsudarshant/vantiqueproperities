@@ -140,7 +140,7 @@ export function ProjectIndexCardView({ p }: { p: DirectoryProjectCard }) {
           <dd className="tabular-nums">{p.totalUnits != null ? `${p.totalUnits.toLocaleString("en-IN")} units` : "Units unavailable"}</dd>
         </div>
       </dl>
-      <p className="mt-auto border-t border-line pt-2.5 font-mono text-xs text-ink-2">{p.reraIds.split(", ")[0] || "—"}</p>
+      <p className="mt-auto border-t border-line pt-2.5 font-mono text-xs text-ink-2">{p.reraIds.split(", ")[0] || "–"}</p>
     </li>
   );
 }

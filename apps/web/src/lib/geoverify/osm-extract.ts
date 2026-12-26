@@ -66,7 +66,7 @@ function toFeature(type: OsmFeature["osmType"], id: number, lat: number, lng: nu
 export function extractMmrFeatures(file: string, box: BBox = MMR_BBOX, log: (m: string) => void = () => {}): ExtractResult {
   const progress = (label: string) => (read: number, total: number) => log(`  ${label}: ${Math.round((read / total) * 100)}%`);
 
-  // Pass 1 — relations: named multipolygon buildings/estates; remember their outer member ways.
+  // Pass 1 - relations: named multipolygon buildings/estates; remember their outer member ways.
   const rels: Array<{ id: number; tags: Tags; ways: number[] }> = [];
   const memberWays = new Set<number>();
   readPbf(
@@ -83,7 +83,7 @@ export function extractMmrFeatures(file: string, box: BBox = MMR_BBOX, log: (m: 
     progress("relations"),
   );
 
-  // Pass 2 — ways: named candidates (all refs, for the bbox centre), relation members (all refs), and
+  // Pass 2 - ways: named candidates (all refs, for the bbox centre), relation members (all refs), and
   // postcode-only ways (first ref only, a position for the postcode check).
   const ways = new Map<number, { refs: number[]; tags: Tags | null; postcodeOnly: boolean }>();
   const needed = new Set<number>();
@@ -104,7 +104,7 @@ export function extractMmrFeatures(file: string, box: BBox = MMR_BBOX, log: (m: 
     progress("ways"),
   );
 
-  // Pass 3 — nodes: coordinates of needed refs; tagged nodes inside the box.
+  // Pass 3 - nodes: coordinates of needed refs; tagged nodes inside the box.
   const coords = new Map<number, number>(); // id → index into lat/lng arrays
   const lats: number[] = [];
   const lngs: number[] = [];

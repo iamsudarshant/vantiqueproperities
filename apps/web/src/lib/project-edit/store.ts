@@ -13,7 +13,7 @@ import { diffValues, GROUPS, ROWS, type Change, type FieldErrors, type GroupKey,
  *   - checks the registration belongs to the project and the row belongs to the registration,
  *   - writes record_history (old → new per changed column; a removed row keeps its full JSON),
  *   - writes field_provenance with source_type 'admin_edit' (source "Vantique Properties team correction",
- *     extraction_method 'manual', confidence 1.00 verified / 0.80 indicative) — automated merges never overwrite these
+ *     extraction_method 'manual', confidence 1.00 verified / 0.80 indicative) - automated merges never overwrite these
  *     (lib/dd/merge-pure adminHolds*); row sections also get a section lock ('_rows') so removed rows are not re-added,
  *   - writes one audit_log row (diff_json: changes or the full removed row, the editor's source note).
  * Layer-1 tables (source_files, file_extractions, extracted_fields) are never touched. Callers recompute risk afterwards.
@@ -263,7 +263,7 @@ export async function recomputeRiskAfterEdit(reraIds: string[]): Promise<{ versi
   const versions: Record<string, number> = {};
   const failed: string[] = [];
   // Developer-level edits (company, CIN, promoter cases, directors) change the inputs of every registration of the
-  // same developer, so re-score the siblings too — but only those that already have a stored assessment.
+  // same developer, so re-score the siblings too - but only those that already have a stored assessment.
   const siblings = reraIds.length
     ? (await query<{ rera_id: string }>(
         `SELECT DISTINCT s.rera_id FROM rera_registrations r

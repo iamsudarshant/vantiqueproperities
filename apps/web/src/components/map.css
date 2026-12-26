@@ -1,0 +1,17 @@
+/*
+ * Overrides of MapLibre's own styles. Imported by MapView right after maplibre-gl.css, so the map CSS (about 70 KB)
+ * loads only with the map and not on every page; it used to be in globals.css, where it blocked first render
+ * everywhere. Keep these after maplibre-gl.css: they win on order at equal specificity.
+ */
+.maplibregl-popup-content { border-radius: var(--radius-lg); padding: 12px 14px; background: var(--surface); box-shadow: var(--shadow-3); font-family: var(--font-sans); color: var(--ink-2); }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip, .maplibregl-popup-anchor-top-left .maplibregl-popup-tip, .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--surface); }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--surface); }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--surface); }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--surface); }
+.maplibregl-ctrl-attrib a { text-decoration: underline; }
+.vp-card-popup .maplibregl-popup-content { padding: 0; overflow: hidden; border-radius: var(--radius-xl); width: min(300px, calc(100vw - 32px)); box-shadow: var(--shadow-3); }
+.vp-card-popup .maplibregl-popup-close-button { width: 44px; height: 44px; z-index: 2; top: 2px; right: 2px; border-radius: 9999px; background: radial-gradient(circle, var(--surface) 0 15px, rgb(27 35 51 / 0.16) 15.5px 16.5px, transparent 17px); color: var(--ink); font-size: 18px; line-height: 1; }
+.vp-card-popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.maplibregl-popup.vp-card-popup { z-index: 15; }
+.vp-card-hover .maplibregl-popup-close-button { display: none; }
+[data-sheet-open] .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group, [data-sheet-open] .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { visibility: hidden; }

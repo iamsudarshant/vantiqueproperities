@@ -1,5 +1,5 @@
 /**
- * Phase 6 validation rules (spec: prompt/rera_enrichment_multi_agent_prompt.md, "PHASE 6 — QA and Reconciliation").
+ * Phase 6 validation rules (spec: prompt/rera_enrichment_multi_agent_prompt.md, "PHASE 6 - QA and Reconciliation").
  * Pure functions: no I/O. Each rule returns zero or more issues `{ rule, severity, message, fields }`.
  * A rule that cannot be evaluated (inputs missing) returns no issue and is not listed in `evaluated`.
  */

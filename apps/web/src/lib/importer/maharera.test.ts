@@ -7,7 +7,7 @@ import {
 const HEADER =
   "rera_id,project_name,promoter_name,project_type,status,district,taluka,pincode,registration_date,original_completion,proposed_completion,total_units,as_of";
 
-// Rows below are copied verbatim from the AskRera CSV (as of 2026-11-14) — real records, not fabricated.
+// Rows below are copied verbatim from the AskRera CSV (as of 2026-11-14) - real records, not fabricated.
 const REAL_ROWS = [
   "P49700011929,BHANUDHAN PLAZA,SHAH ENTERPRISES,Others,lapsed,Nandurbar,Nandurbar,425412,2017-09-01,2023-12-30,2023-12-30,57,2026-11-14",
   "P51800028086,72 WEST,SHETH DEVELOPERS PRIVATE LIMITED,Residential / Group Housing,ongoing_extended,Mumbai Suburban,Andheri,400053,2021-01-31,2026-06-30,2027-02-28,101,2026-11-14",
@@ -101,7 +101,7 @@ describe("helpers", () => {
   it("builds stable, unique slugs", () => {
     expect(slugify("Aditya Heights & Co. (Phase-2)")).toBe("aditya-heights-and-co-phase-2");
     expect(projectSlug("72 WEST", "P51800028086")).toBe("72-west-p51800028086");
-    expect(projectSlug("—", "P51800028086")).toBe("project-p51800028086");
+    expect(projectSlug("–", "P51800028086")).toBe("project-p51800028086");
   });
   it("rolls up status by precedence", () => {
     expect(rollupStatus(["completed", "ongoing_extended"])).toBe("ongoing_extended");

@@ -51,7 +51,7 @@ const MMR_BOUNDS = { lat: [18.0, 20.5], lng: [72.0, 74.0] } as const;
 /* ---------------------------------------------------------------------------------------------- */
 
 const NAMED: Record<string, string> = {
-  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘",
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "–", rsquo: "’", lsquo: "‘",
   rdquo: "”", ldquo: "“", hellip: "…", times: "×", sup2: "²", rupee: "₹", inr: "₹", bull: "•", middot: "·",
 };
 

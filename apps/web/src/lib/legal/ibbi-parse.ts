@@ -134,7 +134,7 @@ export function parseIbbiDate(s: string | null | undefined): string | null {
 const CIN_EXACT = /^(?:[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}|[A-Z]{3}-\d{4})$/;
 const CIN_IN_TEXT = /\b([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}|[A-Z]{3}-\d{4})\b/;
 
-/** A registered-entity name (company or LLP) — the only kind of debtor name we keep and match. */
+/** A registered-entity name (company or LLP) - the only kind of debtor name we keep and match. */
 export function isRegisteredEntityName(name: string): boolean {
   const t = inferPromoterType(normalisePromoterName(name).name);
   return t === "company" || t === "llp";

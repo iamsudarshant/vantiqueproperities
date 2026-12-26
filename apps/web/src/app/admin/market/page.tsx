@@ -36,11 +36,11 @@ const CONF: Record<string, { tone: BadgeTone; label: string }> = {
   licensed_feed: { tone: "info", label: "Licensed feed" },
 };
 
-const price = (min: number | null, max: number | null) => (min == null ? "—" : max != null && max !== min ? `${formatInr(min)} – ${formatInr(max)}` : formatInr(min));
+const price = (min: number | null, max: number | null) => (min == null ? "–" : max != null && max !== min ? `${formatInr(min)} – ${formatInr(max)}` : formatInr(min));
 const today = () => new Date().toISOString().slice(0, 10);
 const linkCls = "font-medium text-accent underline underline-offset-2 hover:text-ink";
 
-/** Defaults for the form from an existing entry (typically an automated portal read) — staff must re-check the page. */
+/** Defaults for the form from an existing entry (typically an automated portal read) - staff must re-check the page. */
 function prefillFrom(e: AdminEntry): EntryDefaults {
   const src = e.sourceCode && marketSource(e.sourceCode)?.manual ? e.sourceCode : "developer_official";
   const lakhs = (v: number | null) => (v == null ? "" : String(v));
@@ -107,12 +107,12 @@ function EntriesTable({ entries, caption, showProject, prefillBase, canWithdraw 
                         </li>
                       ))}
                     </ul>
-                  ) : "—"}
+                  ) : "–"}
                 </td>
-                <td className={`${tdCls} whitespace-nowrap`}>{e.possession ?? "—"}</td>
+                <td className={`${tdCls} whitespace-nowrap`}>{e.possession ?? "–"}</td>
                 <td className={`${tdCls} whitespace-nowrap text-xs text-ink-2`}>
                   {formatDay(e.day)}
-                  <div className="text-ink-3">{e.enteredBy ?? (e.kind === "automated" ? "collector" : "—")}</div>
+                  <div className="text-ink-3">{e.enteredBy ?? (e.kind === "automated" ? "collector" : "–")}</div>
                 </td>
                 <td className={tdCls}>
                   <div className="flex flex-col items-start gap-1.5">
@@ -245,9 +245,9 @@ export default async function MarketPage({ searchParams }: { searchParams: Promi
                       {r.developer && <div className="text-xs text-ink-3">{r.developer}</div>}
                     </td>
                     <td className={`${tdCls} tabular-nums`}>{r.reraId}</td>
-                    <td className={tdCls}>{[r.address ?? r.locality, r.pincode].filter(Boolean).join(" · ") || "—"}{r.hasPin && <div className="text-xs text-ink-3">has map pin</div>}</td>
+                    <td className={tdCls}>{[r.address ?? r.locality, r.pincode].filter(Boolean).join(" · ") || "–"}{r.hasPin && <div className="text-xs text-ink-3">has map pin</div>}</td>
                     <td className={tdCls}>
-                      {r.priceMin ? `${formatInr(r.priceMin)}${r.priceMax ? ` – ${formatInr(r.priceMax)}` : ""}` : "—"}
+                      {r.priceMin ? `${formatInr(r.priceMin)}${r.priceMax ? ` – ${formatInr(r.priceMax)}` : ""}` : "–"}
                       {(r.configs || r.units || r.possession) && <div className="text-xs text-ink-3">{[r.configs, r.units ? `${r.units} homes` : null, r.possession ? `possession ${r.possession}` : null].filter(Boolean).join(" · ")}</div>}
                     </td>
                     <td className={`${tdCls} whitespace-nowrap`}>
@@ -291,7 +291,7 @@ export default async function MarketPage({ searchParams }: { searchParams: Promi
                         <a href={s.termsUrl} target="_blank" rel="noopener nofollow noreferrer" className="block text-xs font-normal text-accent underline underline-offset-2">terms</a>
                       )}
                     </th>
-                    <td className={tdCls}>{badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : "—"}{a?.checked && <div className="mt-0.5 text-xs text-ink-3">checked {a.checked}</div>}</td>
+                    <td className={tdCls}>{badge ? <Badge tone={badge.tone}>{badge.label}</Badge> : "–"}{a?.checked && <div className="mt-0.5 text-xs text-ink-3">checked {a.checked}</div>}</td>
                     <td className={tdCls}>{yes(s.automated)}</td>
                     <td className={tdCls}>{yes(s.manual)}</td>
                     <td className={tdCls}>{yes(s.publicDisplay)}</td>

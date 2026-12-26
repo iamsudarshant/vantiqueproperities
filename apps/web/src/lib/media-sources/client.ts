@@ -6,10 +6,10 @@
  *    (or the site's Crawl-delay), generic User-Agent, SSRF guard, no cookies, size caps, portal hosts refused.
  *  - Two narrow additions, with the SAME rules (robots.txt checked through the AssetFetcher, generic UA, ≥ 5 s per
  *    host, SSRF guard, size cap, no redirects followed):
- *      · `getPlatformImage` — YouTube thumbnails (i.ytimg.com) of videos the developer embeds on its own official
+ *      · `getPlatformImage` - YouTube thumbnails (i.ytimg.com) of videos the developer embeds on its own official
  *        page. AssetFetcher refuses youtube/ytimg hosts as "social network" for page scraping; a thumbnail of an
  *        embedded official video is the only YouTube request made, and nothing else is ever read from YouTube.
- *      · `getJson` — documented public APIs (Openverse, Mapillary). If robots.txt disallows the API path the call
+ *      · `getJson` - documented public APIs (Openverse, Mapillary). If robots.txt disallows the API path the call
  *        is refused before any API request (both currently disallow it; see docs/IMAGE_SOURCES.md).
  */
 import { AssetFetcher, type ImageFetch } from "../assets/download";

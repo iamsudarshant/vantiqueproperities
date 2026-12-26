@@ -74,7 +74,8 @@ Both the integration tests and E2E **empty and re-migrate a database whose name 
 | `ANTHROPIC_API_KEY`, `AI_MODEL` | Phase 10 | AI assistant (`claude-opus-5-5`) |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional | Floating WhatsApp button (default +918898106409) |
 | `NEXT_PUBLIC_CALL_NUMBER` | optional | Floating call button (default: the WhatsApp number) |
-| `NEXT_COMPRESS` | optional | `1` makes Next.js gzip responses itself. Leave unset behind Coolify: Traefik serves Brotli/zstd |
+| `NEXT_COMPRESS` | optional | `1` makes Next.js gzip responses itself. Leave unset: `server.mjs` already compresses (Brotli, else gzip) |
+| `NEXT_SERVER` | optional | `builtin` runs plain `next start` instead of `server.mjs` (no app-level compression; Traefik then gzips). Unset by default |
 | `TRUSTED_PROXY` | yes in production | Comma-separated IPs/CIDRs and/or presets: `loopback` (Apache/XAMPP or nginx on the same host), `private`, `cloudflare` (trusts CF-Connecting-IP only via a Cloudflare hop), `vercel` (automatic on Vercel). Production logs a warning when unset. See docs/SECURITY.md "Round 2" for per-deployment values; usually `loopback` or `loopback,cloudflare` |
 | `MEDIA_SOURCES_CONTACT_URL` | no | Public website URL put in the image importer's User-Agent; required for Wikimedia Commons downloads (never a personal email). See docs/IMAGE_SOURCES.md |
 | `HEALTH_TOKEN` | no | 24+ chars. `Authorization: Bearer <token>` unlocks the detailed `/api/health` checks; anonymous callers get only `{status}` |
@@ -231,7 +232,10 @@ Full go-live checklist: [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST
    `cd /app/apps/web && node node_modules/tsx/dist/cli.mjs --conditions=react-server scripts/jobs.ts`
    (outbox, reminders, daily backup).
 5. **Deploy.** `apps/web/start.sh` applies pending migrations (`scripts/migrate.ts`, one transaction each) and then
-   starts `next start`. A failed migration stops the start, so a half-migrated schema is never served.
+   starts `server.mjs`: the Next.js server wrapped in Brotli/gzip compression (Brotli quality 4, files over 1 KB).
+   Traefik picks gzip whenever a browser offers gzip and br at equal weight, so the app compresses itself and Traefik
+   passes the already-encoded response through. `NEXT_SERVER=builtin` falls back to `next start`. A failed migration
+   stops the start, so a half-migrated schema is never served.
 6. **First data load** (once): from a PC with the MySQL copy, run
    `npm run db:copy-from-mysql -- mysql://root@127.0.0.1:3306/vpapp_mmr --out vpapp-data.sql`, then apply the file to
    the production database after the first deploy has created the schema, and copy `apps/web/public/uploads` into

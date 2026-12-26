@@ -6,17 +6,18 @@ import { Briefcase, MapPin } from "@/components/icons";
 import { EMPLOYMENT_LABEL } from "@/lib/content/content-schema";
 import { getSiteSettings } from "@/lib/content/settings";
 import { listOpenRoles, type Career } from "@/lib/content/store";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "Open roles at Vantique Properties.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Careers",
   description: DESCRIPTION,
   alternates: { canonical: "/careers" },
   openGraph: { title: "Careers · Vantique Properties", description: DESCRIPTION, url: "/careers", type: "website" },
-};
+});
 
 export default async function CareersPage() {
   const [s, roles] = await Promise.all([getSiteSettings(), listOpenRoles().catch((): Career[] => [])]);

@@ -10,13 +10,16 @@ import { getCurrentUser } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { parseFilters } from "@/lib/filters";
 import { listProjects, locationFacets } from "@/lib/projects";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: { absolute: "Vantique Properties — RERA-registered projects in Mumbai, Thane, Navi Mumbai, Palghar & Raigad" },
+export const metadata: Metadata = pageMeta({
+  title: { absolute: "Vantique Properties | RERA-registered projects in Mumbai, Thane, Navi Mumbai, Palghar & Raigad" },
+  description:
+    "Explore MahaRERA-registered real-estate projects across Mumbai, Thane, Navi Mumbai, Palghar and Raigad on a map, with sources and verification dates on every fact.",
   alternates: { canonical: "/" },
-};
+});
 
 /**
  * District / taluka tree with ongoing-project counts. Perf 2026-11-18: one GROUP BY instead of a correlated

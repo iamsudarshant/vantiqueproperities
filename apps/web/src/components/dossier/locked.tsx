@@ -36,7 +36,7 @@ export function LockedValue({ signInHref }: { signInHref?: string }) {
   return (
     <span className="inline-flex items-center gap-1 font-normal text-ink-3" data-locked-field>
       <LockSimple size={14} aria-hidden className="shrink-0" />
-      {signInHref ? <>Locked — <Link href={signInHref} className="underline underline-offset-2 hover:text-ink">sign in</Link></> : "Locked — sign in"}
+      {signInHref ? <>Locked: <Link href={signInHref} className="underline underline-offset-2 hover:text-ink">sign in</Link></> : "Locked: sign in"}
     </span>
   );
 }

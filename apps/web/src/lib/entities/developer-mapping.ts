@@ -4,13 +4,13 @@
  * shown to editors: nothing here links anything.
  *
  * Signals (real registry / site data only), strongest first:
- *   website   — the promoter is attached to the same official developer website (developer_site_entities).
- *   director  — the promoter shares a director DIN with a member (promoter_directors).
- *   address   — same registered office address as a member (normalised).
- *   person    — a person named in MahaRERA promoter filings (rera_promoter_persons) has the same name as one filed for a
+ *   website   - the promoter is attached to the same official developer website (developer_site_entities).
+ *   director  - the promoter shares a director DIN with a member (promoter_directors).
+ *   address   - same registered office address as a member (normalised).
+ *   person    - a person named in MahaRERA promoter filings (rera_promoter_persons) has the same name as one filed for a
  *               member. Names are not unique, so this is weaker and shown as "same name, not verified by DIN".
- *   project   — the promoter's projects are registered under the brand's name ("Godrej Reserve" for an SPV).
- *   name      — the promoter's name starts with the same distinctive word as the brand.
+ *   project   - the promoter's projects are registered under the brand's name ("Godrej Reserve" for an SPV).
+ *   name      - the promoter's name starts with the same distinctive word as the brand.
  */
 
 export type SignalKind = "website" | "director" | "address" | "person" | "project" | "name";

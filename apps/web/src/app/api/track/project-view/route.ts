@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/consent-shared";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { publishedProjectId, recordProjectView } from "@/lib/analytics/project-views";
@@ -66,10 +67,14 @@ export async function POST(req: NextRequest) {
     const projectId = await publishedProjectId(parsed.data.p);
     if (!projectId) return done(false, "unknown_project");
 
-    const optOut = privacyOptOut({ dnt: h.get("dnt"), gpc: h.get("sec-gpc"), client: parsed.data.np });
-    let key: string | null = null; // null: aggregate-only view (DNT / GPC)
+    const jar = await cookies();
+    // Cookie consent (lib/consent-shared): without analytics consent the visit is counted like DNT / GPC, in the
+    // aggregate only, and an existing visitor cookie is removed.
+    const analyticsOk = parseConsent(jar.get(CONSENT_COOKIE)?.value)?.analytics === true;
+    const optOut = !analyticsOk || privacyOptOut({ dnt: h.get("dnt"), gpc: h.get("sec-gpc"), client: parsed.data.np });
+    if (!analyticsOk && jar.get(VISITOR_COOKIE)) jar.delete(VISITOR_COOKIE);
+    let key: string | null = null; // null: aggregate-only view (DNT / GPC / no analytics consent)
     if (!optOut) {
-      const jar = await cookies();
       const sent = jar.get(VISITOR_COOKIE)?.value;
       // The cookie sent with this request wins (it survives sign-in); a signed-in customer without one is keyed by
       // user id (cookies blocked, or the first beacon before the cookie below is stored).

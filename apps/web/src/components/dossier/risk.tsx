@@ -73,7 +73,7 @@ export function RiskAssessmentModule({ m, team }: { m: RiskModule; team: boolean
           <div><dt className="text-xs text-ink-2">Overall band</dt><dd className="mt-1"><Band band={d.band} /></dd></div>
           <div><dt className="text-xs text-ink-2">Weighted score</dt><dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-ink">{Number(d.score).toFixed(1)}<span className="text-sm font-normal text-ink-3"> / 100</span></dd></div>
           <div><dt className="text-xs text-ink-2">Data coverage score</dt><dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-ink">{pct(d.coverage)}</dd></div>
-          <div><dt className="text-xs text-ink-2">Assessed</dt><dd className="mt-1 text-sm font-medium text-ink">{fmtDate("computedAt" in d ? (d.computedAt as string) : d.asOf) ?? "—"}</dd></div>
+          <div><dt className="text-xs text-ink-2">Assessed</dt><dd className="mt-1 text-sm font-medium text-ink">{fmtDate("computedAt" in d ? (d.computedAt as string) : d.asOf) ?? "–"}</dd></div>
         </dl>
         <p className="mt-3 text-xs text-ink-3">Coverage is shown separately from the score: a low score with low coverage is not a sign of low risk.</p>
       </DataCard>

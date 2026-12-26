@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "maplibre-gl/dist/maplibre-gl.css";
 
 /*
  * Design tokens: "Warm editorial". See design-system/mmr-property-map/MASTER.md.
@@ -192,7 +191,7 @@ label:has(> input[type="radio"]) {
   }
 }
 
-/* Skip link — first focusable element; visible only when focused. */
+/* Skip link - first focusable element; visible only when focused. */
 .skip-link {
   position: absolute;
   left: 8px;
@@ -226,11 +225,6 @@ label:has(> input[type="radio"]) {
 }
 
 /* Map popups: ivory card, serif title, brass rule, soft warm shadow. */
-.maplibregl-popup-content { border-radius: var(--radius-lg); padding: 12px 14px; background: var(--surface); box-shadow: var(--shadow-3); font-family: var(--font-sans); color: var(--ink-2); }
-.maplibregl-popup-anchor-top .maplibregl-popup-tip, .maplibregl-popup-anchor-top-left .maplibregl-popup-tip, .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--surface); }
-.maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--surface); }
-.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--surface); }
-.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--surface); }
 .vp-popup { display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); }
 .vp-popup-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.3; }
 .vp-popup-title:hover { text-decoration: underline; text-decoration-color: var(--accent); }
@@ -239,12 +233,8 @@ label:has(> input[type="radio"]) {
 .vp-popup-link { margin-top: 4px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Accessibility: links in the map attribution are underlined, not colour-only. */
-.maplibregl-ctrl-attrib a { text-decoration: underline; }
 
 /* Map popup card (project preview) */
-.vp-card-popup .maplibregl-popup-content { padding: 0; overflow: hidden; border-radius: var(--radius-xl); width: min(300px, calc(100vw - 32px)); box-shadow: var(--shadow-3); }
-.vp-card-popup .maplibregl-popup-close-button { width: 44px; height: 44px; z-index: 2; top: 2px; right: 2px; border-radius: 9999px; background: radial-gradient(circle, var(--surface) 0 15px, rgb(27 35 51 / 0.16) 15.5px 16.5px, transparent 17px); color: var(--ink); font-size: 18px; line-height: 1; }
-.vp-card-popup .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .vp-card-hero { height: 92px; display: grid; place-items: center; background: radial-gradient(120% 140% at 0% 0%, var(--navy-2) 0%, var(--navy) 60%); border-bottom: 2px solid var(--accent); }
 .vp-card-mono { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 9999px; background: var(--surface); color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: 19px; box-shadow: 0 0 0 3px rgb(255 253 249 / 0.25), var(--shadow-2); }
 .vp-card-body { display: grid; gap: 4px; padding: 14px 16px; font-size: 12px; color: var(--ink-2); }
@@ -306,9 +296,7 @@ label:has(> input[type="radio"]) {
 .vp-card-approx { font-size: 11px; font-weight: 600; color: var(--indicative-strong); }
 
 /* Project cards sit above the map's own overlays (legend, search), so their buttons are never covered. */
-.maplibregl-popup.vp-card-popup { z-index: 15; }
 /* Desktop hover preview (owner request 2026-11-18): same card, a little shorter hero; no close button needed. */
-.vp-card-hover .maplibregl-popup-close-button { display: none; }
 .vp-card-hover .vp-card-hero-img { height: 112px; }
 
 /* Narrow screens: the preview is a compact bottom card (MapView .vp-sheet, max 40% of the viewport) instead of a
@@ -322,7 +310,6 @@ label:has(> input[type="radio"]) {
 .vp-sheet .vp-stack-list { max-height: none; }
 .vp-sheet .vp-stack-back { padding: 0 16px; }
 /* The zoom / locate buttons under the open card are hidden (half-covered buttons are not usable targets). */
-[data-sheet-open] .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group, [data-sheet-open] .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) { .vp-sheet:not([hidden]) { animation: vp-sheet-in 180ms ease-out; } }
 @keyframes vp-sheet-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 

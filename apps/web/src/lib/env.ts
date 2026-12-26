@@ -40,7 +40,7 @@ export function env(): ServerEnv {
   const parsed = schema.safeParse(blankToUndefined);
   if (!parsed.success) {
     const msg = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
-    throw new Error(`Invalid server environment — ${msg}`);
+    throw new Error(`Invalid server environment: ${msg}`);
   }
   cached = parsed.data;
   return cached;

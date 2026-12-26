@@ -104,7 +104,7 @@ describe("options: IST times, rupees, ID-number guard", async () => {
   });
   it("formats in IST and computes IST day bounds", () => {
     expect(o.formatIst("2026-11-23 10:00:00")).toMatch(/23 Nov 2026.*3:30.*pm IST/i);
-    expect(o.formatIst(null)).toBe("—");
+    expect(o.formatIst(null)).toBe("–");
     expect(o.formatDay("2026-02-01")).toMatch(/1 Feb 2026/);
     expect(o.istToday(new Date("2026-11-23T20:00:00Z"))).toBe("2026-11-24");
     expect(o.istDayBoundsUtc(new Date("2026-11-23T20:00:00Z"))).toEqual({ start: "2026-11-23 18:30:00", end: "2026-11-24 18:30:00" });

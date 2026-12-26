@@ -4,17 +4,18 @@ import { ContentPage, EffectiveDate, Prose } from "@/components/content/ContentP
 import { formatLongDate } from "@/lib/content/dates";
 import { getSiteSettings } from "@/lib/content/settings";
 import { DATA_DISCLAIMER } from "@/lib/dd/source-label";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "The terms that apply when you use the Vantique Properties website.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of use",
   description: DESCRIPTION,
   alternates: { canonical: "/terms" },
   openGraph: { title: "Terms of use · Vantique Properties", description: DESCRIPTION, url: "/terms", type: "article" },
-};
+});
 
 /** Draft terms; must be reviewed by the owner's lawyer before go-live (admin checklist). */
 export default async function TermsPage() {

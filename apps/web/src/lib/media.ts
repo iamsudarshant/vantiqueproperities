@@ -14,15 +14,15 @@ export type AnyRights = Rights | (typeof PIPELINE_RIGHTS)[number];
 export const RIGHTS_LABEL: Record<AnyRights, string> = {
   official_regulatory: "Official regulatory document (shown only after editor approval)",
   official_builder: "Developer's official material (shown only after editor approval)",
-  third_party_reference_only: "Third-party — reference only, never displayed",
+  third_party_reference_only: "Third-party: reference only, never displayed",
   owned: "Our own (we created it)",
   licensed: "Licensed (paid/contract)",
   developer_permission: "Developer gave written permission",
   public_domain: "Public domain",
   cc_licence: "Creative Commons licence",
   platform_embed: "Official platform embed (e.g. developer's YouTube)",
-  link_only: "Link only — do not display",
-  unknown: "Unknown — do not display",
+  link_only: "Link only: do not display",
+  unknown: "Unknown: do not display",
 };
 
 /** Detect file type from magic bytes (never trust the browser-supplied MIME type). */

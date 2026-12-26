@@ -43,7 +43,7 @@ export default async function SecurityPage() {
           <div>
             <h1 id="mpin-heading" className="text-2xl font-semibold text-ink">Change MPIN</h1>
             <p className="text-sm text-ink-2">
-              {hasMpin ? `Last set ${row?.mpin_set_at ? `${row.mpin_set_at.slice(0, 10)} (UTC)` : "—"}.` : "MPIN sign-in is not set up for this account."}
+              {hasMpin ? `Last set ${row?.mpin_set_at ? `${row.mpin_set_at.slice(0, 10)} (UTC)` : "–"}.` : "MPIN sign-in is not set up for this account."}
             </p>
           </div>
         </div>

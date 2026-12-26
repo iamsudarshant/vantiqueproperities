@@ -10,7 +10,7 @@ import { canManageCrm } from "@/lib/crm/scope";
 export const dynamic = "force-dynamic";
 
 const RANGES = [30, 90, 365] as const;
-const pct = (n: number, d: number) => (d > 0 ? `${Math.round((n / d) * 100)}%` : "—");
+const pct = (n: number, d: number) => (d > 0 ? `${Math.round((n / d) * 100)}%` : "–");
 
 /** Reports & analytics (editors and admins): pipeline, sources, agents, monthly trend, lost reasons. */
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -44,7 +44,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <KeyValueTable caption="Pipeline by stage (all current leads)" rows={STAGES.map((s) => [STAGE_LABEL[s], stageCount.get(s) ?? 0])} />
         <KeyValueTable
           caption="Average days in current stage (open leads)"
-          rows={ACTIVE_STAGES.map((s) => [STAGE_LABEL[s], avg.get(s) == null ? "—" : `${avg.get(s)} d`])}
+          rows={ACTIVE_STAGES.map((s) => [STAGE_LABEL[s], avg.get(s) == null ? "–" : `${avg.get(s)} d`])}
         />
       </div>
 
@@ -73,7 +73,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                 <tr key={a.id ?? "none"}>
                   <td className={tdCls}>{a.label ?? <span className="text-indicative">Unassigned</span>}</td>
                   <td className={tdCls}>{a.total}</td><td className={tdCls}>{a.open}</td><td className={tdCls}>{a.won}</td><td className={tdCls}>{a.lost}</td>
-                  <td className={tdCls}>{pct(a.won, a.total)}</td><td className={`${tdCls} ${a.overdue ? "font-semibold text-danger" : ""}`}>{a.id == null ? "—" : a.overdue}</td>
+                  <td className={tdCls}>{pct(a.won, a.total)}</td><td className={`${tdCls} ${a.overdue ? "font-semibold text-danger" : ""}`}>{a.id == null ? "–" : a.overdue}</td>
                 </tr>
               ))}
               {r.byAgent.length === 0 && <tr><td className={`${tdCls} text-ink-3`} colSpan={7}>No leads in this period.</td></tr>}

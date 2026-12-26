@@ -29,7 +29,7 @@ function Value({ f }: { f: FieldView }) {
     <span className="block">
       {orig}
       {f.unit === "sqm" && f.normalized != null && (
-        <span className="block text-xs tabular-nums text-ink-2">{fmt2(Number(f.normalized))} sq m · {f.sqft != null ? fmt2(f.sqft) : "—"} sq ft</span>
+        <span className="block text-xs tabular-nums text-ink-2">{fmt2(Number(f.normalized))} sq m · {f.sqft != null ? fmt2(f.sqft) : "–"} sq ft</span>
       )}
       {f.unit !== "sqm" && f.normalized != null && f.normalized !== f.original && <span className="block text-xs text-ink-2">normalised: {scrub(f.normalized)}{f.unit ? ` (${f.unit})` : ""}</span>}
       {f.note && <span className="block text-xs text-ink-3">{scrub(f.note)}</span>}
@@ -81,7 +81,7 @@ export default async function SourceFilePage({ params }: { params: Promise<{ id:
       <PageHeader
         back={{ href: "/admin/source-files", label: "Source files" }}
         title={<span className="wrap-anywhere">{recordLabel(file.id, file.relatedReraId, file.projectName)}</span>}
-        description={<>{file.kind} · {(file.bytes / 1024 / 1024).toFixed(1)} MB · first seen {fmtDate(file.firstSeen) ?? "—"} · processed {fmtDate(file.processedAt) ?? "not yet"}</>}
+        description={<>{file.kind} · {(file.bytes / 1024 / 1024).toFixed(1)} MB · first seen {fmtDate(file.firstSeen) ?? "–"} · processed {fmtDate(file.processedAt) ?? "not yet"}</>}
         actions={<a href={file.originalUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-sm font-medium text-accent underline underline-offset-2">Open evidence<ArrowSquareOut size={16} aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>}
       >
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
@@ -159,8 +159,8 @@ export default async function SourceFilePage({ params }: { params: Promise<{ id:
                 {d.conflicts.map((c) => (
                   <li key={c.id} className="py-2">
                     <p className="wrap-anywhere font-mono text-xs text-ink-2">{c.entity}.{c.field}</p>
-                    <p className="wrap-anywhere"><span className="text-ink-2">{scrub(c.sourceA)}:</span> {scrub(c.valueA) ?? "—"}</p>
-                    <p className="wrap-anywhere"><span className="text-ink-2">{scrub(c.sourceB)}:</span> {scrub(c.valueB) ?? "—"}</p>
+                    <p className="wrap-anywhere"><span className="text-ink-2">{scrub(c.sourceA)}:</span> {scrub(c.valueA) ?? "–"}</p>
+                    <p className="wrap-anywhere"><span className="text-ink-2">{scrub(c.sourceB)}:</span> {scrub(c.valueB) ?? "–"}</p>
                     <p className="mt-0.5">{c.resolution ? <Badge tone="verified">Resolved: {c.resolution}</Badge> : <Badge tone="indicative">Open</Badge>}</p>
                   </li>
                 ))}

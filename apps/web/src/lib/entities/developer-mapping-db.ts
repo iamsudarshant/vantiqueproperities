@@ -283,7 +283,7 @@ export async function linkPromoters(req: LinkRequest): Promise<number[]> {
     const out: number[] = [];
     for (const id of req.developerIds) {
       const sig = signals.get(id);
-      const evidence = (sig?.length ? `${req.evidence} — ${evidenceFromSignals(sig)}` : req.evidence).slice(0, 1000);
+      const evidence = (sig?.length ? `${req.evidence} · ${evidenceFromSignals(sig)}` : req.evidence).slice(0, 1000);
       out.push(...(await linkPromoter(conn, req.groupId, { developerId: id, evidence, confidence: req.confidence, method: "manual", status: req.status, userId: req.userId })));
     }
     return out;

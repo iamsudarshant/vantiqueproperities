@@ -106,7 +106,7 @@ type OwnerHit = { nameMatch: boolean; matchId: number | null; projectMatches: nu
  */
 async function searchOwners(q: string): Promise<Map<string, OwnerHit>> {
   const like = likeTerm(q);
-  // Step 1 (one scan, semi-joins): candidate projects — name match, promoter legal-name match, or brand-name match.
+  // Step 1 (one scan, semi-joins): candidate projects - name match, promoter legal-name match, or brand-name match.
   const cand = await query<{ id: number }>(
     `SELECT p.id FROM projects p WHERE p.is_published = 1 AND (p.name LIKE ?
         OR p.developer_id IN (SELECT d1.id FROM developers d1 WHERE d1.legal_name LIKE ?)

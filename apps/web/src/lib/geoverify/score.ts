@@ -49,7 +49,7 @@ export type PincodeCheck = { status: "consistent" | "inconsistent" | "unknown"; 
 
 /**
  * Postcode points (OSM features carrying addr:postcode) grouped by pincode. Used to check that a point lies in
- * the area where that pincode is actually used — never to place a pin.
+ * the area where that pincode is actually used - never to place a pin.
  */
 export class PincodeIndex {
   private readonly byCode = new Map<string, Array<{ lat: number; lng: number }>>();

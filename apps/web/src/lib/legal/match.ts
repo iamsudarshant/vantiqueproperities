@@ -1,7 +1,7 @@
 /**
  * Match legal list records (IBBI etc.) to our promoters. Pure; unit-tested in match.test.ts.
  *
- * Publishable (auto-accepted) matches — exact only:
+ * Publishable (auto-accepted) matches - exact only:
  *   1. CIN/LLPIN printed on the record equals a CIN/LLPIN we hold for the promoter ......... cin, 0.9
  *   2. Exact normalised legal name (entities/normalise.ts key), and both names are a registered
  *      company/LLP form (ROC names are unique by law) ........................................ legal_name, 0.7

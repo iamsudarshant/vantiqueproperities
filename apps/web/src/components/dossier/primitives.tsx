@@ -47,14 +47,14 @@ export function fmtDate(v: string | null | undefined): string | null {
 const nf2 = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const fmt2 = (n: number) => nf2.format(n);
 export const fmtInt = (n: number | null | undefined) => (n == null ? null : n.toLocaleString("en-IN"));
-export const pct = (x: number | null | undefined) => (x == null ? "—" : `${Math.round(Number(x) * 100)}%`);
+export const pct = (x: number | null | undefined) => (x == null ? "–" : `${Math.round(Number(x) * 100)}%`);
 
 /** sq m (as filed) and sq ft (converted), both at 2 dp. */
 export function Area({ v }: { v: { sqm: number; sqft: number | null } | null | undefined }) {
   if (!v) return <Missing />;
   return (
     <span className="tabular-nums" title={`As filed: ${v.sqm} sq m`}>
-      {fmt2(v.sqm)} sq m <span className="font-normal text-ink-2">· {v.sqft == null ? "—" : fmt2(v.sqft)} sq ft</span>
+      {fmt2(v.sqm)} sq m <span className="font-normal text-ink-2">· {v.sqft == null ? "–" : fmt2(v.sqft)} sq ft</span>
     </span>
   );
 }
@@ -158,7 +158,7 @@ export function CitationLine({ cites, fallback, team, fallbackStatus }: { cites:
 
 /** Per-row evidence citation (complaints, encumbrances): the MahaRERA assessment; team members get a link to the record. */
 export function FileRef({ file, team }: { file: { fileId: number } | null | undefined; team: boolean }) {
-  if (!file) return <Missing>—</Missing>;
+  if (!file) return <Missing>–</Missing>;
   return team ? <a href={`/admin/source-files/${file.fileId}`} className={linkCls}>{MAHARERA_ASSESSMENT_SHORT}</a> : <span>{MAHARERA_ASSESSMENT_SHORT}</span>;
 }
 

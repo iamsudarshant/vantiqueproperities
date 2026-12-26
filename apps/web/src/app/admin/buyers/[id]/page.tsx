@@ -58,12 +58,12 @@ export default async function BuyerPage({ params }: { params: Promise<{ id: stri
     const v = (k: string) => (p[k] == null ? "" : String(p[k]));
     switch (kind) {
       case "stage": return `${isStage(p.from) ? STAGE_LABEL[p.from] : v("from")} → ${isStage(p.to) ? STAGE_LABEL[p.to] : v("to")}`;
-      case "contact": return `${optionLabel(v("method"))}: ${optionLabel(v("outcome"))}${p.text ? ` — ${v("text")}` : ""}`;
-      case "follow_up": return `${optionLabel(v("type"))} due ${formatIst(v("due"))}${p.text ? ` — ${v("text")}` : ""}`;
-      case "follow_up_done": return `${optionLabel(v("status"))}${p.text ? ` — ${v("text")}` : ""}`;
+      case "contact": return `${optionLabel(v("method"))}: ${optionLabel(v("outcome"))}${p.text ? ` · ${v("text")}` : ""}`;
+      case "follow_up": return `${optionLabel(v("type"))} due ${formatIst(v("due"))}${p.text ? ` · ${v("text")}` : ""}`;
+      case "follow_up_done": return `${optionLabel(v("status"))}${p.text ? ` · ${v("text")}` : ""}`;
       case "visit": return `For ${formatIst(v("at"))}`;
-      case "visit_update": return `${optionLabel(v("status"))}${p.text ? ` — ${v("text")}` : ""}`;
-      case "offer": return `${optionLabel(v("status"))}${p.text ? ` — ${v("text")}` : ""}`;
+      case "visit_update": return `${optionLabel(v("status"))}${p.text ? ` · ${v("text")}` : ""}`;
+      case "offer": return `${optionLabel(v("status"))}${p.text ? ` · ${v("text")}` : ""}`;
       case "document": return `${v("doc")}: ${optionLabel(v("status"))}`;
       case "note": return v("text");
       default: return "";

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 const PER_PAGE = 50;
 
 /**
- * GET /api/admin/crm/leads?segment=&q=&source=&priority=&agent=&from=&to=&sort=&dir=&page= — paged lead list as JSON
+ * GET /api/admin/crm/leads?segment=&q=&source=&priority=&agent=&from=&to=&sort=&dir=&page= - paged lead list as JSON
  * (agents and above, else 404). Scoped on the server: agents only ever receive leads assigned to them, whatever
  * filters they send. At most 50 rows per page.
  */

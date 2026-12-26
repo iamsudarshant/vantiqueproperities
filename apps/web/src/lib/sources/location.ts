@@ -1,6 +1,6 @@
 import "server-only";
 /**
- * Agent H — location context and coordinate validation (DB side).
+ * Agent H - location context and coordinate validation (DB side).
  *
  * - POIs within 2 km from infra_features (Wikidata stations / airports, OSM highways). A bbox prefilter runs in SQL
  *   (lat/lng for points, min/max columns for lines); points use vp_distance_m (haversine), highway LineStrings a

@@ -196,7 +196,7 @@ export default async function DataImportsPage({ searchParams }: { searchParams: 
                   <tr key={r.id}>
                     <td className={`${tdCls} tabular-nums`}>{r.year}</td>
                     <td className={tdCls}>{[r.village, r.taluka, r.district].filter(Boolean).join(", ")}</td>
-                    <td className={tdCls}>{r.zone ?? "—"}</td>
+                    <td className={tdCls}>{r.zone ?? "–"}</td>
                     <td className={`${tdCls} text-right tabular-nums`}>{Number(r.rate_per_sqm).toLocaleString("en-IN")}</td>
                     <td className={`${tdCls} text-xs text-ink-2`}>{r.source_ref}</td>
                   </tr>

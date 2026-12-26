@@ -104,7 +104,7 @@ export default async function AdminDeveloper({ params, searchParams }: { params:
                 {brand.overrides.map((o) => (
                   <tr key={o.projectId} data-override={o.projectId}>
                     <td className={tdCls}><Link href={`/projects/${o.projectSlug}`} className="text-accent underline">{o.projectName}</Link><span className="block font-mono text-xs text-ink-3">{o.reraIds}</span></td>
-                    <td className={`${tdCls} text-xs`}>{o.promoter ?? "—"}</td>
+                    <td className={`${tdCls} text-xs`}>{o.promoter ?? "–"}</td>
                     <td className={`${tdCls} max-w-md text-xs text-ink-2 wrap-anywhere`}>{o.note}</td>
                     <td className={tdCls}><RemoveOverrideButton groupId={brand.id} projectId={o.projectId} name={o.projectName} /></td>
                   </tr>

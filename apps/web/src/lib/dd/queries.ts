@@ -8,7 +8,7 @@ import { publicRiskView, type RiskReport } from "./risk";
 /**
  * Read models for Admin → Source files and the 20-module project dossier (no UI here).
  * Sensitive L1 values (bank account numbers) never leave this module: they are replaced by SENSITIVE_PLACEHOLDER.
- * Every dossier module returns { status: "ok", data } or { status: "missing", reason } — never silently empty.
+ * Every dossier module returns { status: "ok", data } or { status: "missing", reason } - never silently empty.
  */
 
 export const SENSITIVE_PLACEHOLDER = "[withheld: bank account details are kept in the source file only]";
@@ -263,7 +263,7 @@ export async function getProjectDossier(reraIdRaw: string, opts: { team: boolean
   const pendingReviewNote = (rows: RowDataPacket[]) => rows.some((r) => r.review_status === "pending");
   // Non-compliance applications (MahaRERA page) are regulator records about an order: shown with the complaints.
   const nonComplianceRows = nonCompliance.map((n) => ({ complaintNo: (n.complaint_no as string | null) ?? null, appliedOn: n.applied_on ?? null, order: (n.order_text as string | null) ?? null, file: fileLink(n.source_file_id) }));
-  // Legal history, title, approvals and encumbrance findings (research_findings) — public only once accepted.
+  // Legal history, title, approvals and encumbrance findings (research_findings) - public only once accepted.
   const legalFindings = visibleFindings
     .filter((f) => !["location_check", "court_search"].includes(String(f.finding_type)))
     .map((f) => ({ id: Number(f.id), type: String(f.finding_type), nature: String(f.nature), severity: String(f.severity), adverse: !!Number(f.adverse), title: String(f.title), detail: (f.detail as string | null) ?? null, sourceName: String(f.source_name), sourceUrl: (f.source_url as string | null) ?? null, fetchedAt: f.fetched_at, reviewStatus: String(f.review_status) }));

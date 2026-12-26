@@ -44,11 +44,11 @@ export default async function NegotiationsPage({ searchParams }: { searchParams:
                   </td>
                   <td className={`${tdCls} text-ink-2`}>{r.project_name ?? "General"}</td>
                   <td className={tdCls}>{r.offer_status ? <CrmStatusBadge status={r.offer_status} /> : <span className="text-ink-3">No offer yet</span>}</td>
-                  <td className={`${tdCls} whitespace-nowrap`}>{r.offered_price ? formatInr(r.offered_price) : "—"}</td>
-                  <td className={`${tdCls} whitespace-nowrap`}>{r.expected_price ? formatInr(r.expected_price) : "—"}</td>
+                  <td className={`${tdCls} whitespace-nowrap`}>{r.offered_price ? formatInr(r.offered_price) : "–"}</td>
+                  <td className={`${tdCls} whitespace-nowrap`}>{r.expected_price ? formatInr(r.expected_price) : "–"}</td>
                   <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{formatIst(r.last_offer_at)}<span className="block text-xs text-ink-3">{r.offers} update{r.offers === 1 ? "" : "s"}</span></td>
                   <td className={`${tdCls} text-ink-2`}>{r.assignee ?? "Unassigned"}</td>
-                  <td className={`${tdCls} tabular-nums text-ink-2`}>{daysSince(r.stage_changed_at) ?? "—"} d</td>
+                  <td className={`${tdCls} tabular-nums text-ink-2`}>{daysSince(r.stage_changed_at) ?? "–"} d</td>
                 </tr>
               ))}
             </tbody>

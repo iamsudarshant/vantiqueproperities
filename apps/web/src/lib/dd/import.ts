@@ -188,7 +188,7 @@ export async function importVerification(opts: { dir?: string } = {}): Promise<O
           sum.ignored++;
           continue;
         }
-        const note = `verifier: ${ck.verdict}${ck.note ? ` — ${ck.note}` : ""}`.slice(0, 1000);
+        const note = `verifier: ${ck.verdict}${ck.note ? ` · ${ck.note}` : ""}`.slice(0, 1000);
         const exact = "(field_path = ? OR field_path LIKE ? OR field_path LIKE ?)";
         const ps = [fp, pathPrefixLike(`${fp}.`), pathPrefixLike(`${fp}[`)];
         if (ck.verdict === "confirmed") {

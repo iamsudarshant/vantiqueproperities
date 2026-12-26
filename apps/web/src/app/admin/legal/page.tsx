@@ -161,13 +161,13 @@ export default async function LegalAdminPage({ searchParams }: { searchParams: P
                 <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
                   <div className="rounded-md bg-surface-2 p-2">
                     <dt className="text-xs font-semibold uppercase tracking-wide text-ink-2">Record says</dt>
-                    <dd className="wrap-anywhere text-ink">{r.parties ?? "—"}</dd>
+                    <dd className="wrap-anywhere text-ink">{r.parties ?? "–"}</dd>
                     <dd className="text-ink-2">{r.caseType ?? ""}{r.orderDate ? ` · ${r.orderDate}` : ""}{r.status ? ` · ${r.status}` : ""} · {r.caseNo}</dd>
                   </div>
                   <div className="rounded-md bg-surface-2 p-2">
                     <dt className="text-xs font-semibold uppercase tracking-wide text-ink-2">Our promoter</dt>
                     <dd className="wrap-anywhere text-ink">
-                      {r.developerSlug ? <Link href={`/admin/promoters/${r.developerId}`} className="font-medium underline underline-offset-2 hover:text-accent">{r.developerName}</Link> : r.developerName ?? "—"}
+                      {r.developerSlug ? <Link href={`/admin/promoters/${r.developerId}`} className="font-medium underline underline-offset-2 hover:text-accent">{r.developerName}</Link> : r.developerName ?? "–"}
                       {r.reraId ? <span className="text-ink-2"> · project {r.reraId}</span> : null}
                     </dd>
                     <dd className="text-ink-2">#{r.developerId} · {r.projects} project(s){r.matchNote ? ` · ${r.matchNote}` : ""}</dd>
@@ -211,7 +211,7 @@ export default async function LegalAdminPage({ searchParams }: { searchParams: P
                     <th scope="row" className={`${tdCls} text-left font-medium text-ink`}>{s.name}<div className="font-mono text-xs font-normal text-ink-3">{s.code}</div></th>
                     <td className={tdCls}><Badge tone={ACCESS_TONE[s.access] ?? "neutral"}>{s.access.replace(/_/g, " ")}</Badge></td>
                     <td className={`${tdCls} whitespace-nowrap text-xs text-ink-2`}>
-                      {c ? <>{Number(c.n).toLocaleString("en-IN")} records<br />{c.completed_at ? `complete ${c.completed_at} UTC` : `in progress: page ${c.next_page}/${c.total_pages ?? "?"}`}</> : "—"}
+                      {c ? <>{Number(c.n).toLocaleString("en-IN")} records<br />{c.completed_at ? `complete ${c.completed_at} UTC` : `in progress: page ${c.next_page}/${c.total_pages ?? "?"}`}</> : "–"}
                     </td>
                     <td className={`${tdCls} text-xs text-ink-2`}>{s.notes}</td>
                   </tr>

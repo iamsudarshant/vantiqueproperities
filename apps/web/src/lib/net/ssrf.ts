@@ -1,8 +1,8 @@
 /**
  * SSRF guard for outbound requests to third-party URLs (developer sites, image hosts).
  *
- * Every URL — the first request and every redirect hop, because callers use `redirect: "manual"` and send each
- * hop through the guarded fetch — must be http(s), and its host must resolve ONLY to public unicast addresses.
+ * Every URL - the first request and every redirect hop, because callers use `redirect: "manual"` and send each
+ * hop through the guarded fetch - must be http(s), and its host must resolve ONLY to public unicast addresses.
  * Private, loopback, link-local, CGNAT, multicast, reserved and documentation ranges are refused, for IPv4 and
  * IPv6 (including IPv4-mapped / NAT64 / 6to4 / Teredo forms that embed an IPv4 address).
  *

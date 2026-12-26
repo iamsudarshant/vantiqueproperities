@@ -382,7 +382,7 @@ export function translate(sql: string, rawValues: unknown = []): Translated {
         : v.map(addParam).join(", ");
     } else {
       const ph = addParam(v);
-      // untyped parameter in "? IS [NOT] NULL" — give it a type PostgreSQL can resolve
+      // untyped parameter in "? IS [NOT] NULL" - give it a type PostgreSQL can resolve
       // and in "? - INTERVAL n UNIT" (MySQL date arithmetic on a date string; PostgreSQL would read it as an interval)
       const rest = s.slice(i + 1);
       text += /^\s+IS\s+(NOT\s+)?NULL\b/i.test(rest) ? `CAST(${ph} AS text)`

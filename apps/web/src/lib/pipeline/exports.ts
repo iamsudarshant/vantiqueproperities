@@ -253,7 +253,7 @@ export async function pilotReport(): Promise<string> {
   const polite = (req: number) => formatDuration(50_000 * req * 2.5);
 
   const lines = [
-    `# Pilot report — Phase 0 (setup and pilot)`,
+    `# Pilot report: Phase 0 (setup and pilot)`,
     ``,
     `Generated ${new Date().toISOString()} (UTC) from database \`${meta.db}\` (${Number(meta.registry).toLocaleString("en-IN")} registrations in the registry).`,
     `All figures below are read from \`pipeline_jobs\`, \`pipeline_batches\`, \`rera_registrations\` and \`rera_project_details\` at export time.`,

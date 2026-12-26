@@ -96,7 +96,7 @@ export function LitigationImportForm() {
                     <tr key={p.rowNum}>
                       <td className={`${tdCls} tabular-nums`}>{p.rowNum}</td>
                       <td className={tdCls}>{p.forum.replace(/_/g, " ")} · {p.caseNo}</td>
-                      <td className={tdCls}>{[p.reraId, p.developerName].filter(Boolean).join(" · ") || "—"}</td>
+                      <td className={tdCls}>{[p.reraId, p.developerName].filter(Boolean).join(" · ") || "–"}</td>
                       <td className={tdCls}>{p.method.replace(/_/g, " ")}</td>
                       <td className={`${tdCls} tabular-nums`}>
                         <Badge tone={p.reviewStatus === "pending" ? "indicative" : "verified"}>{p.confidence.toFixed(2)} {p.reviewStatus === "pending" ? "review" : "accepted"}</Badge>

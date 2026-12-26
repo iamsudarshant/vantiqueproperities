@@ -16,7 +16,7 @@ function lastMod(v: string | Date | null | undefined): Date | undefined {
 /**
  * Sitemap: home, the /projects and /areas indexes, content pages (about, legal, FAQ, contact, careers, blog + posts), area pages, developers with ongoing
  * projects, and ongoing/extended projects.
- * (~10k URLs — under the 50k-per-sitemap limit.)
+ * (~10k URLs - under the 50k-per-sitemap limit.)
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, devs, areas, posts, builders] = await Promise.all([
@@ -43,9 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     content("/about", 0.5, "monthly"),
     content("/faq", 0.5, "monthly"),
     content("/contact", 0.4, "yearly"),
+    content("/consultation", 0.4, "yearly"),
     content("/careers", 0.3, "weekly"),
     content("/blog", 0.5, "weekly"),
     content("/privacy", 0.2, "yearly"),
+    content("/cookies", 0.2, "yearly"),
     content("/terms", 0.2, "yearly"),
     content("/disclaimer", 0.2, "yearly"),
     ...posts.map((p) => ({ url: `${BASE}/blog/${p.slug}`, lastModified: new Date(`${p.updatedAt.replace(" ", "T")}Z`), changeFrequency: "monthly" as const, priority: 0.5 })),

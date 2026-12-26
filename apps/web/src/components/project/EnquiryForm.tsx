@@ -63,7 +63,7 @@ export function EnquiryForm({ projectSlug, projectName }: { projectSlug?: string
     return (
       <div role="status" className="rounded-lg border border-line bg-surface p-5 text-center text-sm">
         <CheckCircle size={32} weight="fill" className="mx-auto text-verified" aria-hidden />
-        <p className="mt-2 text-base font-semibold text-ink">Thank you — enquiry received{s.id ? ` (#${s.id})` : ""}.</p>
+        <p className="mt-2 text-base font-semibold text-ink">Thank you, your enquiry is received{s.id ? ` (#${s.id})` : ""}.</p>
         <p className="mt-1 text-ink-2">Our team will contact you using the details you gave. We do not share your details with anyone else without asking.</p>
       </div>
     );

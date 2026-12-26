@@ -35,7 +35,7 @@ export function DeviceList({ devices, revoke }: { devices: DeviceRow[]; revoke: 
                   <td className={`${tdCls} text-ink`}>{d.user} <span className="text-xs text-ink-3">({d.role})</span></td>
                   <td className={tdCls}>{d.device_name ?? "Unnamed device"}</td>
                   <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{d.created_at}</td>
-                  <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{d.last_used_at ?? "—"}</td>
+                  <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{d.last_used_at ?? "–"}</td>
                   <td className={`${tdCls} text-right`}>
                     <form action={revoke}>
                       <input type="hidden" name="deviceId" value={d.id} />

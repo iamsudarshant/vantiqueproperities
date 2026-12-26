@@ -40,8 +40,8 @@ export default async function AdminBlogList({ searchParams }: { searchParams: Pr
                       <div className="text-xs text-ink-3">/blog/{p.slug}</div>
                     </td>
                     <td className={tdCls}>{p.status === "draft" ? <Badge tone="neutral">Draft</Badge> : scheduled ? <Badge tone="info">Scheduled</Badge> : <Badge tone="verified">Published</Badge>}</td>
-                    <td className={`${tdCls} whitespace-nowrap`}>{formatLongDate(p.publishedAt) ?? "—"}</td>
-                    <td className={`${tdCls} whitespace-nowrap`}>{formatLongDate(p.updatedAt) ?? "—"}</td>
+                    <td className={`${tdCls} whitespace-nowrap`}>{formatLongDate(p.publishedAt) ?? "–"}</td>
+                    <td className={`${tdCls} whitespace-nowrap`}>{formatLongDate(p.updatedAt) ?? "–"}</td>
                   </tr>
                 );
               })}

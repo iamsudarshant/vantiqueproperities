@@ -33,7 +33,7 @@ Total Estimated Cost of the Real Estate Project (Rs. in lakhs) : 9,800.00
 Total amount withdrawn from the designated account till date (Rs. in lakhs) : 3,456.78
 `;
 
-const CRORE_INLINE = `Quarterly update — 2026-Q1
+const CRORE_INLINE = `Quarterly update: 2026-Q1
 Units booked : 52
 Funds utilised : Rs. 12.5 crore
 Overall progress (%) : 33

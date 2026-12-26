@@ -46,6 +46,7 @@ export async function GET() {
     "## Optional",
     link("/sitemap.xml", "Sitemap", "every public URL with last-modified dates"),
     link("/privacy", "Privacy policy"),
+    link("/cookies", "Cookie policy"),
     link("/terms", "Terms of use"),
     link("/disclaimer", "Disclaimer"),
     "",

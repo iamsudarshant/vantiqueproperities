@@ -8,6 +8,7 @@ import { Pagination } from "@/components/project/Pagination";
 import { btn, EmptyState } from "@/components/ui";
 import { listBuilders } from "@/lib/builders";
 import { directoryHref, LETTERS } from "@/lib/directory-core";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +27,12 @@ const parse = async (sp: SP) => {
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const p = await parse(searchParams);
-  return {
-    title: "Builders — projects listed on each builder's own website",
+  return pageMeta({
+    title: "Builders: projects listed on each builder's own website",
     description: "Builders in the Mumbai Metropolitan Region and the MahaRERA-registered projects they show on their own websites, including joint developments and projects registered by partner companies.",
     alternates: { canonical: "/builders" },
     robots: p.q || p.letter || p.page > 1 ? { index: false, follow: true } : undefined,
-  };
+  });
 }
 
 export default async function BuildersPage({ searchParams }: { searchParams: SP }) {

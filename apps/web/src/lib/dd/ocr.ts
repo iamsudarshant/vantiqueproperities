@@ -146,7 +146,7 @@ export const pdfExtractor: DocumentExtractor = {
   },
 };
 
-/** TODO: DOCX via mammoth and XLSX via a sheet reader — not installed; these report 'skipped'. */
+/** TODO: DOCX via mammoth and XLSX via a sheet reader - not installed; these report 'skipped'. */
 export const docxExtractor: DocumentExtractor = { engine: "docx", supports: (ext) => ext === ".docx", extract: async () => null };
 export const xlsxExtractor: DocumentExtractor = { engine: "xlsx", supports: (ext) => ext === ".xlsx" || ext === ".csv", extract: async () => null };
 export const DOCUMENT_EXTRACTORS = [pdfExtractor, docxExtractor, xlsxExtractor];

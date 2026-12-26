@@ -43,6 +43,8 @@ const counts = async () => {
 /** Opens the public page in a fresh browser context with `ua` and returns the beacon's JSON answer. */
 async function visit(browser: Browser, baseURL: string | undefined, ua: string) {
   const ctx = await browser.newContext({ userAgent: ua, baseURL });
+  // The visitor accepted analytics cookies (cookie banner); without it a view is counted in the aggregate only.
+  await ctx.addCookies([{ name: "vp_consent", value: "v1.a1.p0", url: baseURL ?? "http://localhost:3000" }]);
   const page = await ctx.newPage();
   const beacon = page.waitForResponse((r) => r.url().includes("/api/track/project-view") && r.request().method() === "POST", { timeout: 20_000 });
   await page.goto(`/projects/${SLUG}`);

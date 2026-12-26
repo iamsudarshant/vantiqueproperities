@@ -10,7 +10,7 @@ const RANK: Record<Status, number> = { ok: 0, warn: 1, fail: 2 };
 
 /**
  * Status of a numeric value against a threshold. Boundaries are exclusive: a value equal to `warn` is still ok
- * (above) — "warn when more than N". A missing value (null/NaN) gets `ifMissing` (default warn: unknown is not ok).
+ * (above) - "warn when more than N". A missing value (null/NaN) gets `ifMissing` (default warn: unknown is not ok).
  */
 export function evalThreshold(value: number | null | undefined, t: Threshold, ifMissing: Status = "warn"): Status {
   if (value == null || Number.isNaN(value)) return ifMissing;

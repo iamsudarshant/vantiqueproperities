@@ -33,7 +33,7 @@ function expiresLabel(r: IpRuleRow): string {
 }
 
 /** Shortened keyed hash: enough to tell offenders apart and to correlate rows, never the address itself. */
-const shortHash = (h: string | null) => (h ? `${h.slice(0, 10)}…` : "—");
+const shortHash = (h: string | null) => (h ? `${h.slice(0, 10)}…` : "–");
 
 /**
  * Admin → Security (security spec §15). Admin only (`requireRole("admin")`: editors and agents get a 404).
@@ -131,7 +131,7 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
               <tbody className={tbodyCls}>
                 {overview.offenders.map((o) => (
                   <tr key={o.ip_hash}>
-                    <td className={`${tdCls} font-mono text-xs`}>{o.ip_prefix ?? "—"}</td>
+                    <td className={`${tdCls} font-mono text-xs`}>{o.ip_prefix ?? "–"}</td>
                     <td className={`${tdCls} font-mono text-xs`} title={o.ip_hash}>{shortHash(o.ip_hash)}</td>
                     <td className={tdCls}>{o.n.toLocaleString("en-IN")}</td>
                     <td className={`${tdCls} text-ink-2`}>{o.categories.split(",").map(capitalize).join(", ")}</td>
@@ -223,11 +223,11 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
                     <td className={tdCls}><Badge tone={SEVERITY_TONE[e.severity] ?? "neutral"}>{capitalize(e.severity)}</Badge></td>
                     <td className={`${tdCls} whitespace-nowrap font-mono text-xs text-ink`}>{e.event}</td>
                     <td className={`${tdCls} whitespace-nowrap font-mono text-xs text-ink-2`}>
-                      {e.ip_prefix ?? "—"}
+                      {e.ip_prefix ?? "–"}
                       <span className="block" title={e.ip_hash ?? undefined}>{shortHash(e.ip_hash)}</span>
                     </td>
-                    <td className={`${tdCls} wrap-anywhere text-ink-2`}>{e.user_label ?? (e.user_id ? `#${e.user_id}` : "—")}</td>
-                    <td className={`${tdCls} wrap-anywhere max-w-56 font-mono text-xs text-ink-2`}>{e.route ?? "—"}</td>
+                    <td className={`${tdCls} wrap-anywhere text-ink-2`}>{e.user_label ?? (e.user_id ? `#${e.user_id}` : "–")}</td>
+                    <td className={`${tdCls} wrap-anywhere max-w-56 font-mono text-xs text-ink-2`}>{e.route ?? "–"}</td>
                     <td className={`${tdCls} wrap-anywhere max-w-96 font-mono text-xs text-ink-2`} title={e.ua ?? undefined}>{e.detail_json ?? ""}</td>
                   </tr>
                 ))}
@@ -339,7 +339,7 @@ function OffenderTable({ offenders, caption }: { offenders: Offender[]; caption:
                 <td className={`${tdCls} whitespace-nowrap font-mono text-xs text-ink`}>
                   {o.ip}
                   <span className="block text-ink-3">
-                    {o.network ?? "—"}
+                    {o.network ?? "–"}
                     {o.countries.length ? ` · ${o.countries.join(", ")}` : ""}
                   </span>
                 </td>
@@ -354,7 +354,7 @@ function OffenderTable({ offenders, caption }: { offenders: Offender[]; caption:
                 </td>
                 <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{o.lastOffenceAt}</td>
                 <td className={`${tdCls} wrap-anywhere min-w-48 max-w-80 text-ink-2`}>
-                  {o.rules.join("; ") || "—"}
+                  {o.rules.join("; ") || "–"}
                   <span className="block text-xs text-ink-3">
                     Max score {o.maxScore} · {o.totalRequests.toLocaleString("en-IN")} request(s)
                   </span>
@@ -410,7 +410,7 @@ function IncidentDetail({ i }: { i: Offender["incidents"][number] }) {
           <span className="text-ink-2">at {i.blocked_at} (UTC): reached the block score, NOT blocked (shared address)</span>
         ) : (
           <span className="text-ink-2">
-            blocked {i.blocked_at} until {i.expires_at ?? "—"} (UTC)
+            blocked {i.blocked_at} until {i.expires_at ?? "–"} (UTC)
           </span>
         )}
         {i.block_revoked_at && (
@@ -421,14 +421,14 @@ function IncidentDetail({ i }: { i: Offender["incidents"][number] }) {
         )}
       </p>
       <dl className="mt-2 grid gap-x-4 gap-y-1 text-xs sm:grid-cols-2 lg:grid-cols-4">
-        <div><dt className="text-ink-3">Rule</dt><dd className="text-ink">{i.rule ?? "—"}</dd></div>
+        <div><dt className="text-ink-3">Rule</dt><dd className="text-ink">{i.rule ?? "–"}</dd></div>
         <div><dt className="text-ink-3">Risk score</dt><dd className="text-ink">{i.risk_score}</dd></div>
         <div><dt className="text-ink-3">Requests / window</dt><dd className="text-ink">{i.request_count.toLocaleString("en-IN")} in {durationLabel(i.window_seconds)}</dd></div>
-        <div><dt className="text-ink-3">First / last seen (UTC)</dt><dd className="text-ink">{i.first_seen_at ?? "—"} / {i.last_seen_at ?? "—"}</dd></div>
-        <div><dt className="text-ink-3">Network</dt><dd className="font-mono text-ink">{i.network ?? "—"}</dd></div>
+        <div><dt className="text-ink-3">First / last seen (UTC)</dt><dd className="text-ink">{i.first_seen_at ?? "–"} / {i.last_seen_at ?? "–"}</dd></div>
+        <div><dt className="text-ink-3">Network</dt><dd className="font-mono text-ink">{i.network ?? "–"}</dd></div>
         <div><dt className="text-ink-3">Country (edge header)</dt><dd className="text-ink">{i.country ?? "Not available"}</dd></div>
-        <div><dt className="text-ink-3">IP source</dt><dd className="font-mono text-ink">{i.ip_source ?? "—"}</dd></div>
-        <div><dt className="text-ink-3">UA fingerprint</dt><dd className="font-mono text-ink">{i.ua_fingerprint ?? "—"}</dd></div>
+        <div><dt className="text-ink-3">IP source</dt><dd className="font-mono text-ink">{i.ip_source ?? "–"}</dd></div>
+        <div><dt className="text-ink-3">UA fingerprint</dt><dd className="font-mono text-ink">{i.ua_fingerprint ?? "–"}</dd></div>
       </dl>
       {reasons.length > 0 && <p className="mt-2 text-xs text-ink-2">Reasons: {reasons.join("; ")}</p>}
       <div className="mt-2 grid gap-3 md:grid-cols-2">
@@ -479,7 +479,7 @@ function RuleTable({ rows, withActions = false }: { rows: IpRuleRow[]; withActio
               </td>
               <td className={`${tdCls} wrap-anywhere min-w-48 max-w-96 text-ink-2`}>{r.reason}</td>
               <td className={`${tdCls} wrap-anywhere text-ink-2`}>
-                {r.source === "auto" ? "System" : r.created_by_label ?? "—"}
+                {r.source === "auto" ? "System" : r.created_by_label ?? "–"}
                 {r.revoked_by_label && <span className="block text-xs text-ink-3">Removed by {r.revoked_by_label}</span>}
               </td>
               <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{r.created_at}</td>

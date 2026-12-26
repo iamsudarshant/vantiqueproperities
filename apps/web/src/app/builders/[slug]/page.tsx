@@ -13,6 +13,7 @@ import { BUILDER_TABS, getBuilder, listBuilderProjects, type BuilderProject, typ
 import { formatMonthYear } from "@/lib/format";
 import { pageParam } from "@/lib/paging";
 import { guardPublicList } from "@/lib/public-list";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ tab?: string; page?: string }> };
@@ -20,11 +21,11 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ tab?: 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = await getBuilder((await params).slug);
   if (!b) return { title: "Builder not found", robots: { index: false } };
-  return {
-    title: `${b.name} — ongoing and completed projects`,
+  return pageMeta({
+    title: `${b.name}: ongoing and completed projects`,
     description: `${b.name}: ${b.projects} MahaRERA-registered projects in the Mumbai Metropolitan Region shown on its website (${b.ongoing} ongoing, ${b.completed} completed)${b.partnerships ? `, including ${b.partnerships} joint developments` : ""}.`,
     alternates: { canonical: `/builders/${b.slug}` },
-  };
+  });
 }
 
 const tabCls = (active: boolean) =>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { CaretDown } from "./icons";
+import { hasConsent } from "@/lib/consent";
 
 /**
  * Collapsible section (owner request 2026-11-18): every card/section with a heading can be collapsed.
@@ -30,7 +31,7 @@ function readCollapsed(id: string): boolean {
 }
 function writeCollapsed(id: string, collapsed: boolean) {
   try {
-    if (collapsed) window.localStorage.setItem(storageKey(id), "0");
+    if (collapsed && hasConsent("preferences")) window.localStorage.setItem(storageKey(id), "0");
     else window.localStorage.removeItem(storageKey(id));
   } catch {
     // storage unavailable: the choice lasts for this page view only

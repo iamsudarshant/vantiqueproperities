@@ -253,7 +253,7 @@ export function UnitsModule({ m, team, prov, conflicts, children }: Props<"units
             <>
               <h3 className="mt-4 text-sm font-semibold text-ink">Units per building</h3>
               <ul className="mt-1 divide-y divide-line text-sm">
-                {m.data.perBuilding.map((b, i) => <li key={i} className="flex justify-between gap-3 py-1.5"><span>{b.building ?? "Building"}{b.wing && b.wing !== "NA" ? ` · ${b.wing}` : ""}</span><span className="tabular-nums">{fmtInt(b.total)} total ({fmtInt(b.residential) ?? "—"} residential)</span></li>)}
+                {m.data.perBuilding.map((b, i) => <li key={i} className="flex justify-between gap-3 py-1.5"><span>{b.building ?? "Building"}{b.wing && b.wing !== "NA" ? ` · ${b.wing}` : ""}</span><span className="tabular-nums">{fmtInt(b.total)} total ({fmtInt(b.residential) ?? "–"} residential)</span></li>)}
               </ul>
             </>
           )}
@@ -449,7 +449,7 @@ export function InsolvencyModule({ m, team }: Props<"insolvency">) {
             <TableBox label="MCA charges">
               <table className="w-full min-w-[480px] border-separate border-spacing-0 text-sm tabular-nums">
                 <thead><tr><th scope="col" className={thCls}>Charge</th><th scope="col" className={thCls}>Lender / source</th><th scope="col" className={`${thCls} text-right`}>Amount</th><th scope="col" className={thCls}>Date</th><th scope="col" className={thCls}>Status</th></tr></thead>
-                <tbody>{m.data.charges.map((c, i) => <tr key={i}><td className={`${tdCls} font-mono text-xs`}>{val(c.chargeId)}</td><td className={`${tdCls} wrap-anywhere`}>{val(c.lender)}</td><td className={`${tdCls} text-right`}>{c.amount ? formatInr(c.amount) : <Missing>—</Missing>}</td><td className={tdCls}>{val(fmtDate(c.createdOn))}</td><td className={tdCls}>{String(c.chargeId ?? "").endsWith(":nil") ? "None open (manual check)" : c.status}</td></tr>)}</tbody>
+                <tbody>{m.data.charges.map((c, i) => <tr key={i}><td className={`${tdCls} font-mono text-xs`}>{val(c.chargeId)}</td><td className={`${tdCls} wrap-anywhere`}>{val(c.lender)}</td><td className={`${tdCls} text-right`}>{c.amount ? formatInr(c.amount) : <Missing>–</Missing>}</td><td className={tdCls}>{val(fmtDate(c.createdOn))}</td><td className={tdCls}>{String(c.chargeId ?? "").endsWith(":nil") ? "None open (manual check)" : c.status}</td></tr>)}</tbody>
               </table>
             </TableBox>
           ) : <p className="mt-1 text-sm"><Missing>MCA charges not captured yet (the MCA portal is checked by hand).</Missing></p>}
@@ -526,7 +526,7 @@ export function SourcesAuditModule({ m, team, children }: Props<"sourcesAudit">)
                         <tr key={i}>
                           <td className={`${tdCls} font-mono`}>{p.entity.replace(/^rera_/, "")}.{p.field}</td>
                           <td className={tdCls}>{p.file || p.sourceType === "project_file" ? MAHARERA_ASSESSMENT_SHORT : scrub(p.sourceName ?? p.sourceType)}</td>
-                          <td className={tdCls}>{p.file ? <FileRef file={p.file} team={team} /> : <Missing>—</Missing>}</td>
+                          <td className={tdCls}>{p.file ? <FileRef file={p.file} team={team} /> : <Missing>–</Missing>}</td>
                           <td className={`${tdCls} text-right`}>{typeof p.confidence === "number" ? p.confidence.toFixed(2) : val(p.confidence)}</td>
                           <td className={tdCls}>{val(fmtDate(p.retrievedAt))}</td>
                         </tr>

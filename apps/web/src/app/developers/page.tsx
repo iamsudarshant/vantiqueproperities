@@ -10,6 +10,7 @@ import { accessResolver, listFields } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
 import { listDirectory } from "@/lib/developer-directory";
 import { developerDirectorySchema, directoryHref, LETTERS } from "@/lib/directory-core";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
@@ -18,13 +19,13 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const p = developerDirectorySchema.parse(await searchParams);
   const filtered = !!(p.q || p.letter || p.area || p.page > 1);
-  return {
-    title: "Developers — find a builder by name or project",
+  return pageMeta({
+    title: "Developers: find a builder by name or project",
     description: "Developers with MahaRERA-registered projects in the Mumbai Metropolitan Region. Search by developer or project name, browse A–Z or by area.",
     alternates: { canonical: "/developers" },
     // Filtered / searched views are not separate pages for search engines.
     robots: filtered ? { index: false, follow: true } : undefined,
-  };
+  });
 }
 
 export default async function DevelopersPage({ searchParams }: { searchParams: SP }) {

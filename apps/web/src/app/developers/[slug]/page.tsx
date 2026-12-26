@@ -23,6 +23,7 @@ import { getPromoterProfile } from "@/lib/profile";
 import { listProjects } from "@/lib/projects";
 import { guardPublicList } from "@/lib/public-list";
 import { optimizedSrc } from "@/lib/image-url";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ all?: string; page?: string }> };
@@ -31,20 +32,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
   const d = await getDeveloper(slug);
   if (d) {
-    return {
-      title: `${d.name} — MahaRERA projects in MMR`,
+    return pageMeta({
+      title: `${d.name}: MahaRERA projects in MMR`,
       description: `${d.name}: ${d.projects} MahaRERA-registered projects in the Mumbai Metropolitan Region (${d.active} ongoing). Registry data with sources.`,
       alternates: { canonical: `/developers/${d.slug}` },
-    };
+    });
   }
   const b = await getBrand(slug);
   if (!b) return { title: "Developer not found", robots: { index: false } };
   const known = b.knownFor.map((k) => k.name).join(", ");
-  return {
-    title: `${b.name} — all projects in MMR`,
+  return pageMeta({
+    title: `${b.name}: all projects in MMR`,
     description: `${b.name}: ${b.projects} MahaRERA-registered projects in the Mumbai Metropolitan Region (${b.active} ongoing) across ${b.members.length} legal ${b.members.length === 1 ? "entity" : "entities"}${known ? `, including ${known}` : ""}.`,
     alternates: { canonical: `/developers/${b.slug}` },
-  };
+  });
 }
 
 const tab = (active: boolean) =>

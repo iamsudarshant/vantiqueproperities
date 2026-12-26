@@ -21,7 +21,7 @@ export function formatMonthYear(isoDate: string | null | undefined): string {
 }
 
 /**
- * Calendar months between two ISO dates (b - a), ignoring the day — registry completion dates are usually
+ * Calendar months between two ISO dates (b - a), ignoring the day - registry completion dates are usually
  * month-ends (Jun 30 → Feb 28 is 8 months). Null if either is missing.
  */
 export function monthsBetween(a: string | null | undefined, b: string | null | undefined): number | null {

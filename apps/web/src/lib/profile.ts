@@ -69,7 +69,7 @@ function sectionOfEntityType(t: string): SectionKey {
   return "details";
 }
 
-/** Spec agent per section (pipeline_jobs.agent) — used when no field_provenance row exists. */
+/** Spec agent per section (pipeline_jobs.agent) - used when no field_provenance row exists. */
 const SECTION_AGENT: Record<SectionKey, string[]> = {
   details: ["A"], buildings: ["A"], unitTypes: ["A"], parking: ["A"], professionals: ["A"], agents: ["A"], documents: ["A", "B"],
   qpr: ["B"], litigation: ["E"], market: ["F"], location: ["H"], assets: ["G"], promoter: ["C", "D"],

@@ -6,17 +6,18 @@ import { formatLongDate } from "@/lib/content/dates";
 import { readingMinutes } from "@/lib/content/markdown";
 import { listPublishedPosts, type BlogPost } from "@/lib/content/store";
 import { optimizedSrc, optimizedSrcSet } from "@/lib/image-url";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "Guides and updates from Vantique Properties on MahaRERA, property due diligence and the Mumbai Metropolitan Region.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog",
   description: DESCRIPTION,
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
   openGraph: { title: "Blog · Vantique Properties", description: DESCRIPTION, url: "/blog", type: "website" },
-};
+});
 
 export default async function BlogIndex() {
   const posts = await listPublishedPosts().catch((): BlogPost[] => []);

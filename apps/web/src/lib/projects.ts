@@ -722,7 +722,7 @@ export type ProjectDetail = ProjectCard & {
 };
 
 /**
- * Nearest feature per infrastructure layer (straight-line, ST_Distance_Sphere) — an ESTIMATED value.
+ * Nearest feature per infrastructure layer (straight-line, ST_Distance_Sphere) - an ESTIMATED value.
  * Point layers only: line layers (e.g. highways) are excluded, since a distance to "the highway" from a
  * straight-line point query would be misleading and ST_Distance_Sphere only supports points on MariaDB.
  */

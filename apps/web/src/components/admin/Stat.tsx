@@ -13,7 +13,7 @@ const TONE_ICON: Record<Tone, string> = {
 };
 
 /**
- * A single headline number. `data-stat` + the `p.text-2xl` value are E2E contracts — keep both.
+ * A single headline number. `data-stat` + the `p.text-2xl` value are E2E contracts - keep both.
  * Also used on public pages (areas, developers), so every prop beyond label/value/hint stays optional.
  * With `href` the whole card is a link (e.g. a dashboard card opening the matching filtered list).
  */

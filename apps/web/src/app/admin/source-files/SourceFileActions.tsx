@@ -105,7 +105,7 @@ export function FieldReview({ fieldId, status, canReview }: { fieldId: number; s
   );
 }
 
-const fmt = (v: unknown) => (v == null ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v));
+const fmt = (v: unknown) => (v == null ? "–" : typeof v === "object" ? JSON.stringify(v) : String(v));
 
 /** Apply to project (admin): dry-run diff first, then apply exactly that preview. */
 export function ApplyPanel({ reraId }: { reraId: string }) {

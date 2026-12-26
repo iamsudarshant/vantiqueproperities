@@ -235,7 +235,7 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
                       <td className={tdCls}><StatusLabel status={h.overall} /></td>
                       <td className={`${tdCls} text-ink-2`}>{h.trigger_source}</td>
                       <td className={`${tdCls} text-right tabular-nums`}>{h.ok_count} / {h.warn_count} / {h.fail_count}</td>
-                      <td className={`${tdCls} text-right tabular-nums`}>{h.pins_count == null ? "—" : Number(h.pins_count).toLocaleString("en-IN")}</td>
+                      <td className={`${tdCls} text-right tabular-nums`}>{h.pins_count == null ? "–" : Number(h.pins_count).toLocaleString("en-IN")}</td>
                       <td className={`${tdCls} text-right tabular-nums`}>{(Number(h.duration_ms) / 1000).toFixed(1)} s</td>
                     </tr>
                   ))}

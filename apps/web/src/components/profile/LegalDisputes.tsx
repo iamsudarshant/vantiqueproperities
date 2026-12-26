@@ -45,8 +45,8 @@ export function LegalDisputes({ cases, screening, declared }: { cases: ProfileLi
                       )}
                     </th>
                     <td className={tdCls}>{c.status ?? <Unavailable>Not recorded</Unavailable>}</td>
-                    <td className={`${tdCls} tabular-nums`}>{c.filingDate ?? <Unavailable>—</Unavailable>}</td>
-                    <td className={`${tdCls} tabular-nums`}>{c.nextDate ?? <Unavailable>—</Unavailable>}</td>
+                    <td className={`${tdCls} tabular-nums`}>{c.filingDate ?? <Unavailable>–</Unavailable>}</td>
+                    <td className={`${tdCls} tabular-nums`}>{c.nextDate ?? <Unavailable>–</Unavailable>}</td>
                     <td className={`${tdCls} text-xs text-ink-2`}>
                       {c.reraId ? "By RERA number" : "By promoter"}: match confidence {pct(c.matchConfidence)}; verify with the court record.
                     </td>

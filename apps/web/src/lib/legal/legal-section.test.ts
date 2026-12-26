@@ -42,7 +42,7 @@ describe("LegalSectionView", () => {
   it("lists records with a source link and the promoter it is about", () => {
     const html = renderToStaticMarkup(createElement(LegalSectionView, { summary: summary([base]), scope: "project" }));
     const t = text(html);
-    expect(t).toContain("Listed in IBBI public announcement (CIRP), 12 Nov 2026 — source");
+    expect(t).toContain("Listed in IBBI public announcement (CIRP), 12 Nov 2026 · source");
     expect(t).toContain("About the promoter ABC Realty Private Limited; matched by exact company name");
     expect(html).toContain('href="https://ibbi.gov.in/uploads/announcement/x.pdf"');
     expect(t).toContain("Last checked 17 Nov 2026; sources checked: IBBI public announcements and IBBI claims list.");

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 /**
  * GET /api/infra?layer=<code> → GeoJSON FeatureCollection.
  *  - Point layers (metro_station | rail_station | airport): Point features,
- *    properties {name, status, year, ref (source URL)} — unchanged.
+ *    properties {name, status, year, ref (source URL)} - unchanged.
  *  - Line layer `highway`: LineString features, properties {name, ref (road number, e.g. "NH48"), status, source (OSM way URL)}.
  * Unknown or unpublished layers return an empty collection. A map load requests each layer once (day-cached), so
  * 60/min per IP is generous.

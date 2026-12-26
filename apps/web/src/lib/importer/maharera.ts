@@ -57,7 +57,7 @@ const TYPE_MAP: Record<string, ProjectType> = {
 
 const STATUSES: ReadonlySet<string> = new Set(["ongoing", "ongoing_extended", "completed", "lapsed", "deregistered", "abeyance"]);
 
-/** Upper-case alphanumerics only — used to match the same promoter/project spelled differently. */
+/** Upper-case alphanumerics only - used to match the same promoter/project spelled differently. */
 export function normalizeKey(s: string): string {
   return s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 }

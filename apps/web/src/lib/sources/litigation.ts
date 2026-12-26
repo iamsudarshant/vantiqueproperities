@@ -1,6 +1,6 @@
 import "server-only";
 /**
- * Agent E — litigation import, manual entry and review (DB side). Matching rules live in ./litigation-match (pure).
+ * Agent E - litigation import, manual entry and review (DB side). Matching rules live in ./litigation-match (pure).
  * Sources: eCourts and the Bombay High Court are CAPTCHA-gated (blocked_captcha); NCLT/IBBI, consumer commissions and
  * MahaRERA complaints are manual_only. Nothing here fetches them: rows arrive as a CSV prepared by a person or a
  * licensed legal-data provider, or through the manual form. Judgment text is never stored, only a link.

@@ -132,7 +132,7 @@ function segmentsCross(a: number[], b: number[], c: number[], d: number[]): bool
   return (o1 === 0 && on(a, b, c)) || (o2 === 0 && on(a, b, d)) || (o3 === 0 && on(c, d, a)) || (o4 === 0 && on(c, d, b));
 }
 
-/** Whether two (Multi)Polygons intersect (share any point) — stand-in for ST_Intersects. */
+/** Whether two (Multi)Polygons intersect (share any point) - stand-in for ST_Intersects. */
 export function polygonsIntersect(a: GeoJsonPolygonish, b: GeoJsonPolygonish): boolean {
   const ba = geoBbox(a as Geometry), bb = geoBbox(b as Geometry);
   if (ba[0] > bb[2] || bb[0] > ba[2] || ba[1] > bb[3] || bb[1] > ba[3]) return false;

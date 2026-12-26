@@ -5,7 +5,7 @@
  * One task = one promoter (developers.id) × one IBBI list. The lists are crawled politely in bulk by
  * `npm run legal:collect` (≈ 550 pages instead of 13.6k × 3 per-name searches); the adapter matches the promoter
  * against the stored snapshot. If the list has no complete pass younger than SNAPSHOT_MAX_AGE_DAYS the task fails
- * with `snapshot_missing` / `snapshot_stale` (retried later) — it never reports "not found" on a missing snapshot.
+ * with `snapshot_missing` / `snapshot_stale` (retried later) - it never reports "not found" on a missing snapshot.
  *
  * Only exact matches (CIN/LLPIN, or exact normalised company/LLP name) are accepted; name candidates go to the
  * review queue (/admin/legal). See ./match.ts.

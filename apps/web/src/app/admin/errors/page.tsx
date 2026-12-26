@@ -78,7 +78,7 @@ export default async function ErrorsPage({ searchParams }: { searchParams: Promi
                       )}
                       {r.digest && <p className="mt-1 font-mono text-[11px] text-ink-3">Reference {r.digest}</p>}
                     </td>
-                    <td className={`${tdCls} max-w-[220px] break-all text-ink-2`}>{r.path ?? "—"}</td>
+                    <td className={`${tdCls} max-w-[220px] break-all text-ink-2`}>{r.path ?? "–"}</td>
                     <td className={tdCls}>{n(r.occurrences)}</td>
                     <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{String(r.last_seen).slice(0, 16).replace("T", " ")}</td>
                     <td className={tdCls}>

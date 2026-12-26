@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { JsonLd } from "@/components/content/JsonLd";
 import { CompareTray } from "@/components/explore/CompareTray";
+import { CookieConsent } from "@/components/CookieConsent";
 import { ErrorReporter } from "@/components/ErrorReporter";
 import { FloatingContact } from "@/components/FloatingContact";
 import { ThemeScript } from "@/components/theme/ThemeScript";
@@ -22,11 +23,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "Vantique Properties",
-  title: { default: "Vantique Properties — RERA-registered projects in the MMR", template: "%s · Vantique Properties" },
+  title: { default: "Vantique Properties | RERA-registered projects in the MMR", template: "%s · Vantique Properties" },
   description: SITE_DESCRIPTION,
   openGraph: {
     siteName: "Vantique Properties",
-    title: "Vantique Properties — RERA-registered projects in the MMR",
+    title: "Vantique Properties | RERA-registered projects in the MMR",
     description: SITE_DESCRIPTION,
     type: "website",
     locale: "en_IN",
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FloatingContact />
         <Toaster />
         <ErrorReporter />
+        <CookieConsent />
       </body>
     </html>
   );

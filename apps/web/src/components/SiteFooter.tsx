@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { currentYearIST } from "@/lib/content/dates";
 import { DATA_DISCLAIMER } from "@/lib/dd/source-label";
+import { CookieSettingsButton } from "./CookieConsent";
 
 const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] = [
   {
@@ -28,6 +29,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
     heading: "Legal",
     links: [
       { href: "/privacy", label: "Privacy policy" },
+      { href: "/cookies", label: "Cookie policy" },
       { href: "/terms", label: "Terms of use" },
       { href: "/disclaimer", label: "Disclaimer" },
     ],
@@ -63,6 +65,11 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                {c.heading === "Legal" && (
+                  <li>
+                    <CookieSettingsButton className="tap inline-flex min-h-8 items-center rounded-sm text-sm text-ink-2 underline-offset-2 transition-colors hover:text-ink hover:underline" />
+                  </li>
+                )}
               </ul>
             </nav>
           ))}

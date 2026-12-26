@@ -6,7 +6,7 @@ import { limitOrNull } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/admin/crm/metrics — dashboard numbers as JSON (agents and above; anything else is a 404 so the endpoint
+ * GET /api/admin/crm/metrics - dashboard numbers as JSON (agents and above; anything else is a 404 so the endpoint
  * is not advertised). Agents get figures for their own leads only; project counts are included for editors/admins.
  */
 export async function GET() {

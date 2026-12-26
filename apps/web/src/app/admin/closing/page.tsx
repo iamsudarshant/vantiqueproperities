@@ -48,10 +48,10 @@ export default async function ClosingPage({ searchParams }: { searchParams: Prom
                       <div className="text-xs text-ink-2">{r.project_name ?? "General"}</div>
                     </td>
                     <td className={`${tdCls} tabular-nums`}>{r.docs_total ? `${r.docs_done}/${r.docs_total} verified` : "Not started"}</td>
-                    <td className={tdCls}>{r.verification_status ? <CrmStatusBadge status={r.verification_status} /> : "—"}</td>
-                    <td className={tdCls}>{r.booking_status ? <CrmStatusBadge status={r.booking_status} /> : "—"}</td>
-                    <td className={tdCls}>{r.agreement_status ? <CrmStatusBadge status={r.agreement_status} /> : "—"}</td>
-                    <td className={tdCls}>{r.payment_status ? <CrmStatusBadge status={r.payment_status} /> : "—"}</td>
+                    <td className={tdCls}>{r.verification_status ? <CrmStatusBadge status={r.verification_status} /> : "–"}</td>
+                    <td className={tdCls}>{r.booking_status ? <CrmStatusBadge status={r.booking_status} /> : "–"}</td>
+                    <td className={tdCls}>{r.agreement_status ? <CrmStatusBadge status={r.agreement_status} /> : "–"}</td>
+                    <td className={tdCls}>{r.payment_status ? <CrmStatusBadge status={r.payment_status} /> : "–"}</td>
                     <td className={`${tdCls} whitespace-nowrap ${late ? "font-semibold text-danger" : "text-ink-2"}`}>{late ? "Overdue · " : ""}{formatDay(r.expected_closing_date)}</td>
                     <td className={`${tdCls} whitespace-nowrap text-ink-2`}>{formatDay(r.actual_closing_date)}</td>
                     <td className={`${tdCls} text-ink-2`}>{r.assignee ?? "Unassigned"}</td>

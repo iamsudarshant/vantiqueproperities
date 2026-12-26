@@ -56,7 +56,7 @@ export function BuildingsUnits({ buildings, unitTypes, provenance, headingLevel 
                     {bs.map((b, i) => (
                       <tr key={i}>
                         <th scope="row" className={`${tdCls} text-left font-medium text-ink`}>{b.buildingName}{b.wing ? `, wing ${b.wing}` : ""}</th>
-                        <td className={`${tdCls} tabular-nums`}>{b.sanctionedFloors ?? "—"} / {b.habitableFloors ?? "—"}</td>
+                        <td className={`${tdCls} tabular-nums`}>{b.sanctionedFloors ?? "–"} / {b.habitableFloors ?? "–"}</td>
                         <td className={`${tdCls} tabular-nums`}>{fmtInt(b.residentialUnits)}</td>
                         <td className={`${tdCls} tabular-nums`}>{fmtInt(b.nonResidentialUnits)}</td>
                         <td className={`${tdCls} tabular-nums`}>{fmtInt(b.totalUnits ?? (b.residentialUnits != null || b.nonResidentialUnits != null ? (b.residentialUnits ?? 0) + (b.nonResidentialUnits ?? 0) : null))}</td>
@@ -110,7 +110,7 @@ export function BuildingsUnits({ buildings, unitTypes, provenance, headingLevel 
                         <td className={tdCls} />
                         <td className={`${tdCls} font-semibold tabular-nums`}>{tTotal.toLocaleString("en-IN")}</td>
                         <td className={`${tdCls} font-semibold tabular-nums`}>{fmtInt(tBooked)}</td>
-                        <td className={`${tdCls} font-semibold tabular-nums`}>{tBooked != null ? (tTotal - tBooked).toLocaleString("en-IN") : "—"}</td>
+                        <td className={`${tdCls} font-semibold tabular-nums`}>{tBooked != null ? (tTotal - tBooked).toLocaleString("en-IN") : "–"}</td>
                         <td className={tdCls}><InventoryBar booked={tBooked} total={tTotal} /></td>
                       </tr>
                     </tfoot>

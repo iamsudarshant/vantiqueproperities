@@ -4,15 +4,16 @@ import { ContentPage } from "@/components/content/ContentPage";
 import { JsonLd } from "@/components/content/JsonLd";
 import { CaretDown } from "@/components/icons";
 import { MAHARERA_ASSESSMENT_DATE } from "@/lib/dd/source-label";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 const DESCRIPTION = "How Vantique Properties works: where the MahaRERA data comes from, what the risk score and coverage mean, and how to report a correction.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Frequently asked questions",
   description: DESCRIPTION,
   alternates: { canonical: "/faq" },
   openGraph: { title: "FAQ · Vantique Properties", description: DESCRIPTION, url: "/faq", type: "website" },
-};
+});
 
 type Faq = { id: string; q: string; a: string; link?: { href: string; label: string } };
 

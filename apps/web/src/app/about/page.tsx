@@ -3,18 +3,19 @@ import Link from "next/link";
 import { CompanyDetails, ContentPage, hasCompanyDetails, hasSocial, Prose, SocialLinks } from "@/components/content/ContentPage";
 import { getSiteSettings } from "@/lib/content/settings";
 import { MAHARERA_ASSESSMENT_DATE } from "@/lib/dd/source-label";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION =
   "Vantique Properties maps MahaRERA-registered real-estate projects across the Mumbai Metropolitan Region and shows the source and date behind every fact.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About us",
   description: DESCRIPTION,
   alternates: { canonical: "/about" },
   openGraph: { title: "About Vantique Properties", description: DESCRIPTION, url: "/about", type: "website" },
-};
+});
 
 export default async function AboutPage() {
   const s = await getSiteSettings();

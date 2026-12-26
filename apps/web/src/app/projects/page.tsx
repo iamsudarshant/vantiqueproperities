@@ -13,6 +13,7 @@ import { listProjectIndex } from "@/lib/developer-directory";
 import { directoryHref, projectIndexSchema } from "@/lib/directory-core";
 import { listDistricts } from "@/lib/directory";
 import { guardPublicList } from "@/lib/public-list";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
@@ -28,12 +29,12 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const p = projectIndexSchema.parse(await searchParams);
   const area = PRIORITY_AREAS.find((a) => a.key === p.area)?.label;
   const filtered = !!(p.q || p.status || p.district || p.page > 1);
-  return {
-    title: area ? `Projects in ${area} — MahaRERA-registered` : "Projects — search MahaRERA-registered projects in MMR",
+  return pageMeta({
+    title: area ? `Projects in ${area}: MahaRERA-registered` : "Projects: search MahaRERA-registered projects in MMR",
     description: `Search ${area ? `${area}'s ` : ""}MahaRERA-registered residential and commercial projects in the Mumbai Metropolitan Region by project name, developer or address.`,
     alternates: { canonical: area && !filtered ? `/projects?area=${p.area}` : "/projects" },
     robots: filtered ? { index: false, follow: true } : undefined,
-  };
+  });
 }
 
 export default async function ProjectsIndexPage({ searchParams }: { searchParams: SP }) {
@@ -70,7 +71,7 @@ export default async function ProjectsIndexPage({ searchParams }: { searchParams
       <div className="mt-5 space-y-4">
         <SearchBox
           id="pq" label="Search projects" value={p.q}
-          placeholder={scope.address ? "Project, developer, road or area — e.g. “Lodha”, “S V Road”" : "Project, developer or area — e.g. “Lodha”, “Malad”"}
+          placeholder={scope.address ? "Project, developer, road or area, e.g. “Lodha”, “S V Road”" : "Project, developer or area, e.g. “Lodha”, “Malad”"}
           hidden={{ area: p.area, status: p.status, district: p.district }}
           hint="A MahaRERA ID (P518…) finds its project directly."
         />

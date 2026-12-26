@@ -5,17 +5,18 @@ import { formatLongDate } from "@/lib/content/dates";
 import { getSiteSettings } from "@/lib/content/settings";
 import { env, isSmtpConfigured } from "@/lib/env";
 import { storageMode } from "@/lib/storage";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "What personal data Vantique Properties collects, why, who processes it, how long we keep it, and your rights under India's Digital Personal Data Protection Act, 2023.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy policy",
   description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
   openGraph: { title: "Privacy policy · Vantique Properties", description: DESCRIPTION, url: "/privacy", type: "article" },
-};
+});
 
 /**
  * Written from what the code actually does (enquiry/contact forms, sign-in, sessions, MPIN, local storage, rate
@@ -78,15 +79,24 @@ export default async function PrivacyPage() {
         <h2 id="cookies">Cookies and local storage</h2>
         <ul>
           <li>
-            <strong>One strictly necessary cookie</strong>, <code>vp_session</code>, is set only when you sign in. It keeps you
-            signed in for up to 30 days or until you sign out.
+            <strong>Necessary:</strong> <code>vp_session</code> keeps team members signed in (set only at sign-in, up to 30
+            days), <code>vp_consent</code> remembers your cookie choice, and your compare list and saved searches stay in your
+            browser&apos;s local storage.
           </li>
           <li>
-            <strong>Your browser&apos;s local storage</strong> keeps a few display preferences on your own device: which page
-            sections you collapsed, the map style you chose, and the projects in your comparison list. They are not sent to us.
+            <strong>Preferences (only if you allow them):</strong> your theme, map style and collapsed sections, and a copy of
+            the public map pins so the map loads faster.
           </li>
-          <li>We do not use advertising cookies, analytics cookies or third-party tracking scripts.</li>
+          <li>
+            <strong>Analytics (only if you allow it):</strong> <code>vp_vid</code>, a random id that counts unique visitors to
+            project pages for 12 months. No IP address or browser details are stored with it.
+          </li>
+          <li>We do not use advertising cookies or third-party tracking scripts.</li>
         </ul>
+        <p>
+          The <Link href="/cookies">cookie policy</Link> lists every cookie and how long it is kept; change your choice with
+          Cookie settings in the footer.
+        </p>
 
         <h2 id="share">Who processes data for us</h2>
         <p>We do not sell personal data. We share it only with service providers who help us run the site:</p>

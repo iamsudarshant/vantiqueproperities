@@ -3,11 +3,11 @@
  * so that every project of a brand gets the same map badge. Pure functions, no I/O.
  *
  * Signals (real data only):
- *   1. name_token      — promoter names starting with the same distinctive first word (MARATHON …, GODREJ …).
- *   2. project_brand   — an SPV whose own name lacks the brand, but whose projects are named after it
+ *   1. name_token      - promoter names starting with the same distinctive first word (MARATHON …, GODREJ …).
+ *   2. project_brand   - an SPV whose own name lacks the brand, but whose projects are named after it
  *                        ("Piramal Aranya" under Glider Buildcon Realtors), when a promoter with that brand
  *                        in its name exists.
- *   3. shared_director — promoters sharing a director (DIN), when promoter_directors is populated.
+ *   3. shared_director - promoters sharing a director (DIN), when promoter_directors is populated.
  * (A shared CIN *prefix* is not a signal: it encodes listing status, industry, state and year, not ownership.)
  *
  * "Clear" cases (seedable without an editor) are deliberately narrow; everything else is only a suggestion.

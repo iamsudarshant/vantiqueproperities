@@ -322,8 +322,8 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
                       <tr key={o.id}>
                         <td className="py-2 pr-3 whitespace-nowrap text-ink-2">{formatIst(o.created_at)}{o.actor ? <span className="block text-xs text-ink-3">{o.actor}</span> : null}</td>
                         <td className="py-2 pr-3"><CrmStatusBadge status={o.offer_status} /></td>
-                        <td className="py-2 pr-3 whitespace-nowrap">{o.offered_price ? formatInr(o.offered_price) : "—"}</td>
-                        <td className="py-2 pr-3 whitespace-nowrap">{o.expected_price ? formatInr(o.expected_price) : "—"}</td>
+                        <td className="py-2 pr-3 whitespace-nowrap">{o.offered_price ? formatInr(o.offered_price) : "–"}</td>
+                        <td className="py-2 pr-3 whitespace-nowrap">{o.expected_price ? formatInr(o.expected_price) : "–"}</td>
                         <td className="wrap-anywhere py-2 text-ink-2">{o.notes ?? ""}</td>
                       </tr>
                     ))}

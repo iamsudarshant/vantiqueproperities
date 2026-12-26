@@ -2,6 +2,8 @@
 
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "./map.css";
 import { btn, sectionLabelCls } from "@/components/ui";
 import type { Bbox } from "@/lib/filters";
 import type { MapFeatureCollection, MapPinCollection } from "@/lib/projects";
@@ -9,6 +11,7 @@ import { approximateLabel } from "@/lib/address";
 import { allSameSpot, developerInitials, isSelfServed, repScore, REP_BASE, stackAt, stackSizes, type LngLat } from "@/lib/map-badge";
 import { ArrowSquareOut, ArrowsClockwise, CaretDown, CaretUp, Cube, Info, MapTrifold, Stack, WarningCircle, X } from "./icons";
 import { optimizedSrc } from "@/lib/image-url";
+import { hasConsent } from "@/lib/consent";
 
 // MapLibre 6 + Next bundling: serve the self-contained worker same-origin (copied at install time).
 maplibregl.setWorkerUrl("/vendor/maplibre/maplibre-gl-worker.mjs");
@@ -22,9 +25,9 @@ const DEFAULT_BOUNDS: [[number, number], [number, number]] = [
   [73.55, 20.15],
 ];
 
-// Free basemaps (OpenFreeMap: OpenMapTiles schema, OSM data — free incl. commercial use, no key).
+// Free basemaps (OpenFreeMap: OpenMapTiles schema, OSM data - free incl. commercial use, no key).
 const OFM = "https://tiles.openfreemap.org/styles/";
-// Satellite: default = EOX Sentinel-2 cloudless 2016 (CC BY 4.0, ~10 m resolution — area context, not individual
+// Satellite: default = EOX Sentinel-2 cloudless 2016 (CC BY 4.0, ~10 m resolution - area context, not individual
 // buildings). Plug a licensed higher-resolution provider in via NEXT_PUBLIC_SATELLITE_TILES (+ _ATTRIBUTION, _MAXZOOM).
 const SAT_TILES = process.env.NEXT_PUBLIC_SATELLITE_TILES || "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg";
 const SAT_ATTR =
@@ -101,7 +104,7 @@ function applyClassicPalette(map: maplibregl.Map) {
     try {
       map.setPaintProperty(id, prop as Parameters<maplibregl.Map["setPaintProperty"]>[1], v as never);
     } catch {
-      // layer/prop not in this style version — skip
+      // layer/prop not in this style version - skip
     }
   };
   for (const layer of map.getStyle().layers) {
@@ -924,13 +927,13 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(
     // Our overlays live inside the style, so they are (re)added after every style load (incl. basemap switches).
     const addOverlays = () => {
       if (map.getSource("vp-projects")) return;
-      // Boundaries (OSM, ODbL) — loaded lazily from our API.
+      // Boundaries (OSM, ODbL) - loaded lazily from our API.
       map.addSource("vp-districts", { type: "geojson", data: "/api/geo/boundaries?level=district", attribution: "Boundaries © OpenStreetMap contributors" });
       map.addSource("vp-talukas", { type: "geojson", data: "/api/geo/boundaries?level=taluka" });
       map.addLayer({ id: "vp-district-line", type: "line", source: "vp-districts", paint: { "line-color": "#1b2333", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1, 13, 2.5], "line-opacity": 0.45, "line-dasharray": [3, 2] } });
       map.addLayer({ id: "vp-taluka-line", type: "line", source: "vp-talukas", layout: { visibility: "none" }, paint: { "line-color": "#4a5263", "line-width": 1, "line-opacity": 0.5, "line-dasharray": [1, 2] } });
 
-      // Highways (lines) — loaded on first toggle; drawn under stations and project pins.
+      // Highways (lines) - loaded on first toggle; drawn under stations and project pins.
       map.addSource("vp-infra-highway", { type: "geojson", data: EMPTY_FC });
       const lineLayout: maplibregl.LineLayerSpecification["layout"] = { visibility: "none", "line-join": "round", "line-cap": "round" };
       map.addLayer({ id: "vp-infra-highway-casing", type: "line", source: "vp-infra-highway", layout: lineLayout, paint: {
@@ -947,7 +950,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(
         "text-size": 11, "text-font": ["Noto Sans Regular"], "text-max-angle": 30,
       }, paint: { "text-color": HIGHWAY_COLOR, "text-halo-color": "#ffffff", "text-halo-width": 1.5 } });
 
-      // Infrastructure points (Wikidata, CC0) — loaded on first toggle.
+      // Infrastructure points (Wikidata, CC0) - loaded on first toggle.
       for (const { code, color } of INFRA_POINTS) {
         map.addSource(`vp-infra-${code}`, { type: "geojson", data: EMPTY_FC, attribution: "Stations: Wikidata (CC0)" });
         map.addLayer({ id: `vp-infra-${code}`, type: "circle", source: `vp-infra-${code}`, layout: { visibility: "none" }, paint: {
@@ -1595,9 +1598,9 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(
     setBasemap(id);
     basemapRef.current = id;
     try {
-      window.localStorage.setItem(BASEMAP_KEY, id);
+      if (hasConsent("preferences")) window.localStorage.setItem(BASEMAP_KEY, id);
     } catch {
-      // storage unavailable — choice lasts for this page only
+      // storage unavailable - choice lasts for this page only
     }
     map.setStyle(b.style(), { diff: false });
   }, []);

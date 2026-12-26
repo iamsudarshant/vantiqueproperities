@@ -467,7 +467,7 @@ export function recaptureReason(c: Capture): string | null {
   if (c.encumbrance.state === "hidden") parts.push("encumbrance detail hidden");
   const banner = c.unreadable.filter((u) => /banner/i.test(u.reason)).length;
   if (!parts.length && banner >= 3) parts.push(`${banner} values covered by the MahaRERA banner`);
-  return parts.length ? `${parts.join("; ")} — recapture with the floating banner closed` : null;
+  return parts.length ? `${parts.join("; ")} · recapture with the floating banner closed` : null;
 }
 
 /* ------------------------------------------------------------------ verification overlay */

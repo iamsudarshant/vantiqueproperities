@@ -14,7 +14,7 @@ const esc = (s: string) => s.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 
 export function renderMarkdown(r: MonitorReport): string {
   const lines = [
-    `# Health report — ${STATUS_TEXT[r.overall]}`,
+    `# Health report: ${STATUS_TEXT[r.overall]}`,
     "",
     `- Run: ${r.startedAt} (${r.trigger}, ${(r.durationMs / 1000).toFixed(1)} s)`,
     `- App base URL: ${r.baseUrl}`,

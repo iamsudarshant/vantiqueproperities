@@ -200,7 +200,7 @@ export default async function AdminPromoter({ params }: { params: Promise<{ id: 
                       <span className="font-medium text-ink">{evidenceLabel(e.type)}</span>
                       {e.confidence != null && <span className="tabular-nums text-ink-3"> ({e.confidence.toFixed(2)})</span>}
                       : <span className="wrap-anywhere font-mono text-xs">{e.value}</span>
-                      {" — "}
+                      {" · "}
                       {e.developer_ids.map((d) => memberName.get(d) ?? `#${d}`).join(" · ")}
                     </li>
                   ))}

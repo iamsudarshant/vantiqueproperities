@@ -209,7 +209,7 @@ export default async function DataQualityPage({
                           <td className={`${tdCls} tabular-nums`}>{r.pincode ?? "Unavailable"}</td>
                           <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{formatMonthYear(r.proposed_completion)}</td>
                           <td className={`${tdCls} text-right tabular-nums`}>{r.total_units != null ? Number(r.total_units).toLocaleString("en-IN") : "Unavailable"}</td>
-                          <td className={`${tdCls} text-right tabular-nums`}>{r.score != null ? Number(r.score) : "—"}</td>
+                          <td className={`${tdCls} text-right tabular-nums`}>{r.score != null ? Number(r.score) : "–"}</td>
                         </tr>
                       ))}
                     </tbody>

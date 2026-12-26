@@ -88,7 +88,7 @@ export function MarketConfigurations({ market, headingLevel }: { market: Project
                   <th scope="row" className={`${tdCls} text-left font-medium text-ink`}>{c.label}</th>
                   <td className={`${tdCls} tabular-nums`}>{formatAreaRange(c.carpetMin, c.carpetMax)}</td>
                   <td className={`${tdCls} tabular-nums`}>{priceText(c.priceMin, c.priceMax)}</td>
-                  {staffCols && <td className={`${tdCls} tabular-nums`} data-sellable>{c.sellablePrice != null ? priceText(c.sellablePrice, null) : "—"}</td>}
+                  {staffCols && <td className={`${tdCls} tabular-nums`} data-sellable>{c.sellablePrice != null ? priceText(c.sellablePrice, null) : "–"}</td>}
                   <td className={`${tdCls} text-xs text-ink-2`}>
                     <ConfidenceTag level={BASIS_TAG[c.basis]} /> <SourceCell label={c.sourceLabel} url={c.sourceUrl} />
                   </td>
@@ -116,7 +116,7 @@ export function MarketConfigurations({ market, headingLevel }: { market: Project
                 <tr key={c.label}>
                   <th scope="row" className={`${tdCls} text-left font-medium text-ink`}>{c.label}</th>
                   <td className={`${tdCls} tabular-nums`}>{formatAreaRange(c.carpetMin, c.carpetMax)}</td>
-                  <td className={`${tdCls} tabular-nums`}>{c.units?.toLocaleString("en-IN") ?? "—"}</td>
+                  <td className={`${tdCls} tabular-nums`}>{c.units?.toLocaleString("en-IN") ?? "–"}</td>
                 </tr>
               ))}
             </tbody>

@@ -1,5 +1,5 @@
 /**
- * Due-diligence risk engine — docs/DUE_DILIGENCE_SPEC.md §4. Pure, deterministic, unit-tested.
+ * Due-diligence risk engine - docs/DUE_DILIGENCE_SPEC.md §4. Pure, deterministic, unit-tested.
  *
  * Model
  *  - Each category has a fixed list of signals. A signal is either KNOWN (risk 0–100, higher = riskier) or UNKNOWN.
@@ -32,7 +32,7 @@ export type LegalRecord = { forum: string; caseType: string | null; caseNo: stri
 
 export type RiskInputs = {
   reraId: string;
-  /** "Today" (yyyy-mm-dd) — only used to decide whether a completion date has passed. */
+  /** "Today" (yyyy-mm-dd) - only used to decide whether a completion date has passed. */
   asOf: string;
   registration: { status: string | null; pageStatus: string | null; extensionCount: number | null; extensionInferred: boolean };
   land: {
@@ -432,7 +432,7 @@ export function assess(i: RiskInputs): RiskReport {
   if (enc?.known && enc.risk === 100) dealBreakers.push(item(enc, `Deal-breaker: ${enc.detail}`));
   const adverse = i.findings.filter((f) => f.reviewStatus === "accepted" && f.nature === "established" && f.adverse && f.findingType !== "insolvency");
   for (const f of adverse) {
-    dealBreakers.push({ signalId: "research_findings", category: "legal", text: `Deal-breaker: established adverse finding — ${f.title}`, risk: 100,
+    dealBreakers.push({ signalId: "research_findings", category: "legal", text: `Deal-breaker: established adverse finding: ${f.title}`, risk: 100,
       citations: [f.sourceUrl ? { kind: "url", url: f.sourceUrl, sourceName: f.sourceName, fetchedAt: null } : { kind: "db", table: "research_findings", ref: String(f.id) }] });
   }
 
@@ -454,13 +454,13 @@ export function assess(i: RiskInputs): RiskReport {
       reasons.push("Encumbrance declared but its detail is unreadable in the capture: at best HOLD.");
     }
     // Supervisor rule (2026-11-18): the weighted mean must not dilute a severe category (e.g. lapsed registration,
-    // completion deadline passed) — any category at Very High or worse caps the verdict at HOLD.
+    // completion deadline passed) - any category at Very High or worse caps the verdict at HOLD.
     const severe = categories.filter((c) => c.score >= 60);
     if (severe.length && RANK[verdict] < RANK.HOLD) {
       verdict = capAtHold(verdict);
       reasons.push(`${severe.map((c) => `${c.label} is ${c.band}`).join("; ")}: at best HOLD.`);
     }
-    // Supervisor rule: spec §11.20 — critical legal findings need manual review. A High-or-worse legal category whose
+    // Supervisor rule: spec §11.20 - critical legal findings need manual review. A High-or-worse legal category whose
     // declared cases / complaints / appeals have not been reviewed by the team is at best HOLD.
     const legalCat = categories.find((c) => c.key === "legal")!;
     const unreviewed = i.legal.unreviewedLegal ?? 0;
@@ -469,7 +469,7 @@ export function assess(i: RiskInputs): RiskReport {
       verdict = capAtHold(verdict);
       reasons.push(`${openCases > 0 ? `${openCases} ongoing court case(s); ` : ""}Legal & litigation is ${legalCat.band} and ${unreviewed} declared case(s) / complaint(s) are not yet reviewed by the team: at best HOLD.`);
     }
-    // Supervisor rule: BUY requires the checks that cannot be automated — MCA charges captured and a recorded
+    // Supervisor rule: BUY requires the checks that cannot be automated - MCA charges captured and a recorded
     // court-record search (eCourts / Bombay HC / NCLT, finding type 'court_search', accepted). Otherwise at best BUY WITH CAUTION.
     if (verdict === "BUY") {
       const chargesKnown = !!by("charges")?.known;

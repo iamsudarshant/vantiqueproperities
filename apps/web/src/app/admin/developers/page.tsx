@@ -109,7 +109,7 @@ export default async function AdminDevelopers({ searchParams }: { searchParams: 
                     <td className={`${tdCls} text-right`}>{b.confirmed}</td>
                     <td className={`${tdCls} text-right`}>{b.suggested ? <Badge tone="indicative">{b.suggested} to review</Badge> : 0}</td>
                     <td className={`${tdCls} text-right`}>{b.overrides}</td>
-                    <td className={`${tdCls} max-w-xs truncate text-xs text-ink-2`}>{b.website ?? "—"}</td>
+                    <td className={`${tdCls} max-w-xs truncate text-xs text-ink-2`}>{b.website ?? "–"}</td>
                   </tr>
                 ))}
               </tbody>

@@ -15,6 +15,7 @@ import { getArea } from "@/lib/directory";
 import { parseFilters } from "@/lib/filters";
 import { listProjects } from "@/lib/projects";
 import { guardPublicList } from "@/lib/public-list";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ path: string[] }>; searchParams: Promise<{ page?: string }> };
@@ -29,11 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await load(path);
   if (!a) return { title: "Area not found", robots: { index: false } };
   const name = a.child ? `${a.child.name}, ${a.district.name}` : `${a.district.name} district`;
-  return {
-    title: `New projects in ${name} — RERA-registered`,
+  return pageMeta({
+    title: `New projects in ${name}: RERA-registered`,
     description: `${a.stats.ongoing + a.stats.extended} ongoing MahaRERA-registered projects in ${name} from ${a.stats.developers} developers. Registry status, completion dates and sources.`,
     alternates: { canonical: `/areas/${path.join("/")}` },
-  };
+  });
 }
 
 export default async function AreaPage({ params, searchParams }: Props) {

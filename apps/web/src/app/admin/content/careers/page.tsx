@@ -35,7 +35,7 @@ export default async function AdminCareersList({ searchParams }: { searchParams:
                 <tr key={r.id}>
                   <td className={tdCls}><Link href={`/admin/content/careers/${r.id}`} className="font-medium text-ink underline-offset-2 hover:underline">{r.title}</Link></td>
                   <td className={tdCls}>{EMPLOYMENT_LABEL[r.employmentType]}</td>
-                  <td className={tdCls}>{r.location ?? "—"}</td>
+                  <td className={tdCls}>{r.location ?? "–"}</td>
                   <td className={tdCls}><Badge tone={TONE[r.status]}>{r.status.charAt(0).toUpperCase() + r.status.slice(1)}</Badge></td>
                 </tr>
               ))}

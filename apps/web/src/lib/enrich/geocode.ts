@@ -1,6 +1,6 @@
 /**
  * Address → coordinate candidates via Nominatim (OpenStreetMap, ODbL). Usage policy:
- * https://operations.osmfoundation.org/policies/nominatim/ — at most 1 request/second, a real User-Agent,
+ * https://operations.osmfoundation.org/policies/nominatim/ - at most 1 request/second, a real User-Agent,
  * results cached (on disk, so re-runs do not repeat requests), no bulk/systematic geocoding at scale.
  *
  * The pure part (`scoreResults`) accepts a result only when:

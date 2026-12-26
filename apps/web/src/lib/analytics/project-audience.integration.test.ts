@@ -87,9 +87,12 @@ describe.skipIf(!TEST_URL)("Visitors & leads (integration)", () => {
     await db?.pool().end();
   });
 
+  /** A browser that accepted analytics cookies (lib/consent-shared): the visitor cookie may be set. */
+  const consented = () => new Map([["vp_consent", "v1.a1.p0"]]);
+
   beforeEach(() => {
     state.headers = { host: HOST, origin: `http://${HOST}`, "sec-fetch-site": "same-origin", "user-agent": CHROME, "x-forwarded-for": "198.51.100.7" };
-    state.cookies = new Map();
+    state.cookies = consented();
     state.user = null;
   });
 
@@ -107,12 +110,23 @@ describe.skipIf(!TEST_URL)("Visitors & leads (integration)", () => {
     const vid = state.cookies.get("vp_vid");
     expect(vid).toMatch(/^[A-Za-z0-9_-]{22}$/);
     expect(await beacon(projectId)).toEqual({ counted: true, reason: "repeat" }); // same browser, same day
-    state.cookies = new Map(); // another browser
+    state.cookies = consented(); // another browser
     expect((await beacon(projectId)).reason).toBe("unique");
     expect(await today()).toMatchObject({ views: 3, unique_visitors: 2, signed_in_visitors: 0 });
     // No IP or User-Agent is stored: only 16-byte hashes in the seen-set.
     const seen = await db.query<{ len: number }>("SELECT LENGTH(visitor_hash) len FROM project_view_seen WHERE project_id = ?", [projectId]);
     expect(seen.map((r) => Number(r.len))).toEqual([16, 16]);
+  });
+
+  it("without analytics consent counts the view in the aggregate only, sets no visitor cookie and removes an old one", async () => {
+    const before = await today();
+    state.cookies = new Map([["vp_consent", "v1.a0.p1"], ["vp_vid", "AAAAAAAAAAAAAAAAAAAAAA"]]);
+    expect(await beacon(projectId)).toEqual({ counted: true, reason: "aggregate" });
+    expect(state.cookies.has("vp_vid")).toBe(false);
+    state.cookies = new Map(); // no choice made yet: same as refused
+    expect(await beacon(projectId)).toEqual({ counted: true, reason: "aggregate" });
+    expect(state.cookies.has("vp_vid")).toBe(false);
+    expect(await today()).toMatchObject({ views: before.views + 2, unique_visitors: before.unique_visitors });
   });
 
   it("counts a signed-in customer as signed in, and never counts staff, bots, cross-site requests or drafts", async () => {
@@ -172,7 +186,7 @@ describe.skipIf(!TEST_URL)("Visitors & leads (integration)", () => {
     expect((await beacon(p)).reason).toBe("unique"); // keyed by user id; cookie issued
     expect(state.cookies.get("vp_vid")).toMatch(/^[A-Za-z0-9_-]{22}$/);
     expect((await beacon(p)).reason).toBe("repeat"); // now keyed by the cookie
-    state.cookies = new Map(); // cookies blocked / cleared: user key again, still the same visitor
+    state.cookies = consented(); // cookies blocked / cleared: user key again, still the same visitor
     expect((await beacon(p)).reason).toBe("repeat");
     expect(await today(p)).toMatchObject({ views: 3, unique_visitors: 1, signed_in_visitors: 1 });
   });
@@ -194,7 +208,7 @@ describe.skipIf(!TEST_URL)("Visitors & leads (integration)", () => {
   it("counts Do Not Track / Global Privacy Control visits as views only: no cookie, no visitor hash", async () => {
     const p = await freshProject("pa-privacy");
     for (const extra of [{ dnt: "1" }, { "sec-gpc": "1" }] as Record<string, string>[]) {
-      state.cookies = new Map();
+      state.cookies = consented();
       Object.assign(state.headers, extra);
       expect(await beacon(p)).toEqual({ counted: true, reason: "aggregate" });
       expect(await beacon(p)).toEqual({ counted: true, reason: "aggregate" });
@@ -221,8 +235,8 @@ describe.skipIf(!TEST_URL)("Visitors & leads (integration)", () => {
     expect((await db.query<{ n: number }>("SELECT COUNT(*) n FROM project_view_seen WHERE day < CURDATE() - INTERVAL 2 DAY"))[0].n).toBe(0);
     expect((await db.query<{ views: number }>("SELECT views FROM project_view_daily WHERE project_id = ? AND day = '2020-01-01'", [projectId]))[0].views).toBe(9);
     const stats = await views.projectViewStats(projectId);
-    expect(stats.totals[7].views).toBe(6); // 3 + 2 from the tests above + 1 here; the 2020 row is outside the windows
-    expect(stats.allTime.views).toBe(15);
+    expect(stats.totals[7].views).toBe(8); // 3 + 2 + 2 (no consent) from the tests above + 1 here; the 2020 row is outside the windows
+    expect(stats.allTime.views).toBe(17);
     expect(stats.allTime.since).toBe("2020-01-01");
     expect(stats.daily).toHaveLength(30);
     expect(stats.weekly).toHaveLength(13);

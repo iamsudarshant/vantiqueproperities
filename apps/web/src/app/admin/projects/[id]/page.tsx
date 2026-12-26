@@ -91,9 +91,9 @@ function sqft(min: number | null, max: number | null) {
   return `${f((min ?? max)!)} sq ft`;
 }
 
-/** ₹1,10,00,000 (₹1.1 Cr) — exact rupees for staff, with the short form. */
+/** ₹1,10,00,000 (₹1.1 Cr) - exact rupees for staff, with the short form. */
 function rupees(v: number | null) {
-  if (v == null) return "—";
+  if (v == null) return "–";
   return `₹${formatRupees(Number(v))} (${formatInr(Number(v))})`;
 }
 
@@ -297,7 +297,7 @@ export default async function AdminProjectEditor({
                     <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{sqft(c.carpet_sqft_min, c.carpet_sqft_max)}</td>
                     <td className={`${tdCls} whitespace-nowrap tabular-nums`} data-asking>{rupees(c.asking_price_inr)}</td>
                     <td className={`${tdCls} whitespace-nowrap tabular-nums`} data-sellable>{rupees(c.sellable_price_inr)}</td>
-                    <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{c.units_available ?? "—"}{c.notes ? <span className="block max-w-48 whitespace-normal text-xs text-ink-2">{c.notes}</span> : null}</td>
+                    <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{c.units_available ?? "–"}{c.notes ? <span className="block max-w-48 whitespace-normal text-xs text-ink-2">{c.notes}</span> : null}</td>
                     <td className={tdCls}><ConfidenceTag level={c.confidence} /></td>
                     <td className={`${tdCls} min-w-48 text-xs text-ink-2`}><SourceRef value={c.source_ref} /></td>
                     <td className={`${tdCls} text-right`}>

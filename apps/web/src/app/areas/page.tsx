@@ -4,13 +4,14 @@ import { CaretRight, MapTrifold } from "@/components/icons";
 import { PageHeader } from "@/components/project/PageHeader";
 import { btn, EmptyState } from "@/components/ui";
 import { listDistricts } from "@/lib/directory";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Areas — districts of the Mumbai Metropolitan Region",
+export const metadata: Metadata = pageMeta({
+  title: "Areas: districts of the Mumbai Metropolitan Region",
   description: "Browse MahaRERA-registered projects by district across the Mumbai Metropolitan Region.",
   alternates: { canonical: "/areas" },
-};
+});
 
 /** /areas used to 404 (only /areas/<district>[/<taluka>] existed). */
 export default async function AreasPage() {

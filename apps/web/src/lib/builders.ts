@@ -4,7 +4,7 @@ import { displayName } from "./format";
 import { PAGE_SIZE, projectCardsByIds, type ProjectCard } from "./projects";
 
 /**
- * Builders section (migration 031): brands with their own website, and the MahaRERA projects each site lists —
+ * Builders section (migration 031): brands with their own website, and the MahaRERA projects each site lists  - 
  * also those registered by a different legal promoter. A project listed by 2+ builders is a partnership /
  * partial development.
  */

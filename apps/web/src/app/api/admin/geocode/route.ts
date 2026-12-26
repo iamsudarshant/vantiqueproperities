@@ -5,7 +5,7 @@ import { limitOrNull } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/admin/geocode?q=… — address search for the admin pin tool (agents and above; anything else is a 404).
+ * GET /api/admin/geocode?q=… - address search for the admin pin tool (agents and above; anything else is a 404).
  * Calls Nominatim with the search text only (India, MMR viewbox, ≤ 1 request/second, cached); see lib/geo/nominatim-search.
  */
 export async function GET(req: Request) {

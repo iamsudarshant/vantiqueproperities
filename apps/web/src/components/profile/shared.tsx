@@ -79,7 +79,7 @@ export function Unavailable({ children = "Not captured" }: { children?: ReactNod
 }
 
 export function fmtInt(n: number | null | undefined): ReactNode {
-  return n == null ? <Unavailable>—<span className="sr-only">not recorded</span></Unavailable> : n.toLocaleString("en-IN");
+  return n == null ? <Unavailable>–<span className="sr-only">not recorded</span></Unavailable> : n.toLocaleString("en-IN");
 }
 
 /** Groups rows by RERA ID, preserving order. */

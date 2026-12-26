@@ -3,7 +3,7 @@
  *
  *  - HTML pages go through PoliteFetcher.get() (robots.txt per hop, ≥ 5 s per host, timeout, size cap).
  *  - Image URLs get the SAME rules: robots.txt of the image's host is checked (cached per host) before the
- *    request and on every redirect hop, the same generic User-Agent is sent, and every request — HTML or image —
+ *    request and on every redirect hop, the same generic User-Agent is sent, and every request - HTML or image  - 
  *    passes through one shared per-host throttle (≥ 5 s, or the site's Crawl-delay if longer).
  *  - Listing-portal hosts are never requested (policy_excluded).
  *  - No cookies, no logins, no referer spoofing, at most 3 redirects, 10 MB per image, 15 s timeout.

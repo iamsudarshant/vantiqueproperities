@@ -5,13 +5,16 @@
  * kept. Without Cache Storage (old browser, plain-http host, private mode) it is a normal fetch.
  */
 import { withTimeout } from "./fetch-timeout";
+import { hasConsent } from "./consent";
 
 const CACHE_NAME = "vp-map-pins-v1";
 const MAX_ENTRIES = 8;
 
+/** Cache Storage, only with preference consent (lib/consent-shared): without it every visit downloads the pins. */
 function cacheStorage(): CacheStorage | null {
   try {
-    return typeof caches !== "undefined" && typeof window !== "undefined" && window.isSecureContext ? caches : null;
+    if (typeof window === "undefined" || !hasConsent("preferences")) return null;
+    return typeof caches !== "undefined" && window.isSecureContext ? caches : null;
   } catch {
     return null;
   }
@@ -61,7 +64,7 @@ export async function loadCachedJson<T>(url: string, signal: AbortSignal, onData
 /** Forget every cached pin set (sign-in / sign-out: staff and public visitors see different pins). */
 export async function clearPinCache(): Promise<void> {
   try {
-    await cacheStorage()?.delete(CACHE_NAME);
+    if (typeof caches !== "undefined") await caches.delete(CACHE_NAME);
   } catch {
     // nothing to clear
   }

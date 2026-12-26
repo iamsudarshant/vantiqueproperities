@@ -4,8 +4,8 @@ import { recordLabel, scrub } from "./source-record";
 
 describe("evidence labels (no file names, no tiles)", () => {
   it("labels a record by id, registration and project", () => {
-    expect(recordLabel(89, "P51800004400", "Shreeji Atlantis Wing A")).toBe("MahaRERA assessment record #89 — P51800004400 Shreeji Atlantis Wing A");
-    expect(recordLabel(3, null, null)).toBe("MahaRERA assessment record #3 — registration not identified");
+    expect(recordLabel(89, "P51800004400", "Shreeji Atlantis Wing A")).toBe("MahaRERA assessment record #89 · P51800004400 Shreeji Atlantis Wing A");
+    expect(recordLabel(3, null, null)).toBe("MahaRERA assessment record #3 · registration not identified");
   });
   it("scrubs file names, tiles and screenshot wording from stored text", () => {
     const out = scrub("project_file #89 maharerait.maharashtra.gov.in_public_project_view_8908.png tile 0")!;

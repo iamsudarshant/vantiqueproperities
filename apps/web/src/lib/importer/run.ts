@@ -57,7 +57,7 @@ function inc(map: Record<string, number>, key: string) {
 
 async function sourceId(conn: PoolConnection, code = SOURCE_CODE): Promise<number> {
   const [rows] = await conn.query<RowDataPacket[]>("SELECT id FROM sources WHERE code = ?", [code]);
-  if (!rows[0]) throw new Error(`Source '${code}' is missing — run migrations.`);
+  if (!rows[0]) throw new Error(`Source '${code}' is missing; run migrations.`);
   return Number(rows[0].id);
 }
 

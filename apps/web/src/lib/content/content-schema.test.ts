@@ -6,7 +6,7 @@ const body = "A body that is long enough to pass.";
 describe("content schemas", () => {
   it("slugify", () => {
     expect(slugify("How to check a MahaRERA registration?")).toBe("how-to-check-a-maharera-registration");
-    expect(slugify("  Café & Co. — 2026 ")).toBe("cafe-and-co-2026");
+    expect(slugify("  Café & Co. - 2026 ")).toBe("cafe-and-co-2026");
     expect(slugify("<<<>>>")).toBe("");
   });
   it("blog post: slug from title, short body rejected, date format, no tags in title", () => {

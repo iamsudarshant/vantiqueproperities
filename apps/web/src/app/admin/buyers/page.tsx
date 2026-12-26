@@ -112,7 +112,7 @@ export default async function BuyersPage({ searchParams }: { searchParams: Promi
                     {b.email && <div className="wrap-anywhere text-xs">{b.email}</div>}
                   </td>
                   <td className={`${tdCls} text-ink-2`}>
-                    <div>{b.budget_band ?? "—"}</div>
+                    <div>{b.budget_band ?? "–"}</div>
                     {b.preferred_location && <div className="text-xs">{b.preferred_location}</div>}
                   </td>
                   <td className={tdCls}>

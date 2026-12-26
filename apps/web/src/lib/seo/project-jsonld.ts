@@ -214,7 +214,7 @@ export function projectJsonLd(f: PublicProjectFacts, opts: ProjectJsonLdOpts): o
 
 export function projectTitle(f: PublicProjectFacts): string {
   const where = whereText(f);
-  return `${f.name}${where ? ` — ${where}` : ""}`;
+  return `${f.name}${where ? ` · ${where}` : ""}`;
 }
 
 export function projectDescription(f: PublicProjectFacts): string {

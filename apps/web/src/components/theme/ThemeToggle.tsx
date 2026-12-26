@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Desktop, Moon, Sun } from "@/components/icons";
 import { THEME_KEY } from "./ThemeScript";
+import { hasConsent } from "@/lib/consent";
 
 type Pref = "system" | "light" | "dark";
 const NEXT: Record<Pref, Pref> = { system: "light", light: "dark", dark: "system" };
@@ -52,7 +53,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={() => {
         try {
-          localStorage.setItem(THEME_KEY, next);
+          // Remembered only with preference consent (lib/consent); otherwise it applies to this page view.
+          if (hasConsent("preferences")) localStorage.setItem(THEME_KEY, next);
         } catch {
           // not saved: applies to this page only
         }

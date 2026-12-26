@@ -226,7 +226,7 @@ export function isMpeProjectUrl(url: string): boolean {
 }
 
 /**
- * MPE project page: JSON-LD ApartmentComplex — additionalProperty "MahaRERA" / "Possession" / "Lifecycle",
+ * MPE project page: JSON-LD ApartmentComplex - additionalProperty "MahaRERA" / "Possession" / "Lifecycle",
  * accommodationFloorPlan (per-BHK carpet ranges), description ("… priced ₹2.48 Cr as on 13 Nov 2026 (indicative)").
  * Only the new-sale price stated for the project is taken; rents, resale asks and per-sq-ft rates are ignored.
  */

@@ -104,7 +104,7 @@ describe("publicFaq", () => {
 describe("projectMetadata", () => {
   it("has canonical, og:url, an image and a twitter card", () => {
     const m = projectMetadata(facts, "https://example.test");
-    expect(m.title).toBe("Solitaire B — Thane, Thane");
+    expect(m.title).toBe("Solitaire B · Thane, Thane");
     expect(m.alternates?.canonical).toBe("/projects/solitaire-b-p51700000197");
     const og = m.openGraph as { url: string; images: { url: string }[] };
     expect(og.url).toBe("https://example.test/projects/solitaire-b-p51700000197");

@@ -1,5 +1,5 @@
 /**
- * The only place icons are imported from (Phosphor, SSR-safe build — works in server and client components).
+ * The only place icons are imported from (Phosphor, SSR-safe build - works in server and client components).
  * Add new icons here so the set stays consistent. Sizes: 16 inline · 20 controls · 24 empty states.
  * Decorative icons next to text: pass aria-hidden. Icon-only buttons: give the button an aria-label.
  */
@@ -118,3 +118,4 @@ export { CloudArrowUp, DeviceMobile, EnvelopeSimple, UserPlus } from "@phosphor-
 export { GearSix } from "@phosphor-icons/react/dist/ssr";
 export { Desktop, Moon, Sun } from "@phosphor-icons/react/dist/ssr";
 export { Bug } from "@phosphor-icons/react/dist/ssr";
+export { Cookie } from "@phosphor-icons/react/dist/ssr";

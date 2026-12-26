@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import { CompanyDetails, ContentPage, hasCompanyDetails, hasSocial, SocialLinks } from "@/components/content/ContentPage";
 import { getSiteSettings } from "@/lib/content/settings";
 import { ContactForm } from "./ContactForm";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "Questions, corrections or privacy requests: send the Vantique Properties team a message.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact us",
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact Vantique Properties", description: DESCRIPTION, url: "/contact", type: "website" },
-};
+});
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ subject?: string }> }) {
   const [s, sp] = await Promise.all([getSiteSettings(), searchParams]);

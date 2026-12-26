@@ -11,6 +11,7 @@ import { getPublishedPost } from "@/lib/content/store";
 import { COVER_RIGHTS_LABEL } from "@/lib/content/content-schema";
 import { DATA_DISCLAIMER } from "@/lib/dd/source-label";
 import { optimizedSrc, optimizedSrcSet } from "@/lib/image-url";
+import { pageMeta } from "@/lib/seo/page-meta";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPublishedPost(slug).catch(() => null);
   if (!p) return { title: "Post not found", robots: { index: false } };
   const description = describe(p);
-  return {
+  return pageMeta({
     title: p.title,
     description,
     alternates: { canonical: `/blog/${p.slug}` },
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: p.authorName ? [p.authorName] : undefined,
       ...(p.cover ? { images: [{ url: p.cover.url, width: p.cover.width ?? undefined, height: p.cover.height ?? undefined, alt: p.cover.alt ?? p.title }] } : {}),
     },
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {

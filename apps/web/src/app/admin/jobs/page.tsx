@@ -77,7 +77,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                       {j.exitCode != null && <span className="ml-1 text-xs tabular-nums text-ink-3">exit {j.exitCode}</span>}
                     </td>
                     <td className={`${tdCls} text-xs text-ink-2`}>{j.createdAt}<span className="block text-ink-3">{j.requestedBy ?? "unknown"}</span></td>
-                    <td className={`${tdCls} whitespace-nowrap text-xs tabular-nums text-ink-2`}>{j.startedAt ?? "—"}<span className="block">{j.finishedAt ?? "—"}</span></td>
+                    <td className={`${tdCls} whitespace-nowrap text-xs tabular-nums text-ink-2`}>{j.startedAt ?? "–"}<span className="block">{j.finishedAt ?? "–"}</span></td>
                     <td className={`${tdCls} min-w-80`}>
                       {j.logTail ? (
                         <details>

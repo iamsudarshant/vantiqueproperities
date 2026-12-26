@@ -1,5 +1,5 @@
 /**
- * File classification (pure): by extension first, then by content — the MahaRERA project-page detector runs on
+ * File classification (pure): by extension first, then by content - the MahaRERA project-page detector runs on
  * extracted text (OCR text or a transcription payload), never on the file name alone.
  */
 import { findRegistrationNo } from "./normalize";

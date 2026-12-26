@@ -29,7 +29,7 @@ function write(items: CompareItem[]) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(cache));
   } catch {
-    // storage unavailable (private mode etc.) — keep in memory only
+    // storage unavailable (private mode etc.) - keep in memory only
   }
   listeners.forEach((l) => l());
 }

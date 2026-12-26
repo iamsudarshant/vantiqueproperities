@@ -7,7 +7,7 @@ export const QA_FLAG_LABELS: Record<string, string> = {
   proposed_before_original_completion: "Proposed completion earlier than original",
   pincode_outside_mmr_ranges: "Pincode outside MMR ranges",
   invalid_or_missing_pincode: "Pincode missing or invalid",
-  very_large_unit_count: "Very large unit count (>3,000) — review",
+  very_large_unit_count: "Very large unit count (>3,000): review",
   completion_before_registration: "Completion date before registration date",
   missing_original_completion: "Original completion date missing",
   invalid_total_units: "Unit count not a positive integer",

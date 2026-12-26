@@ -221,7 +221,7 @@ export async function ProjectAudience({ actor, projectId }: { actor: CrmActor; p
                         <Link href={`/admin/leads/${l.id}`} className="font-medium text-accent underline">{l.name}</Link>
                         <span className="block text-xs text-ink-3">#{l.id} · {sourceLabel(l.lead_source)}</span>
                       </td>
-                      <td className={`${tdCls} whitespace-nowrap`}>{l.phone ? <a href={`tel:${l.phone}`} className="text-ink hover:underline">{l.phone}</a> : <span className="text-ink-3">—</span>}</td>
+                      <td className={`${tdCls} whitespace-nowrap`}>{l.phone ? <a href={`tel:${l.phone}`} className="text-ink hover:underline">{l.phone}</a> : <span className="text-ink-3">–</span>}</td>
                       <td className={tdCls}><StageBadge stage={l.stage} spam={l.status === "spam"} /></td>
                       <td className={`${tdCls} text-ink-2`}>{l.assignee ?? <span className="text-indicative">Unassigned</span>}</td>
                       <td className={`${tdCls} whitespace-nowrap text-xs text-ink-2`}>{formatIst(l.created_at)}</td>

@@ -357,7 +357,7 @@ export function ManualChecksPanel({ data }: { data: ManualChecks }) {
           )}
           {data.charges.length > 0 && (
             <ul className="mt-2 divide-y divide-line text-sm">
-              {data.charges.map((c, i) => <li key={i} className="wrap-anywhere py-1.5"><span className="font-mono text-xs">{c.chargeId ?? "—"}</span> · {c.status} · <span className="text-ink-2">{scrub(c.lender)}</span></li>)}
+              {data.charges.map((c, i) => <li key={i} className="wrap-anywhere py-1.5"><span className="font-mono text-xs">{c.chargeId ?? "–"}</span> · {c.status} · <span className="text-ink-2">{scrub(c.lender)}</span></li>)}
             </ul>
           )}
         </Card>

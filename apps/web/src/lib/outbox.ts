@@ -40,18 +40,18 @@ export function leadEmail(l: LeadRow, site: string): { subject: string; text: st
     ...(l.notify_attempts > 0 ? [`(Delivered late: received ${l.created_at} UTC; earlier send attempts failed.)`] : []),
     "",
     ...(l.subject ? [`Subject: ${l.subject}`] : []),
-    `Project: ${project ? `${project} (${l.rera ?? "—"})\n${site}/projects/${l.project_slug}` : "General enquiry"}`,
+    `Project: ${project ? `${project} (${l.rera ?? "–"})\n${site}/projects/${l.project_slug}` : "General enquiry"}`,
     `Name: ${l.name}`,
-    `Phone: ${l.phone ?? "—"}`,
-    `Email: ${l.email ?? "—"}`,
-    `Budget: ${l.budget_band ?? "—"}`,
-    `Best time: ${l.preferred_time || "—"}`,
-    `Message: ${l.message || "—"}`,
+    `Phone: ${l.phone ?? "–"}`,
+    `Email: ${l.email ?? "–"}`,
+    `Budget: ${l.budget_band ?? "–"}`,
+    `Best time: ${l.preferred_time || "–"}`,
+    `Message: ${l.message || "–"}`,
     "",
     `Consent to contact: yes (given ${l.created_at} UTC)`,
     `Manage: ${site}/admin/leads/${l.id}`,
   ];
-  return { subject: `Enquiry #${l.id}: ${project ?? l.subject ?? "General"} — ${l.name}`, text: lines.join("\n") };
+  return { subject: `Enquiry #${l.id}: ${project ?? l.subject ?? "General"} · ${l.name}`, text: lines.join("\n") };
 }
 
 /**

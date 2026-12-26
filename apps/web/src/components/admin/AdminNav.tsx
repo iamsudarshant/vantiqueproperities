@@ -13,7 +13,7 @@ import {
 
 /**
  * Visibility: `agent` items are the only ones agents see; items without flags are for editors and admins; `admin`
- * items are admin-only. Pages still guard themselves (requireRole) — the nav is only a convenience.
+ * items are admin-only. Pages still guard themselves (requireRole) - the nav is only a convenience.
  */
 type NavItem = { href: string; label: string; icon: ComponentType<IconProps>; agent?: boolean; admin?: boolean; badge?: "notifications" };
 type NavGroup = { label: string | null; items: NavItem[] };

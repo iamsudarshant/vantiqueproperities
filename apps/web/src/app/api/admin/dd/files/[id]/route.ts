@@ -33,7 +33,7 @@ async function auditView(userId: number, fileId: number, relPath: string): Promi
 }
 
 /**
- * GET /api/admin/dd/files/:id — streams an original source file (Admin → Source files viewer). Signed-in agents and
+ * GET /api/admin/dd/files/:id - streams an original source file (Admin → Source files viewer). Signed-in agents and
  * above only; anything else is a 404 (admin URLs are not advertised). Only images and PDFs are served inline; other
  * types download as attachments. Paths come from source_files and are confined to the projects folder.
  * Rate-limited per user (429) and audited (`dd.file_view`, once per user and file per 30 min) plus an `export`

@@ -214,10 +214,10 @@ function Card({
           )}
           <p className="mt-1 truncate text-xs text-ink-2" title={card.project ?? undefined}>{card.project ?? "General enquiry"}</p>
           <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] leading-tight">
-            <div><dt className="text-ink-3">Budget</dt><dd className="text-ink">{card.budget ?? "—"}</dd></div>
+            <div><dt className="text-ink-3">Budget</dt><dd className="text-ink">{card.budget ?? "–"}</dd></div>
             <div><dt className="text-ink-3">Source</dt><dd className="truncate text-ink">{card.source}</dd></div>
             <div><dt className="text-ink-3">Agent</dt><dd className="truncate text-ink">{card.assignee ?? "Unassigned"}</dd></div>
-            <div><dt className="text-ink-3">In stage</dt><dd className="tabular-nums text-ink">{card.daysInStage == null ? "—" : `${card.daysInStage} d`}</dd></div>
+            <div><dt className="text-ink-3">In stage</dt><dd className="tabular-nums text-ink">{card.daysInStage == null ? "–" : `${card.daysInStage} d`}</dd></div>
             <div className="col-span-2"><dt className="text-ink-3">Last interaction</dt><dd className="text-ink">{card.lastInteraction ?? "None yet"}</dd></div>
             {card.nextFollowUp && (
               <div className="col-span-2">

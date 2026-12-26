@@ -64,7 +64,7 @@ export default async function PublicAccessPage() {
     <div className="space-y-6">
       <PageHeader
         title="Public access"
-        description="Choose what public visitors (signed out, or signed in as buyers) see on project pages and on every map, list, search and compare view. Agents, editors and admins always see everything. A locked section or field is never sent to the browser: it shows a “Locked — sign in” placeholder."
+        description="Choose what public visitors (signed out, or signed in as buyers) see on project pages and on every map, list, search and compare view. Agents, editors and admins always see everything. A locked section or field is never sent to the browser: it shows a “Locked: sign in” placeholder."
       >
         <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-2">
           <LockKey size={16} aria-hidden className="shrink-0 text-ink-3" />
