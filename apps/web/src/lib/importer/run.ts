@@ -55,9 +55,9 @@ function inc(map: Record<string, number>, key: string) {
   map[key] = (map[key] ?? 0) + 1;
 }
 
-async function sourceId(conn: PoolConnection): Promise<number> {
-  const [rows] = await conn.query<RowDataPacket[]>("SELECT id FROM sources WHERE code = ?", [SOURCE_CODE]);
-  if (!rows[0]) throw new Error(`Source '${SOURCE_CODE}' is missing — run migrations.`);
+async function sourceId(conn: PoolConnection, code = SOURCE_CODE): Promise<number> {
+  const [rows] = await conn.query<RowDataPacket[]>("SELECT id FROM sources WHERE code = ?", [code]);
+  if (!rows[0]) throw new Error(`Source '${code}' is missing — run migrations.`);
   return Number(rows[0].id);
 }
 
@@ -94,12 +94,21 @@ async function loadGeoMappings(conn: PoolConnection): Promise<Map<string, number
 }
 
 /** Parse, validate and diff a file; stores it as a staged import. Writes nothing to live tables. */
-export async function stageImport(buffer: Buffer, fileName: string, userId: number | null): Promise<{ importId: number; stats: DryRunStats }> {
+/**
+ * Stage a MahaRERA registrations CSV (AskRera column layout; extra columns are ignored). `sourceCode` names the
+ * `sources` row the registrations are attributed to (default: the AskRera CSV).
+ */
+export async function stageImport(
+  buffer: Buffer,
+  fileName: string,
+  userId: number | null,
+  sourceCode: string = SOURCE_CODE,
+): Promise<{ importId: number; stats: DryRunStats }> {
   const sha256 = createHash("sha256").update(buffer).digest("hex");
   const parsed = parseMahareraCsv(buffer.toString("utf8"));
   const conn = await pool().getConnection();
   try {
-    const srcId = await sourceId(conn);
+    const srcId = await sourceId(conn, sourceCode);
     const existing = await loadExisting(conn);
     const geo = await loadGeoMappings(conn);
 

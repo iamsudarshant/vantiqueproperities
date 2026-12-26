@@ -140,6 +140,26 @@ try {
   }
   if (!end) throw new Error("Backup file is incomplete (no end marker): nothing restored");
 
+  // Safety net: no identity/serial sequence may hand out an id that already exists (older backups wrote
+  // "setval(seq, 1, false)" for sequences whose is_called was false).
+  const serials = (await client.query(
+    `SELECT c.relname AS t, a.attname AS col, pg_get_serial_sequence(quote_ident(c.relname), a.attname) AS seq
+       FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid
+      WHERE c.relnamespace = current_schema()::regnamespace AND c.relkind = 'r' AND a.attnum > 0 AND NOT a.attisdropped
+        AND pg_get_serial_sequence(quote_ident(c.relname), a.attname) IS NOT NULL`,
+  )).rows;
+  let advanced = 0;
+  for (const r of serials) {
+    const max = Number((await client.query(`SELECT COALESCE(MAX(${ident(r.col)}), 0)::bigint AS m FROM ${ident(r.t)}`)).rows[0].m);
+    const st = (await client.query(`SELECT last_value, is_called FROM ${r.seq}`)).rows[0];
+    const next = st.is_called ? Number(st.last_value) + 1 : Number(st.last_value);
+    if (max > 0 && next <= max) {
+      await client.query("SELECT pg_catalog.setval($1, $2, true)", [r.seq, max]);
+      advanced++;
+    }
+  }
+  if (advanced) console.log(`  advanced ${advanced} sequence(s) past the restored ids`);
+
   // Verify row counts before committing.
   const bad = [];
   for (const [t, n] of Object.entries(end.rows)) {

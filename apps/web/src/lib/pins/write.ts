@@ -10,7 +10,7 @@ import { distanceM } from "../geo/osm-match";
 export type PinCandidate = { projectId: number; lat: number; lng: number; score: number; sourceRef: string; evidence: unknown };
 
 export type WriteOptions = {
-  method: "osm_name_match" | "geocoder";
+  method: "osm_name_match" | "geocoder" | "maharera_geotag";
   sourceId: number;
   /** Delete this source's pending candidates (same method) that the current run no longer produces. */
   pruneStale?: boolean;

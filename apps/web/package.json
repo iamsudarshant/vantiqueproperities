@@ -75,7 +75,8 @@
     "areas:rank": "tsx --conditions=react-server --env-file=.env.local scripts/areas-rank.ts",
     "security:cleanup": "tsx --conditions=react-server --env-file=.env.local scripts/security-cleanup.ts",
     "jobs:run": "tsx --conditions=react-server --env-file=.env.local scripts/jobs.ts",
-    "perf:vitals": "node scripts/perf/vitals.mjs"
+    "perf:vitals": "node scripts/perf/vitals.mjs",
+    "import:maharera-export": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/import-maharera-export.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

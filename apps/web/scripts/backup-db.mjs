@@ -111,10 +111,15 @@ async function dump() {
         WHERE n.nspname = current_schema() AND c.relkind IN ('r','p') AND a.attnum > 0 AND NOT a.attisdropped
           AND a.attgenerated = '' ORDER BY c.relname, a.attnum`,
     )).rows;
-    const seqs = (await client.query(
-      `SELECT sequencename AS s, last_value::text AS v FROM pg_sequences
-        WHERE schemaname = current_schema() ORDER BY sequencename`,
-    )).rows;
+    // Read each sequence itself: pg_sequences.last_value is NULL whenever is_called is false (e.g. right after
+    // setval(seq, n, false)), which would otherwise be written as a reset to 1.
+    const seqs = [];
+    for (const { s } of (await client.query(
+      "SELECT sequencename AS s FROM pg_sequences WHERE schemaname = current_schema() ORDER BY sequencename",
+    )).rows) {
+      const st = (await client.query(`SELECT last_value::text AS v, is_called FROM ${ident(s)}`)).rows[0];
+      seqs.push({ s, v: st.v, called: st.is_called === true || st.is_called === "t" || st.is_called === "true" });
+    }
     const hasMigrations = tables.includes("schema_migrations");
     const migrations = hasMigrations
       ? (await client.query("SELECT filename, checksum FROM schema_migrations ORDER BY filename")).rows
@@ -169,9 +174,7 @@ async function dump() {
 
     // Sequences exactly as they were (identity columns and any other sequence in the schema).
     for (const s of seqs) {
-      await write(s.v === null
-        ? `SELECT pg_catalog.setval(${lit(ident(s.s))}, 1, false);`
-        : `SELECT pg_catalog.setval(${lit(ident(s.s))}, ${s.v}, true);`);
+      await write(`SELECT pg_catalog.setval(${lit(ident(s.s))}, ${s.v}, ${s.called ? "true" : "false"});`);
     }
     await write("SET CONSTRAINTS ALL IMMEDIATE;"); // run the deferred FK checks before the end
     for (const t of data) await write(`ALTER TABLE ${ident(t)} ENABLE TRIGGER USER;`);
