@@ -46,7 +46,8 @@ gunzip -c backups/vpapp_mmr-YYYYMMDD-HHMMSS.sql.gz | mysql -u root vpapp_mmr_res
 | Email (login codes + enquiries) | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` (for Gmail: an App Password) | `/api/health` shows `smtp: configured`; submit a test enquiry |
 | AI assistant | `ANTHROPIC_API_KEY` (optional `AI_MODEL`, default `claude-opus-5-5`) | `/assistant`; optionally `npm run ai:eval` (paid) |
 | S3/R2 media | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_PUBLIC_BASE_URL`, `S3_REGION` | Upload an image in the project editor |
-| WhatsApp button | `NEXT_PUBLIC_WHATSAPP_NUMBER` (international format), then rebuild | Floating button on the map page |
+| WhatsApp / call buttons | `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CALL_NUMBER` (international format), then rebuild | Floating buttons on every public page (default +918898106409) |
+| Errors | Admin → Errors (app_errors table); also JSON lines in the app logs | Server and browser errors, grouped; resolve to clear |
 
 ## Incidents
 

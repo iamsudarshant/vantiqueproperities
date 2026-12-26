@@ -8,6 +8,7 @@ import type { MapFeatureCollection, MapPinCollection } from "@/lib/projects";
 import { approximateLabel } from "@/lib/address";
 import { allSameSpot, developerInitials, isSelfServed, repScore, REP_BASE, stackAt, stackSizes, type LngLat } from "@/lib/map-badge";
 import { ArrowSquareOut, ArrowsClockwise, CaretDown, CaretUp, Cube, Info, MapTrifold, Stack, WarningCircle, X } from "./icons";
+import { optimizedSrc } from "@/lib/image-url";
 
 // MapLibre 6 + Next bundling: serve the self-contained worker same-origin (copied at install time).
 maplibregl.setWorkerUrl("/vendor/maplibre/maplibre-gl-worker.mjs");
@@ -429,7 +430,7 @@ function provideBadge(map: maplibregl.Map, id: string, reg: BadgeRegistry) {
   if (!logoUsable(url) || reg.logos.has(url)) return;
   reg.logos.set(url, "loading");
   map
-    .loadImage(url)
+    .loadImage(optimizedSrc(url, 96))
     .then(({ data }) => {
       reg.logos.set(url, data);
       if (isLightLogo(data)) {
@@ -564,7 +565,7 @@ function monogramHtml(p: PointProps, cls: string): string {
   const ini = esc(p.ini || developerInitials(p.developer, p.name));
   const logo = logoUsable(p.logo ?? null) ? p.logo : null;
   return logo
-    ? `<span class="${cls}${LIGHT_LOGOS.has(logo) ? " is-light" : ""}"><img src="${esc(logo)}" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>`
+    ? `<span class="${cls}${LIGHT_LOGOS.has(logo) ? " is-light" : ""}"><img src="${esc(optimizedSrc(logo, 96))}" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>`
     : `<span class="${cls}">${ini}</span>`;
 }
 
@@ -574,7 +575,7 @@ function heroHtml(p: PointProps): string {
   const w = Number(p.imgW) > 0 ? Number(p.imgW) : 600;
   const h = Number(p.imgH) > 0 ? Number(p.imgH) : 300;
   const credit = p.imgCredit ? `<span class="vp-card-credit">Image: ${esc(p.imgCredit)}</span>` : "";
-  return `<div class="vp-card-hero vp-card-hero-img"><img src="${esc(img)}" alt="${esc(p.name)}, project image" width="${w}" height="${h}" loading="lazy" decoding="async" />${credit}</div>`;
+  return `<div class="vp-card-hero vp-card-hero-img"><img src="${esc(optimizedSrc(img, 640))}" alt="${esc(p.name)}, project image" width="${w}" height="${h}" loading="lazy" decoding="async" />${credit}</div>`;
 }
 
 /** Set by editor maps (admin pin tool): popup links open in a new tab so the editor never navigates away. */
@@ -674,7 +675,7 @@ function updatePinElement(el: HTMLElement, m: MarkerSpec, draggable: boolean) {
   el.setAttribute("role", "img");
   el.setAttribute("aria-label", m.label ?? "Project location");
   el.innerHTML = `<svg viewBox="0 0 44 56" aria-hidden="true" focusable="false"><path class="vp-pin-body" d="M22 54.5C22 54.5 2.5 33.5 2.5 22a19.5 19.5 0 1 1 39 0C41.5 33.5 22 54.5 22 54.5Z"/></svg>`
-    + `<span class="vp-pin-disc" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" width="34" height="34" decoding="async" />` : ini || "&bull;"}</span>`;
+    + `<span class="vp-pin-disc" aria-hidden="true">${logo ? `<img src="${esc(optimizedSrc(logo, 96))}" alt="" width="34" height="34" decoding="async" />` : ini || "&bull;"}</span>`;
 }
 
 /** Neighbour pins: projects around the highlighted one, loaded for the visible area only. */

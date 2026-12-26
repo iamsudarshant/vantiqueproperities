@@ -5,6 +5,7 @@ import { useActionState, useEffect, useId, useRef, type ReactNode } from "react"
 import { CheckCircle, PaperPlaneRight, WarningCircle } from "@/components/icons";
 import { btn, inputCls, labelCls } from "@/components/ui";
 import { CONTACT_SUBJECTS } from "@/lib/content/contact-schema";
+import { useActionToast } from "@/lib/toast";
 import { submitContact, type ContactState } from "./actions";
 
 function Required() {
@@ -25,6 +26,7 @@ const describedBy = (...ids: (string | false | null | undefined)[]) => ids.filte
 
 export function ContactForm({ defaultSubject }: { defaultSubject?: string }) {
   const [s, action, pending] = useActionState<ContactState, FormData>(submitContact, {});
+  useActionToast(s, "Message sent. We will get back to you soon.");
   const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;

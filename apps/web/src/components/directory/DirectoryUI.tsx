@@ -9,6 +9,7 @@ import { btn, inputCls, StatusChip } from "@/components/ui";
 import type { DirectoryCard, DirectoryProjectCard } from "@/lib/developer-directory";
 import { TYPE_LABEL } from "@/lib/filters";
 import { formatMonthYear } from "@/lib/format";
+import { optimizedSrc } from "@/lib/image-url";
 
 export function SearchBox({ id, label, name = "q", value, placeholder, hidden, hint }: {
   id: string; label: string; name?: string; value: string; placeholder: string; hidden?: Record<string, string | null>; hint?: ReactNode;
@@ -62,7 +63,7 @@ export function DeveloperCardView({ d, showArea }: { d: DirectoryCard; showArea?
       <div className="flex items-start gap-3">
         {d.logo ? (
           // eslint-disable-next-line @next/next/no-img-element -- approved logo from local or S3 storage (is_public + display_approved)
-          <img src={d.logo} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-md border border-line bg-surface object-contain p-1" />
+          <img src={optimizedSrc(d.logo, 96)} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-md border border-line bg-surface object-contain p-1" />
         ) : (
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-accent-soft font-display text-sm font-semibold text-accent-strong" aria-hidden>
             {initials(d.name)}

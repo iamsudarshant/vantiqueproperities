@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowCounterClockwise, MapTrifold, Warning } from "@/components/icons";
 import { btn } from "@/components/ui";
+import { reportClientError } from "@/lib/errors/report-client";
 
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -11,8 +12,9 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
 
   useEffect(() => {
     console.error(error);
+    reportClientError(error, digest ?? undefined);
     heading.current?.focus();
-  }, [error]);
+  }, [error, digest]);
 
   return (
     <main className="mx-auto flex min-h-[calc(100dvh-56px)] max-w-xl flex-col items-center justify-center px-4 py-12 text-center">

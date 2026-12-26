@@ -8,6 +8,7 @@ import { ArrowCounterClockwise, CaretUp, Funnel, LockSimple, MagnifyingGlass, Wa
 import { btn, EmptyState } from "@/components/ui";
 import { useCompare } from "@/lib/compare-store";
 import { filtersToParams, parseFilters, sameView, type Bbox, type Filters } from "@/lib/filters";
+import { withTimeout } from "@/lib/fetch-timeout";
 import { loadCachedJson } from "@/lib/pin-cache";
 import type { LocationFacets, MapPinCollection, ProjectCard } from "@/lib/projects";
 import { activeFilters, FilterPanel, hasNonDefaultFilters, type AreaTree } from "./FilterPanel";
@@ -129,7 +130,7 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null, p
     const ctrl = new AbortController();
     (async () => {
       try {
-        const r = await fetch(`/api/projects?${apiQuery}`, { signal: ctrl.signal });
+        const r = await fetch(`/api/projects?${apiQuery}`, { signal: withTimeout(ctrl.signal) });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         setList((await r.json()) as ListData);
         setMore([]);
@@ -197,7 +198,7 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null, p
   useEffect(() => {
     if (facetState?.key === facetQuery) return;
     const ctrl = new AbortController();
-    fetch(`/api/projects/facets?${facetQuery}`, { signal: ctrl.signal })
+    fetch(`/api/projects/facets?${facetQuery}`, { signal: withTimeout(ctrl.signal) })
       .then((r) => (r.ok ? (r.json() as Promise<LocationFacets>) : null))
       .then((d) => {
         if (d) setFacetState({ key: facetQuery, data: d });
@@ -212,7 +213,7 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null, p
       const next = list.page + 1 + more.length / list.pageSize;
       const p = new URLSearchParams(apiQuery);
       p.set("page", String(Math.floor(next)));
-      const r = await fetch(`/api/projects?${p}`);
+      const r = await fetch(`/api/projects?${p}`, { signal: AbortSignal.timeout?.(20_000) });
       if (r.ok) {
         const res = (await r.json()) as ListData;
         setMore((m) => [...m, ...res.items]);

@@ -1,3 +1,4 @@
+import { withApiErrors } from "@/lib/api-error";
 import { accessResolver, listCacheControl, redactFeatures, redactMapProps } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
 import { mapCards } from "@/lib/projects";
@@ -20,7 +21,7 @@ const ID_BUDGET = { name: "map-cards-ids", limit: 1500, windowMs: 10 * 60_000 };
  * GET /api/projects/map/cards?ids=1,2,3 → full popup-card properties for up to 100 located projects. Public visitors
  * get them redacted by the public-access policy (lib/access); a project whose pin is locked is left out.
  */
-export async function GET(req: Request) {
+async function handleGet(req: Request): Promise<Response> {
   const limited = await limitOrNull("map-cards", 240, 60_000);
   if (limited) return limited;
   const ids = [...new Set((new URL(req.url).searchParams.get("ids") ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 100);
@@ -49,3 +50,5 @@ export async function GET(req: Request) {
     { headers: { "Cache-Control": listCacheControl(access, "public, max-age=60") } },
   );
 }
+
+export const GET = withApiErrors(handleGet);

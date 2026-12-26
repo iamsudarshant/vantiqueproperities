@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, type FormEvent, typ
 import { FormMessage } from "@/components/admin/Field";
 import { CircleNotch } from "@/components/icons";
 import { btn, type BtnSize, type BtnVariant } from "@/components/ui";
+import { useActionToast } from "@/lib/toast";
 
 export type CrmFormState = { ok?: boolean; message?: string; fieldErrors?: Record<string, string> };
 export type CrmFormAction = (prev: CrmFormState, form: FormData) => Promise<CrmFormState>;
@@ -35,6 +36,7 @@ export function ActionForm({
   hidden?: Record<string, string | number>;
 }) {
   const [state, dispatch, pending] = useActionState(action, {});
+  useActionToast(state.fieldErrors ? { ok: false, message: "Please fix the highlighted fields." } : state, `${submitLabel}: done`);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (state.ok && resetOnSuccess) ref.current?.reset();

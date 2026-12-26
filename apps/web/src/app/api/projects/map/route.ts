@@ -1,3 +1,4 @@
+import { withApiErrors } from "@/lib/api-error";
 import { createHash } from "node:crypto";
 import { accessResolver, listCacheControl, PUBLIC_MAP_FULL_CAP, PUBLIC_MAP_SLIM_CAP, publicFilters, redactFeatures, redactMapProps, STAFF_MAP_FULL_CAP } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
@@ -25,7 +26,7 @@ export const dynamic = "force-dynamic";
  * Staff: STAFF_MAP_FULL_CAP full cards when no bbox/view is given; slim pins uncapped. `X-Result-Capped: 1` when cut
  * (contract C10).
  */
-export async function GET(req: Request) {
+async function handleGet(req: Request): Promise<Response> {
   const limited = await limitOrNull("map", 120, 60_000);
   if (limited) return limited;
   const user = await getCurrentUser();
@@ -66,3 +67,5 @@ export async function GET(req: Request) {
   }
   return Response.json({ ...data, features }, { headers });
 }
+
+export const GET = withApiErrors(handleGet);

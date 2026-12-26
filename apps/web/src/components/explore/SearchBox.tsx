@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MagnifyingGlass, X } from "@/components/icons";
 import { btn } from "@/components/ui";
 import type { Suggestion } from "@/lib/projects";
+import { withTimeout } from "@/lib/fetch-timeout";
 
 const KIND_ORDER: Suggestion["kind"][] = ["project", "locality", "developer", "rera"];
 const GROUP_LABEL: Record<Suggestion["kind"], string> = { project: "Projects", developer: "Developers", locality: "Areas", rera: "RERA IDs" };
@@ -26,7 +27,7 @@ export function SearchBox({ initial = "", onSubmitText, className = "" }: { init
       abort.current?.abort();
       abort.current = new AbortController();
       try {
-        const res = await fetch(`/api/search/suggest?q=${encodeURIComponent(q)}`, { signal: abort.current.signal });
+        const res = await fetch(`/api/search/suggest?q=${encodeURIComponent(q)}`, { signal: withTimeout(abort.current.signal, 10_000) });
         if (res.ok) setItems(((await res.json()) as { items: Suggestion[] }).items);
       } catch {
         // aborted or offline

@@ -64,6 +64,7 @@ import { projectJsonLd, projectMetadata, siteOrigin, type PublicProjectFacts } f
 import { publicBrandOfProject } from "@/lib/developer-directory";
 import { buildersOfProject } from "@/lib/builders";
 import { qaLabel } from "@/lib/qa-flags";
+import { optimizedSrc, optimizedSrcSet } from "@/lib/image-url";
 
 export const dynamic = "force-dynamic";
 
@@ -464,7 +465,7 @@ export default async function ProjectPage({ params }: Props) {
                   {images.map((m) => (
                     <figure key={m.id} className={`${cardCls} overflow-hidden`}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- storage may be local or S3; dimensions recorded */}
-                      <img src={m.url} alt={m.title ? `${p.name}: ${m.title}` : `${p.name}${m.kind === "floor_plan" ? ` ${roleLabel(m.role).toLowerCase()}` : ""}`} width={m.width ?? undefined} height={m.height ?? undefined} loading="lazy" className="h-56 w-full object-cover" />
+                      <img src={optimizedSrc(m.url, 640)} srcSet={optimizedSrcSet(m.url, [640, 1080])} sizes="(min-width: 640px) 50vw, 100vw" decoding="async" alt={m.title ? `${p.name}: ${m.title}` : `${p.name}${m.kind === "floor_plan" ? ` ${roleLabel(m.role).toLowerCase()}` : ""}`} width={m.width ?? undefined} height={m.height ?? undefined} loading="lazy" className="h-56 w-full object-cover" />
                       <figcaption className="px-3 py-1.5 text-xs text-ink-3">
                         © {m.attribution ?? m.rightsHolder ?? "Rights holder"}
                         {m.licenceUrl && (

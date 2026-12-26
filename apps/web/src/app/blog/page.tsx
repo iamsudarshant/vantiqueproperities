@@ -5,6 +5,7 @@ import { Newspaper } from "@/components/icons";
 import { formatLongDate } from "@/lib/content/dates";
 import { readingMinutes } from "@/lib/content/markdown";
 import { listPublishedPosts, type BlogPost } from "@/lib/content/store";
+import { optimizedSrc, optimizedSrcSet } from "@/lib/image-url";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export default async function BlogIndex() {
             <li key={p.id} className="relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-xs transition-shadow duration-150 focus-within:shadow-sm hover:shadow-sm" data-post>
               {p.cover && (
                 // eslint-disable-next-line @next/next/no-img-element -- uploaded WebP already sized; storage may be local or S3
-                <img src={p.cover.url} alt="" width={p.cover.width ?? undefined} height={p.cover.height ?? undefined} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                <img src={optimizedSrc(p.cover.url, 640)} srcSet={optimizedSrcSet(p.cover.url, [384, 640, 1080])} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" decoding="async" alt="" width={p.cover.width ?? undefined} height={p.cover.height ?? undefined} loading="lazy" className="aspect-[16/9] w-full object-cover" />
               )}
               <div className="flex flex-1 flex-col p-5">
                 {p.publishedAt && <p className="text-xs text-ink-3"><time dateTime={p.publishedAt.slice(0, 10)}>{formatLongDate(p.publishedAt)}</time> · {readingMinutes(p.body)} min read</p>}

@@ -6,6 +6,7 @@ import { CheckCircle, PaperPlaneRight, WarningCircle } from "@/components/icons"
 import { btn, inputCls, labelCls } from "@/components/ui";
 import { CALL_TIMES, LOOKING_FOR } from "@/lib/content/consultation-schema";
 import { BUDGET_BANDS } from "@/lib/enquiry-schema";
+import { useActionToast } from "@/lib/toast";
 import { submitConsultation, type ConsultState } from "./actions";
 
 function Required() {
@@ -24,6 +25,7 @@ function FieldError({ id, children }: { id: string; children?: ReactNode }) {
 
 export function ConsultationForm({ project }: { project: { slug: string; name: string } | null }) {
   const [s, action, pending] = useActionState<ConsultState, FormData>(submitConsultation, {});
+  useActionToast(s, "Consultation request received. Our team will call you.");
   const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;

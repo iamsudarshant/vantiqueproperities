@@ -81,7 +81,7 @@ CI runs on every push to `main` and on every PR, once the repo is pushed to GitH
 | **SMTP** | Without it, production cannot send sign-in codes, so **nobody can sign in**, and no enquiry emails are sent. For Gmail: an App Password for vantiqueproperties@gmail.com | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` |
 | **Anthropic API key** (optional) | Turns on the AI assistant. Set a spend limit in the Anthropic console | `ANTHROPIC_API_KEY` (and optionally `AI_MODEL`) |
 | **S3/R2 bucket** (optional; required on Vercel) | Persistent media storage off the app server | `S3_*` |
-| **WhatsApp number** (optional) | Floating click-to-chat button | `NEXT_PUBLIC_WHATSAPP_NUMBER` (rebuild) |
+| **WhatsApp / call number** (optional) | Floating WhatsApp and call buttons (default +918898106409) | `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CALL_NUMBER` (rebuild) |
 | **GitHub repository** | CI and Dependabot only run once the code is pushed | — |
 | Owner's admin email(s) | Admin role at first sign-in | `ADMIN_EMAILS` |
 

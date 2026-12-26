@@ -116,3 +116,5 @@ export { ArrowDown, ArrowUp, Camera, CameraRotate, FileText, NavigationArrow, Re
 // High-severity gap fixes (2026-12-16): staff invites, launch checklist, email outbox.
 export { CloudArrowUp, DeviceMobile, EnvelopeSimple, UserPlus } from "@phosphor-icons/react/dist/ssr";
 export { GearSix } from "@phosphor-icons/react/dist/ssr";
+export { Desktop, Moon, Sun } from "@phosphor-icons/react/dist/ssr";
+export { Bug } from "@phosphor-icons/react/dist/ssr";

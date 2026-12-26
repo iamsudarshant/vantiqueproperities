@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BookmarkSimple } from "@/components/icons";
 import { btn } from "@/components/ui";
 import { addSearch } from "@/lib/local-saved";
+import { toast } from "@/lib/toast";
 
 /** Saves the current filters on this device (localStorage; no account needed). Listed on /saved. */
 export function SaveSearchButton({ queryString }: { queryString: string }) {
@@ -17,6 +18,7 @@ export function SaveSearchButton({ queryString }: { queryString: string }) {
           if (!name) return;
           addSearch(name, queryString);
           setMsg("Saved on this device. See “Saved” in the menu.");
+          toast.success(`Search “${name}” saved on this device.`);
         }}
         className={btn({ variant: "secondary", size: "sm" })}
       >

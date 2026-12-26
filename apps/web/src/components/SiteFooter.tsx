@@ -47,7 +47,8 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
           <div className="col-span-2 max-w-xs sm:col-span-3 lg:col-span-1">
             <Link href="/" className="tap inline-flex rounded-md">
-              <Image src="/brand/vantique-logo-dark.png" alt="Vantique Properties home" width={843} height={240} sizes="127px" className="h-9 w-auto" />
+              <Image src="/brand/vantique-logo-dark.png" alt="Vantique Properties home" width={843} height={240} sizes="127px" className="logo-on-light h-9 w-auto" />
+              <Image src="/brand/vantique-logo-light.png" alt="Vantique Properties home" width={843} height={240} sizes="127px" className="logo-on-dark h-9 w-auto" />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-ink-2">MahaRERA-registered projects across the Mumbai Metropolitan Region, with the source and date of every fact.</p>
           </div>

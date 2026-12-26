@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
 import type { Role } from "@/lib/auth";
 import {
-  AddressBook, Bell, Buildings, CalendarCheck, Certificate, ChartBar, ClockCounterClockwise, CurrencyInr, FileCsv, Files, FlowArrow, Gavel,
+  AddressBook, Bell, Bug, Buildings, CalendarCheck, Certificate, ChartBar, ClockCounterClockwise, CurrencyInr, FileCsv, Files, FlowArrow, Gavel,
   Handshake, Heartbeat, IdentificationCard, Images, Kanban, ListChecks, LockKey, MapPin, Newspaper, PersonSimpleWalk, Play, Scales, SealCheck,
   ShieldWarning, Sparkle, SquaresFour, Target, UploadSimple, UserCircle, UserList, UsersThree,
   type IconProps,
@@ -63,6 +63,7 @@ const GROUPS: NavGroup[] = [
       { href: "/admin/security", label: "Security", icon: ShieldWarning, admin: true },
       { href: "/admin/audit", label: "Audit log", icon: ClockCounterClockwise },
       { href: "/admin/health", label: "Health", icon: Heartbeat, admin: true },
+      { href: "/admin/errors", label: "Errors", icon: Bug, admin: true },
     ],
   },
 ];

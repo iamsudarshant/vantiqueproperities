@@ -2,32 +2,46 @@
  * MPIN primitives (pure, no I/O): hashing, weak-PIN rules, phone normalisation, lockout schedule.
  * Never log or return a PIN or its hash from callers of this module.
  */
+import { hash as argonHash, verify as argonVerify } from "@node-rs/argon2";
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from "node:crypto";
 
 const scrypt = (pin: string, salt: Buffer, keylen: number, opts: ScryptOptions) =>
   new Promise<Buffer>((resolve, reject) => scryptCb(pin, salt, keylen, opts, (err, key) => (err ? reject(err) : resolve(key))));
 
-/** scrypt cost (2^15 ≈ 32 MiB, ~50–100 ms). Stored with each hash so it can be raised later without breaking old hashes. */
+/**
+ * Argon2id (2026-12-27; OWASP baseline m = 19 MiB, t = 2, p = 1, ~30-60 ms). Parameters are stored in each PHC string
+ * ($argon2id$v=19$m=…,t=…,p=…$salt$hash), so they can be raised later; older hashes are upgraded on the next
+ * successful sign-in (auth-mpin needsRehash).
+ */
+export const ARGON2_PARAMS = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;
+/** Legacy scrypt hashes (before 2026-12-27): still verified, rehashed to Argon2id on the next sign-in. */
 export const SCRYPT_PARAMS = { N: 32768, r: 8, p: 1 } as const;
-const KEYLEN = 32;
-const SALT_BYTES = 16;
 const maxmem = (N: number, r: number) => 128 * N * r * 2;
 
 export const MPIN_RE = /^\d{6}$/;
 export const isMpinFormat = (pin: string) => MPIN_RE.test(pin);
 
-/** Format: scrypt$N$r$p$<salt base64url>$<hash base64url>. */
+/** 2 = Algorithm.Argon2id (a const enum, which isolatedModules cannot read). */
+const ARGON2ID = 2;
+const argonOpts = { algorithm: ARGON2ID, ...ARGON2_PARAMS, outputLen: 32 } as const;
+
+/** Argon2id PHC string. */
 export async function hashMpin(pin: string): Promise<string> {
   if (!isMpinFormat(pin)) throw new Error("MPIN must be exactly 6 digits");
-  const { N, r, p } = SCRYPT_PARAMS;
-  const salt = randomBytes(SALT_BYTES);
-  const key = await scrypt(pin, salt, KEYLEN, { N, r, p, maxmem: maxmem(N, r) });
-  return `scrypt$${N}$${r}$${p}$${salt.toString("base64url")}$${key.toString("base64url")}`;
+  return argonHash(pin, argonOpts);
 }
 
-/** Constant-time check. Returns false (never throws) for malformed stored hashes. */
+/** Constant-time check (Argon2id, or legacy scrypt). Returns false (never throws) for malformed stored hashes. */
 export async function verifyMpin(pin: string, stored: string | null | undefined): Promise<boolean> {
-  const parts = (stored ?? "").split("$");
+  const s = stored ?? "";
+  if (s.startsWith("$argon2id$")) {
+    try {
+      return (await argonVerify(s, String(pin))) && isMpinFormat(pin);
+    } catch {
+      return false;
+    }
+  }
+  const parts = s.split("$");
   if (parts.length !== 6 || parts[0] !== "scrypt") {
     await dummyVerify(); // keep timing similar to a real check
     return false;
@@ -43,14 +57,14 @@ export async function verifyMpin(pin: string, stored: string | null | undefined)
 
 /** Burns the same work as a real verification (used for unknown identifiers, to avoid a timing oracle). */
 export async function dummyVerify(): Promise<void> {
-  const { N, r, p } = SCRYPT_PARAMS;
-  await scrypt("000000", randomBytes(SALT_BYTES), KEYLEN, { N, r, p, maxmem: maxmem(N, r) });
+  await argonHash(randomBytes(6).toString("hex"), argonOpts);
 }
 
-/** Whether a stored hash uses weaker parameters than today's (rehash on next successful sign-in). */
+/** Whether a stored hash is not Argon2id with today's parameters (rehash on next successful sign-in). */
 export function needsRehash(stored: string): boolean {
-  const [, N, r, p] = stored.split("$").map(Number);
-  return N !== SCRYPT_PARAMS.N || r !== SCRYPT_PARAMS.r || p !== SCRYPT_PARAMS.p;
+  const m = /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$/.exec(stored);
+  if (!m) return true;
+  return Number(m[1]) < ARGON2_PARAMS.memoryCost || Number(m[2]) < ARGON2_PARAMS.timeCost || Number(m[3]) !== ARGON2_PARAMS.parallelism;
 }
 
 /**

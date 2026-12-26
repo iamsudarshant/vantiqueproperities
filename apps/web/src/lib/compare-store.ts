@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { toast } from "./toast";
 
 /** Compare tray (max 4 projects), stored per browser. Items are {slug, name}. */
 export const COMPARE_MAX = 4;
@@ -38,10 +39,15 @@ export const compareStore = {
     const items = read();
     if (items.some((i) => i.slug === item.slug)) {
       write(items.filter((i) => i.slug !== item.slug));
+      toast.info(`Removed ${item.name} from compare.`);
       return { ok: true };
     }
-    if (items.length >= COMPARE_MAX) return { ok: false, reason: `You can compare up to ${COMPARE_MAX} projects.` };
+    if (items.length >= COMPARE_MAX) {
+      toast.error(`You can compare up to ${COMPARE_MAX} projects.`);
+      return { ok: false, reason: `You can compare up to ${COMPARE_MAX} projects.` };
+    }
     write([...items, item]);
+    toast.success(`Added ${item.name} to compare (${items.length + 1} of ${COMPARE_MAX}).`);
     return { ok: true };
   },
   remove(slug: string) {

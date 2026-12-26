@@ -73,6 +73,20 @@ const nextConfig: NextConfig = {
   // Optional separate build dir (perf measurement builds next to a running dev server / another build).
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   poweredByHeader: false,
+  // Compression is left to the reverse proxy (Coolify Traefik), which picks Brotli or zstd when the browser offers
+  // them; Next.js itself only does gzip, and a gzipped response is passed through as is. Set NEXT_COMPRESS=1 when
+  // the app runs without a compressing proxy in front.
+  compress: process.env.NEXT_COMPRESS === "1",
+  images: {
+    // Uploaded photos and logos (lib/image-url optimizedSrc): AVIF / WebP at the requested width, cached 30 days.
+    formats: ["image/avif", "image/webp"],
+    // Uploads, plus the brand images used with next/image (header and footer wordmarks).
+    localPatterns: [
+      { pathname: "/uploads/**", search: "" },
+      { pathname: "/brand/**", search: "" },
+    ],
+    minimumCacheTTL: 2_592_000,
+  },
   turbopack: { root: APP_ROOT },
   outputFileTracingRoot: APP_ROOT,
   allowedDevOrigins: DEV_TUNNEL_ORIGINS,

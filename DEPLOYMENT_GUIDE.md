@@ -72,7 +72,9 @@ Both the integration tests and E2E **empty and re-migrate a database whose name 
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | for production | Sign-in codes and enquiry emails. For Gmail, use `smtp.gmail.com`, port 465 and an **App Password** (requires 2-Step Verification) |
 | `ENQUIRY_NOTIFY_TO` | no | Defaults to vantiqueproperties@gmail.com |
 | `ANTHROPIC_API_KEY`, `AI_MODEL` | Phase 10 | AI assistant (`claude-opus-5-5`) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | later | Click-to-chat |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional | Floating WhatsApp button (default +918898106409) |
+| `NEXT_PUBLIC_CALL_NUMBER` | optional | Floating call button (default: the WhatsApp number) |
+| `NEXT_COMPRESS` | optional | `1` makes Next.js gzip responses itself. Leave unset behind Coolify: Traefik serves Brotli/zstd |
 | `TRUSTED_PROXY` | yes in production | Comma-separated IPs/CIDRs and/or presets: `loopback` (Apache/XAMPP or nginx on the same host), `private`, `cloudflare` (trusts CF-Connecting-IP only via a Cloudflare hop), `vercel` (automatic on Vercel). Production logs a warning when unset. See docs/SECURITY.md "Round 2" for per-deployment values; usually `loopback` or `loopback,cloudflare` |
 | `MEDIA_SOURCES_CONTACT_URL` | no | Public website URL put in the image importer's User-Agent; required for Wikimedia Commons downloads (never a personal email). See docs/IMAGE_SOURCES.md |
 | `HEALTH_TOKEN` | no | 24+ chars. `Authorization: Bearer <token>` unlocks the detailed `/api/health` checks; anonymous callers get only `{status}` |

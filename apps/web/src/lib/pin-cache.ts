@@ -4,6 +4,8 @@
  * once, then revalidated (a 304 costs a few bytes); a changed data set replaces it. At most MAX_ENTRIES queries are
  * kept. Without Cache Storage (old browser, plain-http host, private mode) it is a normal fetch.
  */
+import { withTimeout } from "./fetch-timeout";
+
 const CACHE_NAME = "vp-map-pins-v1";
 const MAX_ENTRIES = 8;
 
@@ -39,7 +41,7 @@ export async function loadCachedJson<T>(url: string, signal: AbortSignal, onData
   }
   if (signal.aborted) return;
   // no-store: skip the HTTP cache, so our own If-None-Match reaches the server and a 304 reaches us.
-  const res = await fetch(key, { signal, cache: "no-store", headers: etag ? { "If-None-Match": etag } : {} });
+  const res = await fetch(key, { signal: withTimeout(signal, 30_000), cache: "no-store", headers: etag ? { "If-None-Match": etag } : {} });
   if (res.status === 304 || !res.ok) return;
   const copy = res.clone();
   const data = (await res.json()) as T;

@@ -22,6 +22,7 @@ import { pageParam } from "@/lib/paging";
 import { getPromoterProfile } from "@/lib/profile";
 import { listProjects } from "@/lib/projects";
 import { guardPublicList } from "@/lib/public-list";
+import { optimizedSrc } from "@/lib/image-url";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ all?: string; page?: string }> };
@@ -212,7 +213,7 @@ async function BrandPage({ slug, all, page }: { slug: string; all: boolean; page
           <span className="flex items-center gap-3">
             {b.logo && (
               // eslint-disable-next-line @next/next/no-img-element -- approved logo from local or S3 storage (is_public + display_approved)
-              <img src={b.logo} alt={`${b.name} logo`} width={140} height={48} decoding="async" className="h-12 w-auto max-w-[140px] rounded-md border border-line bg-surface object-contain p-1" />
+              <img src={optimizedSrc(b.logo, 384)} loading="lazy" alt={`${b.name} logo`} width={140} height={48} decoding="async" className="h-12 w-auto max-w-[140px] rounded-md border border-line bg-surface object-contain p-1" />
             )}
             {b.name}
           </span>

@@ -5,7 +5,7 @@ import { hashMpin, lockMinutes, maskPhone, needsRehash, normalizePhone, verifyMp
 describe("hashMpin / verifyMpin", () => {
   it("round-trips and rejects a different PIN", async () => {
     const h = await hashMpin("271828");
-    expect(h).toMatch(/^scrypt\$32768\$8\$1\$[\w-]{22}\$[\w-]{43}$/);
+    expect(h).toMatch(/^\$argon2id\$v=19\$m=19456,t=2,p=1\$[\w+/]+\$[\w+/]{43}$/);
     expect(h).not.toContain("271828");
     expect(await verifyMpin("271828", h)).toBe(true);
     expect(await verifyMpin("271829", h)).toBe(false);
@@ -35,6 +35,26 @@ describe("hashMpin / verifyMpin", () => {
     const stored = `scrypt$16384$8$1$${salt.toString("base64url")}$${key.toString("base64url")}`;
     expect(await verifyMpin("580412", stored)).toBe(true);
     expect(needsRehash(stored)).toBe(true);
+  });
+
+  it("verifies legacy scrypt hashes at today's scrypt cost and flags them for an Argon2id rehash", async () => {
+    const { scryptSync, randomBytes } = await import("node:crypto");
+    const salt = randomBytes(16);
+    const key = scryptSync("580413", salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 32768 * 8 * 2 });
+    const stored = `scrypt$32768$8$1$${salt.toString("base64url")}$${key.toString("base64url")}`;
+    expect(await verifyMpin("580413", stored)).toBe(true);
+    expect(await verifyMpin("580414", stored)).toBe(false);
+    expect(needsRehash(stored)).toBe(true);
+  });
+
+  it("flags Argon2id hashes with weaker parameters and rejects a tampered hash", async () => {
+    const { hash } = await import("@node-rs/argon2");
+    const weak = await hash("580415", { algorithm: 2, memoryCost: 4096, timeCost: 1, parallelism: 1 });
+    expect(await verifyMpin("580415", weak)).toBe(true);
+    expect(needsRehash(weak)).toBe(true);
+    const good = await hashMpin("580415");
+    expect(await verifyMpin("580415", good.slice(0, -4) + "AAAA")).toBe(false);
+    expect(await verifyMpin("580415", "$argon2id$garbage")).toBe(false);
   });
 });
 

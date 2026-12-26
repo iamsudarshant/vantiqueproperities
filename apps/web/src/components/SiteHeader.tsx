@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { GearSix, UserCircle } from "./icons";
 import { DesktopNav, MobileNav } from "./NavLinks";
+import { ThemeToggle } from "./theme/ThemeToggle";
 import { btn } from "./ui";
 
 export async function SiteHeader() {
@@ -27,11 +28,20 @@ export async function SiteHeader() {
             height={240}
             priority
             sizes="(min-width: 768px) 141px, 113px"
-            className="h-8 w-auto md:h-10"
+            className="logo-on-light h-8 w-auto md:h-10"
+          />
+          <Image
+            src="/brand/vantique-logo-light.png"
+            alt="Vantique Properties"
+            width={843}
+            height={240}
+            sizes="(min-width: 768px) 141px, 113px"
+            className="logo-on-dark h-8 w-auto md:h-10"
           />
         </Link>
         <DesktopNav />
         <div className="ml-auto flex items-center gap-2 text-sm">
+          <ThemeToggle />
           {staff && (
             <Link href="/admin" className={btn({ variant: "primary", size: "sm", className: "whitespace-nowrap" })} data-admin-link>
               <GearSix size={18} aria-hidden />

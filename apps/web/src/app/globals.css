@@ -339,3 +339,64 @@ label:has(> input[type="radio"]) {
   .whatsapp-floating.whatsapp-bounce-active { animation: whatsapp-bounce 1.1s ease-out; }
   .whatsapp-bubble, .whatsapp-message { animation: whatsapp-fade 320ms ease-out; }
 }
+
+/*
+ * Dark mode (2026-12-27): the same tokens, re-valued. Solid fills (primary buttons, brass, status colours) turn
+ * light with dark text on them (--on-accent), links turn light brass, so components need no dark: variants.
+ * The theme is set on <html data-theme> before first paint (components/ThemeScript) from the saved preference
+ * (light / dark / system). The map's basemap stays light.
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1b2029;
+  --surface-2: #13171e;
+  --surface-3: #272d38;
+  --line: #2e3542;
+  --line-strong: #465063;
+  --ink: #efe9de;
+  --ink-2: #c9c3b8;
+  --ink-3: #a8a296;
+  --navy: #ebe4d6;
+  --navy-2: #d9cfbc;
+  --on-accent: #141922;
+  --accent: #d9b46c;
+  --accent-strong: #e8c98c;
+  --accent-soft: #2f2a1f;
+  --verified: #86c79a;
+  --verified-soft: #1c2f23;
+  --indicative: #e6a361;
+  --indicative-strong: #f0bd85;
+  --indicative-soft: #33261a;
+  --estimated: #c9c3b8;
+  --danger: #f0907d;
+  --danger-soft: #3a211c;
+  --info: #8db8e3;
+  --info-soft: #1b2a3a;
+  --risk-low: #86c79a;
+  --risk-low-soft: #1c2f23;
+  --risk-moderate: #d8bf6a;
+  --risk-moderate-soft: #302a17;
+  --risk-high: #eaa06b;
+  --risk-high-soft: #35251a;
+  --risk-very-high: #f0907d;
+  --risk-very-high-soft: #3a211c;
+  --risk-critical: #f08a9c;
+  --risk-critical-soft: #3a1c22;
+}
+/* Wordmark: dark logo on light surfaces, light logo in dark mode. */
+.logo-on-dark { display: none; }
+html[data-theme="dark"] .logo-on-light { display: none; }
+html[data-theme="dark"] .logo-on-dark { display: block; }
+
+/* Page transitions (2026-12-27): a short fade when a new page mounts (app/template.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .vp-page-enter { animation: vp-page-enter 220ms ease-out both; }
+}
+/* Opacity only: a transform would make the wrapper the containing block of fixed-position children. */
+@keyframes vp-page-enter { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* Toasts (components/Toaster). */
+@media (prefers-reduced-motion: no-preference) {
+  .vp-toast { animation: vp-toast-in 200ms ease-out; }
+}
+@keyframes vp-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

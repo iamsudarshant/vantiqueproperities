@@ -1,3 +1,4 @@
+import { withApiErrors } from "@/lib/api-error";
 import { query } from "@/lib/db";
 import { limitOrNull } from "@/lib/rate-limit";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
  * GET /api/geo/boundaries?level=district|taluka → GeoJSON FeatureCollection (OSM, ODbL).
  * Large payload, cached for a day by browsers: a map load needs 2 requests, so 30/min per IP is generous.
  */
-export async function GET(req: Request) {
+async function handleGet(req: Request): Promise<Response> {
   const limited = await limitOrNull("geo-boundaries", 30, 60_000);
   if (limited) return limited;
   const level = new URL(req.url).searchParams.get("level") === "taluka" ? "taluka" : "district";
@@ -30,3 +31,5 @@ export async function GET(req: Request) {
     { headers: { "Cache-Control": "public, max-age=86400" } },
   );
 }
+
+export const GET = withApiErrors(handleGet);

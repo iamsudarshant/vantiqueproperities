@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Check, LinkIcon, Printer, X } from "@/components/icons";
 import { btn } from "@/components/ui";
 import { compareStore, useCompare } from "@/lib/compare-store";
+import { toast } from "@/lib/toast";
 
 /** Keeps the URL (shareable) and the per-browser tray in sync, and offers copy-link / print. */
 export function CompareActions() {
@@ -33,6 +34,8 @@ export function CompareActions() {
             ok = false;
           }
           setCopied(ok ? "ok" : "fail");
+          if (ok) toast.success("Link copied to the clipboard.");
+          else toast.error("Could not copy the link; copy it from the address bar.");
           setTimeout(() => setCopied(null), 2000);
         }}
         className={btn({ variant: "secondary" })}

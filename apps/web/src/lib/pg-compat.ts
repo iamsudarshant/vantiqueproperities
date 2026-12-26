@@ -613,6 +613,10 @@ export function createPool(url: string, options: CreatePoolOptions = {}): Pool {
     max: options.connectionLimit ?? 10,
     ssl: options.ssl ?? sslFromEnv(),
     statement_timeout: options.statementTimeoutMs ?? 30000,
+    // Request timeouts (2026-12-27): a dead or unreachable database fails fast instead of hanging the request.
+    // query_timeout is the client-side backstop for a statement whose server-side timeout never arrives (network).
+    connectionTimeoutMillis: 10000,
+    ...(options.statementTimeoutMs === 0 ? {} : { query_timeout: (options.statementTimeoutMs ?? 30000) + 5000 }),
     idleTimeoutMillis: 30000,
     application_name: "vpapp",
     // UTC for every session, set at connection start (no extra query racing the first statement).

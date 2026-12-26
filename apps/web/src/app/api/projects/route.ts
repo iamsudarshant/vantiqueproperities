@@ -1,3 +1,4 @@
+import { withApiErrors } from "@/lib/api-error";
 import { accessResolver, listCacheControl, PUBLIC_API_MAX_PAGE, publicFilters, redactCards } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
 import { parseFilters } from "@/lib/filters";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
  * at most PUBLIC_API_MAX_PAGE pages (deeper pages return no items, `X-Result-Capped: 1`) and a daily card budget
  * (lib/security/card-budget.ts; past it: no items, `X-Result-Capped: budget`). Staff: everything.
  */
-export async function GET(req: Request) {
+async function handleGet(req: Request): Promise<Response> {
   const limited = await limitOrNull("projects", 120, 60_000);
   if (limited) return limited;
   const user = await getCurrentUser();
@@ -33,3 +34,5 @@ export async function GET(req: Request) {
   }
   return Response.json({ ...data, items: redactCards(data.items, r) }, { headers });
 }
+
+export const GET = withApiErrors(handleGet);

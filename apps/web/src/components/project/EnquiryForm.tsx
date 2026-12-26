@@ -5,6 +5,7 @@ import { submitEnquiry, type EnquiryState } from "@/app/actions/engagement";
 import { ChatCircleText, CheckCircle, PaperPlaneRight, WarningCircle } from "@/components/icons";
 import { btn, inputCls, labelCls } from "@/components/ui";
 import { BUDGET_BANDS, ENQUIRY_TYPES } from "@/lib/enquiry-schema";
+import { useActionToast } from "@/lib/toast";
 import { Spinner } from "./Spinner";
 
 const TYPE_LABEL: Record<(typeof ENQUIRY_TYPES)[number], string> = {
@@ -34,6 +35,7 @@ const describedBy = (...ids: (string | false | null | undefined)[]) => ids.filte
 
 export function EnquiryForm({ projectSlug, projectName }: { projectSlug?: string; projectName?: string }) {
   const [s, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, {});
+  useActionToast(s, "Enquiry sent. Our team will contact you.");
   const [utm, setUtm] = useState<Record<string, string>>({});
   const [pageUrl, setPageUrl] = useState("");
   const formRef = useRef<HTMLFormElement>(null);

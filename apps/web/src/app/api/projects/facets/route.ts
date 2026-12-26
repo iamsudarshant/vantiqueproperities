@@ -1,3 +1,4 @@
+import { withApiErrors } from "@/lib/api-error";
 import { accessResolver, listCacheControl, listFields, publicFilters } from "@/lib/access";
 import { getCurrentUser } from "@/lib/auth";
 import { parseFilters } from "@/lib/filters";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
  * Counts only; for public visitors filters on locked values are dropped (lib/access publicFilters), so the counts
  * cannot be used to infer them.
  */
-export async function GET(req: Request) {
+async function handleGet(req: Request): Promise<Response> {
   const limited = await limitOrNull("facets", 240, 60_000);
   if (limited) return limited;
   const r = await accessResolver(await getCurrentUser());
@@ -20,3 +21,5 @@ export async function GET(req: Request) {
   const c = listFields(r);
   return Response.json(await locationFacets(f, { hideAddress: !c.address, allow: { type: c.type, completion: c.completion, units: c.units } }), { headers: { "Cache-Control": listCacheControl(r, "public, max-age=120") } });
 }
+
+export const GET = withApiErrors(handleGet);

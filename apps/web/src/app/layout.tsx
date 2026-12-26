@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { JsonLd } from "@/components/content/JsonLd";
 import { CompareTray } from "@/components/explore/CompareTray";
+import { ErrorReporter } from "@/components/ErrorReporter";
 import { FloatingContact } from "@/components/FloatingContact";
+import { ThemeScript } from "@/components/theme/ThemeScript";
+import { Toaster } from "@/components/Toaster";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -63,11 +66,21 @@ const SITE_JSON_LD = [
   },
 ];
 
-export const viewport: Viewport = { themeColor: "#f6f2ea", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f2ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#13171e" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="min-h-dvh">
         <JsonLd data={SITE_JSON_LD} />
         <a href="#main" className="skip-link">Skip to main content</a>
@@ -78,6 +91,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <CompareTray />
         <FloatingContact />
+        <Toaster />
+        <ErrorReporter />
       </body>
     </html>
   );

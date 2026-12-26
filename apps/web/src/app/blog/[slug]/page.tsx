@@ -10,6 +10,7 @@ import { markdownToText, readingMinutes } from "@/lib/content/markdown";
 import { getPublishedPost } from "@/lib/content/store";
 import { COVER_RIGHTS_LABEL } from "@/lib/content/content-schema";
 import { DATA_DISCLAIMER } from "@/lib/dd/source-label";
+import { optimizedSrc, optimizedSrcSet } from "@/lib/image-url";
 
 export const dynamic = "force-dynamic";
 
@@ -73,7 +74,7 @@ export default async function BlogPostPage({ params }: Props) {
         {p.cover && (
           <figure className="mt-6 overflow-hidden rounded-lg border border-line bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- uploaded WebP already sized; storage may be local or S3 */}
-            <img src={p.cover.url} alt={p.cover.alt ?? ""} width={p.cover.width ?? undefined} height={p.cover.height ?? undefined} className="w-full object-cover" />
+            <img src={optimizedSrc(p.cover.url, 1200)} srcSet={optimizedSrcSet(p.cover.url, [640, 1080, 1200])} sizes="(min-width: 768px) 768px, 100vw" fetchPriority="high" alt={p.cover.alt ?? ""} width={p.cover.width ?? undefined} height={p.cover.height ?? undefined} className="w-full object-cover" />
             {p.cover.credit && (
               <figcaption className="px-3 py-1.5 text-xs text-ink-3">
                 Image: {p.cover.credit}{p.cover.rights ? ` (${COVER_RIGHTS_LABEL[p.cover.rights]})` : ""}
