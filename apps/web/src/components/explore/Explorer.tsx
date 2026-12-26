@@ -4,10 +4,11 @@ import dynamic from "next/dynamic";
 import { usePathname, useSearchParams } from "next/navigation";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MapHandle } from "@/components/MapView";
-import { ArrowCounterClockwise, CaretUp, Funnel, LockSimple, MagnifyingGlass, WarningCircle, WhatsappLogo, X } from "@/components/icons";
+import { ArrowCounterClockwise, CaretUp, Funnel, LockSimple, MagnifyingGlass, WarningCircle, X } from "@/components/icons";
 import { btn, EmptyState } from "@/components/ui";
 import { useCompare } from "@/lib/compare-store";
-import { bboxContains, bboxToString, filtersToParams, padBbox, parseFilters, sameView, type Bbox, type Filters } from "@/lib/filters";
+import { filtersToParams, parseFilters, sameView, type Bbox, type Filters } from "@/lib/filters";
+import { loadCachedJson } from "@/lib/pin-cache";
 import type { LocationFacets, MapPinCollection, ProjectCard } from "@/lib/projects";
 import { activeFilters, FilterPanel, hasNonDefaultFilters, type AreaTree } from "./FilterPanel";
 import { ResultCard } from "./ResultCard";
@@ -36,9 +37,6 @@ export type ListData = { items: ProjectCard[]; total: number; located: number; p
 
 const fmt = (n: number) => n.toLocaleString("en-IN");
 const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-/** The main map's maxBounds (MapView): padded pin boxes never go beyond them. */
-const MAP_LIMIT: Bbox = [71.8, 17.8, 74.4, 21.0];
 
 /** Query string for API calls: non-default filters, and an explicit empty status (= every status). */
 function apiParams(f: Filters): URLSearchParams {
@@ -47,8 +45,10 @@ function apiParams(f: Filters): URLSearchParams {
   return p;
 }
 
-export function Explorer({ initialList, areas, snapshot, initialFacets = null }: {
+export function Explorer({ initialList, areas, snapshot, initialFacets = null, pinScope = "p" }: {
   initialList: ListData;
+  /** Who the cached pins belong to ("p" public, "s<id>" a staff member): the browser keeps one pin set per viewer. */
+  pinScope?: string;
   areas: AreaTree;
   snapshot: string | null;
   /** Taluka / Locality / Village options for the server-rendered filters (when a district is chosen). */
@@ -143,37 +143,21 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null }:
     return () => ctrl.abort();
   }, [apiQuery, retry]);
 
-  // Map pins: slim pins for a padded box around the viewport, reloaded only when the view leaves that box or the
-  // filters change (the map area itself never filters the pins: pins outside the view are simply not loaded).
+  // Map pins (owner request 2026-12-26): every located project matching the filters in one request (the whole MMR,
+  // about 5,000 pins), shown from the browser cache at once and revalidated with the server's ETag (lib/pin-cache).
+  // The map area itself never filters the pins.
   const pinsBase = useMemo(() => {
     const p = apiParams({ ...filters, view: null });
     p.set("slim", "1");
+    p.set("scope", pinScope);
     return p.toString();
-  }, [filters]);
-  const loadedPins = useRef<{ base: string; box: Bbox } | null>(null);
-  const pinsCtrl = useRef<AbortController | null>(null);
-  const lastBounds = useRef<Bbox | null>(null);
-  const loadPins = useCallback((bounds: Bbox, base: string) => {
-    const lp = loadedPins.current;
-    if (lp && lp.base === base && bboxContains(lp.box, bounds)) return;
-    const box = padBbox(bounds, 0.5, MAP_LIMIT);
-    pinsCtrl.current?.abort();
-    const ctrl = new AbortController();
-    pinsCtrl.current = ctrl;
-    fetch(`/api/projects/map?${base}&view=${bboxToString(box)}`, { signal: ctrl.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<MapPinCollection>) : null))
-      .then((fc) => {
-        if (!fc || ctrl.signal.aborted) return;
-        loadedPins.current = { base, box };
-        setPoints(fc);
-      })
-      .catch(() => {});
-  }, []);
-  const pinsBaseRef = useRef(pinsBase);
+  }, [filters, pinScope]);
   useEffect(() => {
-    pinsBaseRef.current = pinsBase;
-    if (lastBounds.current) loadPins(lastBounds.current, pinsBase);
-  }, [pinsBase, loadPins]);
+    const ctrl = new AbortController();
+    loadCachedJson<MapPinCollection>(`/api/projects/map?${pinsBase}`, ctrl.signal, (fc) => setPoints(fc)).catch(() => {});
+    return () => ctrl.abort();
+  }, [pinsBase]);
+  const lastBounds = useRef<Bbox | null>(null);
 
   // "Show on map": the card opens once the map has moved there and that pin is loaded.
   const pendingOpen = useRef<number | null>(null);
@@ -188,13 +172,12 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null }:
   const onViewChange = useCallback(
     (bounds: Bbox, user: boolean) => {
       lastBounds.current = bounds;
-      loadPins(bounds, pinsBaseRef.current);
       tryOpen();
       const { filters: f, follow: on, update: up } = latest.current;
       // The list follows the map only when the person moved it (not on the first view or a "Show on map" fly-to).
       if (user && on && !sameView(f.view, bounds)) up({ view: bounds });
     },
-    [loadPins, tryOpen],
+    [tryOpen],
   );
 
   const toggleFollow = (on: boolean) => {
@@ -424,7 +407,7 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null }:
           type="button"
           onClick={() => setSheet("list")}
           aria-haspopup="dialog"
-          className={`absolute bottom-3 left-3 z-10 flex items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-2.5 text-left shadow-sm transition-colors duration-150 hover:bg-surface-2 xl:hidden ${WHATSAPP ? "right-[76px]" : "right-3"}`}
+          className={`absolute bottom-3 left-3 z-10 flex items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-2.5 text-left shadow-sm transition-colors duration-150 hover:bg-surface-2 xl:hidden right-[76px]`}
         >
           <span className="min-w-0">
             <span className="block text-sm text-ink">
@@ -478,7 +461,6 @@ export function Explorer({ initialList, areas, snapshot, initialFacets = null }:
         </Sheet>
       )}
 
-      {WHATSAPP && <WhatsAppFab number={WHATSAPP} raised={trayOpen} />}
       {/* CompareTray is rendered once in the root layout (all public pages). */}
     </div>
   );
@@ -502,16 +484,3 @@ function SkeletonCard() {
   );
 }
 
-function WhatsAppFab({ number, raised }: { number: string; raised: boolean }) {
-  return (
-    <a
-      href={`https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I'd like to know more about a project on Vantique Properties.")}`}
-      target="_blank"
-      rel="noopener"
-      aria-label="Chat on WhatsApp"
-      className={`tap fixed right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-verified text-on-accent shadow-lg transition-colors duration-150 hover:bg-verified/90 ${raised ? "bottom-[84px] xl:bottom-[88px]" : "bottom-5 xl:bottom-6"}`}
-    >
-      <WhatsappLogo size={24} weight="fill" aria-hidden />
-    </a>
-  );
-}

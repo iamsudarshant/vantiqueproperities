@@ -272,10 +272,11 @@ export const PUBLIC_MAP_FULL_CAP = 100;
 export const STAFF_MAP_FULL_CAP = 1000;
 /**
  * Slim pins (name, developer, status, coordinates: header + lists.mapPins, public by owner decision) per public
- * request. Public slim requests must send a viewport (`view`); a zoomed-out view beyond this many pins is cut
- * (`X-Result-Capped: 1`) and the map fills in as the visitor zooms in.
+ * request. Owner request 2026-12-26: the main map loads every located project once (the whole MMR, about 5,000
+ * pins), and the browser keeps them (Explorer: Cache Storage + ETag), so no viewport is needed. This replaces the
+ * 2026-11-24 limit of 1,000 pins per viewport. Pins carry header fields only; cards stay capped (PUBLIC_MAP_FULL_CAP).
  */
-export const PUBLIC_MAP_SLIM_CAP = PUBLIC_MAP_FULL_CAP * 10;
+export const PUBLIC_MAP_SLIM_CAP = 20000;
 
 /** Is `page` beyond what this viewer may open? (public visitors only) */
 export function publicPageCapped(r: Pick<AccessResolver, "staff">, page: number): boolean {

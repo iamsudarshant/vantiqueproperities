@@ -389,7 +389,7 @@ export async function mapPins(f: Filters, limit = 20000): Promise<MapPinCollecti
             (SELECT m.storage_key FROM media_assets m WHERE m.id = d.logo_asset_id AND m.asset_type = 'logo' AND ${APPROVED_MEDIA}) dev_logo
        FROM projects p ${w.joins}
        LEFT JOIN developer_groups g ON g.id = COALESCE(p.developer_group_id, d.group_id)
-      WHERE ${w.sql}${cap < 20000 ? " ORDER BY COALESCE(p.area_rank, 99), p.id" : ""} LIMIT ?`,
+      WHERE ${w.sql} ORDER BY ${cap < 20000 ? "COALESCE(p.area_rank, 99), " : ""}p.id LIMIT ?`,
     [...w.params, cap],
   );
   const { publicUrl } = await import("./storage");

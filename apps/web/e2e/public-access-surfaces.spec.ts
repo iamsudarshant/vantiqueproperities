@@ -146,12 +146,13 @@ test("public visitors cannot page through the whole list; staff can", async ({ p
   // A 4-degree `view` covers the whole MMR: full cards stay capped whatever box is sent (review 2026-11-24).
   const wide = await request.get("/api/projects/map?view=72,18.3,74,20.3");
   expect(((await wide.json()) as { features: unknown[] }).features.length).toBeLessThanOrEqual(100);
-  // Slim pins need a viewport for the public.
-  const noView = await request.get("/api/projects/map?slim=1");
-  expect(noView.headers()["x-result-capped"]).toBe("1");
-  expect(((await noView.json()) as { features: unknown[] }).features).toEqual([]);
-  const slim = await request.get("/api/projects/map?slim=1&view=72,18.3,74,20.3");
-  expect(((await slim.json()) as { features: unknown[] }).features.length).toBeLessThanOrEqual(1000);
+  // Slim pins (header fields only): every located project in one response, owner request 2026-12-26, with an ETag
+  // so a cached copy is revalidated with a 304.
+  const allPins = await request.get("/api/projects/map?slim=1");
+  expect(((await allPins.json()) as { features: unknown[] }).features.length).toBeGreaterThan(0);
+  const etag = allPins.headers()["etag"];
+  expect(etag).toBeTruthy();
+  expect((await request.get("/api/projects/map?slim=1", { headers: { "If-None-Match": etag } })).status()).toBe(304);
   // HTML lists stop at page 50 too.
   for (const path of ["/projects?page=900", "/developers/" + DEV + "?all=1&page=51"]) {
     const html = await (await request.get(path)).text();

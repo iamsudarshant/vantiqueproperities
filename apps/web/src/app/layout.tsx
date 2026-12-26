@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { JsonLd } from "@/components/content/JsonLd";
 import { CompareTray } from "@/components/explore/CompareTray";
+import { FloatingContact } from "@/components/FloatingContact";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <SiteFooter />
         <CompareTray />
+        <FloatingContact />
       </body>
     </html>
   );

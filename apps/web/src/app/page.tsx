@@ -81,7 +81,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     <main>
       <h1 className="sr-only">Explore RERA-registered projects across the Mumbai Metropolitan Region</h1>
       <Suspense>
-        <Explorer initialList={initialList} areas={areas} snapshot={snap} initialFacets={facets} />
+        <Explorer initialList={initialList} areas={areas} snapshot={snap} initialFacets={facets} pinScope={access.staff && user ? `s${user.id}` : "p"} />
       </Suspense>
     </main>
   );

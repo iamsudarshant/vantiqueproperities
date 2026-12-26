@@ -325,3 +325,17 @@ label:has(> input[type="radio"]) {
 [data-sheet-open] .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group, [data-sheet-open] .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) { .vp-sheet:not([hidden]) { animation: vp-sheet-in 180ms ease-out; } }
 @keyframes vp-sheet-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Floating WhatsApp button (components/FloatingContact): bounce when the rotating message changes. */
+@keyframes whatsapp-bounce {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-9px); }
+  45% { transform: translateY(0); }
+  62% { transform: translateY(-4px); }
+  80% { transform: translateY(0); }
+}
+@keyframes whatsapp-fade { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-floating.whatsapp-bounce-active { animation: whatsapp-bounce 1.1s ease-out; }
+  .whatsapp-bubble, .whatsapp-message { animation: whatsapp-fade 320ms ease-out; }
+}

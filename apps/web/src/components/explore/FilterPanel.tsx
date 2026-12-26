@@ -46,6 +46,20 @@ export function yearOptions(years: FilterFacets["years"] | undefined | null, f: 
   return { from: keep(from, f.from), to: keep(to, f.to) };
 }
 
+/**
+ * Quick completion ranges (owner request 2026-12-26: "completion date range"), by registered completion year from
+ * the current year. They only set the From / To years below, which stay editable.
+ */
+export function completionPresets(now = new Date()): Array<{ key: string; label: string; from: number | null; to: number | null }> {
+  const y = now.getFullYear();
+  return [
+    { key: "1y", label: `By ${y + 1}`, from: y, to: y + 1 },
+    { key: "3y", label: `${y + 1}–${y + 3}`, from: y + 1, to: y + 3 },
+    { key: "later", label: `${y + 4} or later`, from: y + 4, to: null },
+    { key: "past", label: `Before ${y}`, from: null, to: y - 1 },
+  ];
+}
+
 /** n for an option from the facet list (0 when the list is present but lacks it; null when there are no counts). */
 function countOf(list: FacetOption[] | null | undefined, value: string): number | null {
   if (!list) return null;
@@ -137,6 +151,27 @@ export function FilterPanel({ f, areas, facets, options = null, onChange, onRese
         <legend className={legendCls}>Location</legend>
         <div className="space-y-3">
           <div>
+            <label htmlFor={`${id}-area`} className={labelCls}>Area <span className="font-normal text-ink-3">(taluka or ward, any district)</span></label>
+            <select
+              id={`${id}-area`}
+              className={selectCls}
+              value={f.district && f.taluka ? `${f.district}/${f.taluka}` : ""}
+              onChange={(e) => {
+                const [d, t] = e.target.value.split("/");
+                onChange(d && t ? { ...cascadePatch("district", d), taluka: t } : cascadePatch("district", null));
+              }}
+            >
+              <option value="">All areas</option>
+              {areas.districts.filter((d) => d.children.length > 0).map((d) => (
+                <optgroup key={d.slug} label={d.name}>
+                  {[...d.children].sort((a, b) => a.name.localeCompare(b.name)).map((c) => (
+                    <option key={c.slug} value={`${d.slug}/${c.slug}`}>{c.name}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+          <div>
             <label htmlFor={`${id}-district`} className={labelCls}>District</label>
             <select id={`${id}-district`} className={selectCls} value={f.district ?? ""} onChange={(e) => onChange(cascadePatch("district", e.target.value))}>
               <option value="">All MMR districts</option>
@@ -198,6 +233,22 @@ export function FilterPanel({ f, areas, facets, options = null, onChange, onRese
 
       <fieldset className="border-t border-line pt-5" aria-describedby={yearError ? `${id}-year-err` : undefined}>
         <legend className={legendCls}>Expected completion (as registered)</legend>
+        <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Quick completion ranges">
+          {completionPresets().map((p) => {
+            const on = f.from === p.from && f.to === p.to;
+            return (
+              <button
+                key={p.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onChange(on ? { from: null, to: null } : { from: p.from, to: p.to })}
+                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${on ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor={`${id}-from`} className={labelCls}>From year</label>

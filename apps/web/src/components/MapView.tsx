@@ -12,10 +12,14 @@ import { ArrowSquareOut, ArrowsClockwise, CaretDown, CaretUp, Cube, Info, MapTri
 // MapLibre 6 + Next bundling: serve the self-contained worker same-origin (copied at install time).
 maplibregl.setWorkerUrl("/vendor/maplibre/maplibre-gl-worker.mjs");
 
-// Palghar (north) to Raigad MMR talukas (south).
-/** Opening view (owner decision 2026-11-17): central Mumbai, zoom 10.37. */
-const DEFAULT_CENTER: [number, number] = [72.8788, 19.1606];
-const DEFAULT_ZOOM = 10.37;
+/**
+ * Opening view (owner request 2026-12-26, was central Mumbai at zoom 10.37): the whole MMR, Palghar (north) to
+ * Raigad (south), Mumbai City and Suburban, Thane. [west, south, east, north].
+ */
+const DEFAULT_BOUNDS: [[number, number], [number, number]] = [
+  [72.62, 18.38],
+  [73.55, 20.15],
+];
 
 // Free basemaps (OpenFreeMap: OpenMapTiles schema, OSM data — free incl. commercial use, no key).
 const OFM = "https://tiles.openfreemap.org/styles/";
@@ -795,7 +799,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(
         ? { center: [marker.lng, marker.lat] as [number, number], zoom: marker.zoom ?? 15 }
         : hashView
           ? { center: [hashView.lng, hashView.lat] as [number, number], zoom: hashView.zoom, bearing: hashView.bearing, pitch: hashView.pitch }
-          : { center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }),
+          : { bounds: DEFAULT_BOUNDS, fitBoundsOptions: { padding: 16 } }),
       maxBounds: [
         [71.8, 17.8],
         [74.4, 21.0],
