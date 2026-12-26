@@ -38,13 +38,13 @@ blob-report/
 # Data — personal data, team-only material, large raw files. Regenerate or restore from backups.
 # ---------------------------------------------------------------------------
 # database backups and exports (contain personal data from enquiries)
-backups/
+/backups/
 db/export/
 # raw third-party data files (re-download from the source; see docs)
-data/
-maharera_data/
+/data/
+/maharera_data/
 # MahaRERA due-diligence screenshots (team-only)
-projects/
+/projects/
 # uploaded media and runtime files (they live on the server's persistent volume)
 apps/web/public/uploads/
 apps/web/var/
