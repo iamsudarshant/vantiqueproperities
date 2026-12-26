@@ -214,8 +214,8 @@ Results and the before/after comparison are in [docs/PRODUCTION_READY_REPORT.md]
 Full go-live checklist: [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md). Database layer: [docs/POSTGRES.md](docs/POSTGRES.md).
 
 1. **Application** (Coolify → project *Vantique* → production): source = the private GitHub repository through
-   the Coolify GitHub App, branch `main`, build pack **Dockerfile**, base directory `/`, Dockerfile location
-   `/apps/web/Dockerfile`, port **3000**, health check `/api/health`, domains
+   the Coolify GitHub App, branch `main`, build pack **Nixpacks** (no Dockerfile; see `nixpacks.toml` and the root
+   `package.json`), base directory `/`, port **3000**, health check `/api/health`, domains
    `https://vantiqueproperties.com,https://www.vantiqueproperties.com` (one redirects to the other).
 2. **Environment variables** (Coolify → Environment Variables; never in files):
    - Build variables: `NEXT_PUBLIC_SITE_URL=https://vantiqueproperties.com`, `NEXT_PUBLIC_MAP_STYLE_URL` (and the
@@ -226,13 +226,19 @@ Full go-live checklist: [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST
 3. **Persistent storage:** volumes on `/app/apps/web/public/uploads` (media), `/app/apps/web/var` (staging),
    `/app/backups` (daily logical backups).
 4. **Scheduled task** (every 5 minutes, container of the app):
-   `node node_modules/tsx/dist/cli.mjs --conditions=react-server scripts/jobs.ts` (outbox, reminders, daily backup).
-5. **Deploy.** The container applies pending migrations (`scripts/migrate.ts`, one transaction each) and then
+   `cd /app/apps/web && node node_modules/tsx/dist/cli.mjs --conditions=react-server scripts/jobs.ts`
+   (outbox, reminders, daily backup).
+5. **Deploy.** `apps/web/start.sh` applies pending migrations (`scripts/migrate.ts`, one transaction each) and then
    starts `next start`. A failed migration stops the start, so a half-migrated schema is never served.
 6. **First data load** (once): from a PC with the MySQL copy, run
    `npm run db:copy-from-mysql -- mysql://root@127.0.0.1:3306/vpapp_mmr --out vpapp-data.sql`, then apply the file to
    the production database after the first deploy has created the schema, and copy `apps/web/public/uploads` into
    the uploads volume. Or restore an app backup with `npm run db:restore`.
+7. **Continuous deployment.** Every push to `main` runs CI (`.github/workflows/ci.yml`). When lint, typecheck,
+   tests, the secret scan and the production build pass, the `deploy` job asks Coolify to deploy the new commit
+   (`.github/scripts/coolify-deploy.mjs`) and waits for it; a failed deploy fails the job and the old version stays
+   live. It needs the repository secret `COOLIFY_TOKEN` (a Coolify API token with *deploy* and *read:sensitive*).
+   Coolify's own auto-deploy on push is turned off so each commit deploys once.
 7. **First admin:** in the Coolify terminal of the app,
    `MPIN_VALUE=<pin> node node_modules/tsx/dist/cli.mjs --conditions=react-server scripts/users-set-mpin.ts --email <you> --role admin`.
 8. **Admin scripts on the server** run the same way:

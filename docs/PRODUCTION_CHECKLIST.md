@@ -37,10 +37,10 @@ server or by the owner. Deployment steps are in [DEPLOYMENT_GUIDE.md](../DEPLOYM
 - ☐ `RATE_LIMIT_MULTIPLIER` and `MAIL_TRANSPORT` are **not** set.
 
 ## 4. Container and hosting
-- ✅ Multi-stage `apps/web/Dockerfile`: dependencies installed with `--ignore-scripts`, dev dependencies
-  pruned, runs as the unprivileged `node` user under tini, has a health check, and ships no `.env`, uploads or test files.
-- ☐ Coolify app: build pack Dockerfile, base directory `/`, Dockerfile `/apps/web/Dockerfile`, port 3000,
-  health check path `/api/health`.
+- ✅ No Dockerfile: Coolify builds with Nixpacks from the repo root (`nixpacks.toml`, root `package.json`).
+  Dependencies install with `--ignore-scripts`; `apps/web/start.sh` migrates, then starts Next.js.
+- ☐ Coolify app: build pack Nixpacks, base directory `/`, port 3000, health check path `/api/health`,
+  source = GitHub App (private repository), auto-deploy off (CI deploys).
 - ☐ Persistent volumes: `/app/apps/web/public/uploads`, `/app/apps/web/var`, `/app/backups`.
 - ☐ Uploaded media (`apps/web/public/uploads`, ~111 MB, 919 files) copied into the uploads volume.
 - ☐ Scheduled task every 5 minutes: `node node_modules/tsx/dist/cli.mjs --conditions=react-server scripts/jobs.ts`
@@ -66,8 +66,8 @@ server or by the owner. Deployment steps are in [DEPLOYMENT_GUIDE.md](../DEPLOYM
 
 ## 7. Quality gates
 - ✅ Production dependencies: `npm audit --omit=dev` reports 0 vulnerabilities.
-- ☐ CI green on `main`: lint, typecheck, unit + DB integration tests on PostgreSQL, E2E, Docker build,
-  secret scan.
+- ☐ CI green on `main`: lint, typecheck, unit + DB integration tests on PostgreSQL, E2E, production build,
+  secret scan; the `deploy` job then ships `main` to Coolify (repository secret `COOLIFY_TOKEN`).
 - ☐ Smoke test on production: home, map, a project page, search, compare, contact form (enquiry arrives),
   staff login, admin dashboard, lead create/edit, media upload, offline-app sync.
 - ☐ `/robots.txt`, `/sitemap.xml` and `/llms.txt` use the production domain.

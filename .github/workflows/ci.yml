@@ -137,14 +137,51 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --redact --no-banner --verbose
 
-  # The production image (apps/web/Dockerfile, used by Coolify) must build.
-  docker:
-    name: Production image builds
+  # The production build must succeed from the repository root, exactly as Coolify (Nixpacks) runs it.
+  build:
+    name: Production build (repo root, as Coolify runs it)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: docker build
-        run: docker build -f apps/web/Dockerfile -t vantique-web:ci .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: npm run build (root package.json -> apps/web)
+        env:
+          NODE_ENV: production
+        run: npm run build
+
+  # Continuous deployment: every push to main that passes the checks above is deployed to production
+  # (vantiqueproperties.com) by asking Coolify to build and roll out the new commit. Coolify keeps the
+  # old container running until the new one passes its health check, so a bad build never goes live.
+  # Needs the repository secret COOLIFY_TOKEN (Coolify API token with the deploy ability).
+  deploy:
+    name: Deploy to production (Coolify)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, secrets, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://vantiqueproperties.com
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      COOLIFY_MCP_URL: https://coolify.sharukhtech.com/mcp
+      COOLIFY_APP_UUID: 69ia9bp17hqllfmumyskntbo
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Deploy and wait for the health check
+        run: node .github/scripts/coolify-deploy.mjs

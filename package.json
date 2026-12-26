@@ -1,0 +1,12 @@
+{
+  "name": "vpapp",
+  "private": true,
+  "description": "Repo-root build entry for Coolify (Nixpacks). The app lives in apps/web; db/migrations ships alongside it.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "npm ci --prefix apps/web --include=dev --ignore-scripts --no-audit --no-fund && npm run build --prefix apps/web",
+    "start": "sh apps/web/start.sh"
+  }
+}

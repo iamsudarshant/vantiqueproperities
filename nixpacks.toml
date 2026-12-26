@@ -1,0 +1,18 @@
+# Coolify production build with Nixpacks (no Dockerfile).
+# Coolify settings: Build Pack = Nixpacks, Base Directory = /, Port = 3000.
+# The build runs from the repository root so db/migrations (applied on every start) is part of the app.
+# Persistent volumes: /app/apps/web/public/uploads, /app/apps/web/var, /app/backups.
+
+[phases.setup]
+# ffmpeg/ffprobe: staff video uploads. curl: Coolify's container health check.
+aptPkgs = ["ffmpeg", "curl"]
+
+[phases.install]
+# Nothing to install at the root; apps/web dependencies are installed in the build phase.
+cmds = ["echo 'dependencies install in the build phase (apps/web)'"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "sh apps/web/start.sh"
