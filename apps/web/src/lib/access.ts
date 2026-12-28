@@ -575,7 +575,7 @@ export async function setAccessRule(actorId: number, projectId: number | null, k
     }
     await conn.query<ResultSetHeader>(
       `INSERT INTO public_access_rules (project_id, target_key, is_public, updated_by) VALUES (?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE is_public = VALUES(is_public), updated_by = VALUES(updated_by)`,
+       ON DUPLICATE KEY UPDATE is_public = VALUES(is_public), updated_by = VALUES(updated_by) /*conflict: scope_id, target_key*/`,
       [projectId, key, isPublic ? 1 : 0, actorId],
     );
     await conn.query("INSERT INTO audit_log (actor_id, action, entity_type, entity_id, diff_json) VALUES (?, ?, ?, ?, ?)", [

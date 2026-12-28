@@ -93,7 +93,7 @@ export async function recordCandidate(d: Draft, row: CandidateRow, runId: number
      ON DUPLICATE KEY UPDATE
        status = IF(reviewed_by IS NULL AND status NOT IN ('approved','rejected'), VALUES(status), status),
        status_reason = IF(reviewed_by IS NULL AND status NOT IN ('approved','rejected'), VALUES(status_reason), status_reason),
-       media_id = COALESCE(media_id, VALUES(media_id)), run_id = VALUES(run_id)`,
+       media_id = COALESCE(media_id, VALUES(media_id)), run_id = VALUES(run_id) /*conflict: project_id, url_hash*/`,
     [
       d.projectId, d.source, d.matchBasis.slice(0, 60), d.matchRef?.slice(0, 1000) ?? null, d.matchConfidence, d.imageUrl.slice(0, 1000), d.pageUrl?.slice(0, 1000) ?? null,
       d.title?.slice(0, 300) ?? null, d.licence?.slice(0, 200) ?? null, d.licenceUrl?.slice(0, 500) ?? null, d.author?.slice(0, 300) ?? null, d.attribution.slice(0, 500),
@@ -109,7 +109,7 @@ export async function recordRefusal(r: Refusal, runId: number): Promise<void> {
   await pool().query(
     `INSERT INTO media_source_candidates (project_id, source, match_basis, match_ref, image_url, page_url, attribution, proposed_rights, status, status_reason, run_id)
      VALUES (?, ?, ?, ?, ?, ?, '', ?, 'skipped', ?, ?)
-     ON DUPLICATE KEY UPDATE status_reason = IF(status = 'skipped', VALUES(status_reason), status_reason), run_id = VALUES(run_id)`,
+     ON DUPLICATE KEY UPDATE status_reason = IF(status = 'skipped', VALUES(status_reason), status_reason), run_id = VALUES(run_id) /*conflict: project_id, url_hash*/`,
     [
       r.projectId, r.source, r.matchBasis.slice(0, 60), r.matchRef?.slice(0, 1000) ?? null, r.imageUrl.slice(0, 1000), r.pageUrl?.slice(0, 1000) ?? null,
       r.source === "wikimedia_commons" || r.source === "openverse" || r.source === "mapillary" ? "cc_licence" : "official_builder", r.reason.slice(0, 500), runId,

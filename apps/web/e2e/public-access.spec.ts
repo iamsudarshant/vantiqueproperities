@@ -112,7 +112,7 @@ test("(3) a per-project override locks the unit count on one project only", asyn
 
   const a = await anon(request, A);
   for (const u of units(S.a.units)) expect(a).not.toContain(u);
-  expect(a).toContain("Locked — ");
+  expect(a).toContain("Locked: ");
   const b = await anon(request, B);
   expect(b).toContain(S.b.units.toLocaleString("en-IN"));
 
@@ -130,7 +130,7 @@ test("(3) a per-project override locks the unit count on one project only", asyn
 test("(4) non-lockable items stay team-only even when a rule is forced into the database", async ({ page, request }) => {
   await sql(
     `INSERT INTO public_access_rules (project_id, target_key, is_public) VALUES (NULL, 'fixed.pendingReview', 1), (?, 'fixed.pendingReview', 1)
-     ON DUPLICATE KEY UPDATE is_public = 1`, [aId],
+     ON DUPLICATE KEY UPDATE is_public = 1 /*conflict: scope_id, target_key*/`, [aId],
   );
   await signInAs(page, "admin");
   // Unlocking Complaints (sensitive: confirm step) also refreshes the server's rule cache.

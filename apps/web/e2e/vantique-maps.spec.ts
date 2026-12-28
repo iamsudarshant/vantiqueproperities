@@ -108,8 +108,10 @@ test("project page, team: real address line, approximate label, highlighted pin 
   await expect(mod.getByRole("button", { name: "3d" })).toBeVisible();
 });
 
-test("sections collapse, remember the choice, and the nav expands its target", async ({ page, isMobile }) => {
+test("sections collapse, remember the choice, and the nav expands its target", async ({ page, isMobile, baseURL }) => {
   await signInAs(page, "admin"); // Land and the map are team-only by default (plan F1)
+  // Remembering a collapsed section is a preference: stored only with preferences consent (cookie banner).
+  await page.context().addCookies([{ name: "vp_consent", value: "v1.a0.p1", url: baseURL ?? "http://localhost:3100" }]);
   await page.goto(`/projects/${SEED.malad.slug}`);
   const land = page.locator("#m-land");
   const toggle = land.getByRole("button", { name: /Collapse section: Land & ownership/ });

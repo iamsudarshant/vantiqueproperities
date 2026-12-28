@@ -202,7 +202,7 @@ test("admin source files: list, detail with evidence image and field review, no 
   await row.getByRole("link").first().click();
   await expect(page).toHaveURL(new RegExp(`/admin/source-files/${fileId}$`));
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`MahaRERA assessment record #${fileId} — ${RERA} E2E DD Tower`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`MahaRERA assessment record #${fileId} · ${RERA} E2E DD Tower`);
   const img = page.getByRole("img", { name: /^Evidence for MahaRERA assessment record/ });
   await expect(img).toBeVisible();
   await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

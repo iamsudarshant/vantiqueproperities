@@ -55,8 +55,8 @@ export async function SiteHeader() {
             </Link>
           ) : (
             <Link href="/consultation" className={btn({ variant: "primary", size: "sm", className: "whitespace-nowrap" })} data-consult-cta>
-              <span className="max-sm:hidden">Request consultation</span>
-              <span className="sm:hidden">Consult us</span>
+              <span className="max-lg:hidden">Request consultation</span>
+              <span className="lg:hidden">Consult us</span>
             </Link>
           )}
           <MobileNav

@@ -46,7 +46,7 @@ test("explore: filters drive URL + list, search suggests projects", async ({ pag
   await page.goto("/");
   const results = page.getByRole("complementary", { name: "Results" });
   await expect(results.getByText(/projects$/).first()).toBeVisible();
-  await page.getByRole("complementary", { name: "Filters" }).getByLabel("District").selectOption("thane");
+  await page.getByRole("complementary", { name: "Filters" }).getByLabel("District", { exact: true }).selectOption("thane");
   await expect(page).toHaveURL(/district=thane/);
   await expect(results.locator(`[data-project-card="${PADITYA}"]`)).toBeVisible();
   await expect(results.locator(`[data-project-card="${P72}"]`)).toHaveCount(0);
@@ -76,10 +76,10 @@ test("enquiry is stored, emailed (dev console) and visible to admin", async ({ p
   await form.getByLabel(/Mobile/).fill("98200 12345");
   await form.getByRole("button", { name: /send enquiry/i }).click();
   await expect(form.getByText(/agree to be contacted/i)).toBeVisible(); // consent required
-  await expect(page.getByText(/Please check the highlighted fields/)).toBeVisible();
+  await expect(form.getByText(/Please check the highlighted fields/)).toBeVisible(); // also shown as a toast
   await form.getByLabel(/I agree to be contacted/).check();
   await form.getByRole("button", { name: /send enquiry/i }).click();
-  await expect(page.getByText(/Thank you — enquiry received/)).toBeVisible();
+  await expect(page.getByText(/Thank you, your enquiry is received/)).toBeVisible();
 
   const [row] = await db<Array<{ id: number; phone: string; utm_json: string; notified_at: string | null }>>(
     "SELECT id, phone, utm_json, notified_at FROM enquiries WHERE name = 'E2E Buyer' ORDER BY id DESC LIMIT 1",

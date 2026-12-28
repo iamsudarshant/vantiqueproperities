@@ -34,29 +34,3 @@ export function ListPageSkeleton({ label }: { label: string }) {
     </main>
   );
 }
-
-/** A detail page (project, developer, area, article): header, hero block and two columns of sections. */
-export function DetailPageSkeleton({ label }: { label: string }) {
-  return (
-    <main className="mx-auto max-w-6xl px-4 py-8" aria-busy="true">
-      <p className="sr-only" role="status">{label}</p>
-      <div className={`${bar} h-4 w-40`} />
-      <div className={`${bar} mt-4 h-9 w-2/3`} />
-      <div className={`${bar} mt-3 h-4 w-1/3`} />
-      <div className={`${bar} mt-6 h-56 w-full rounded-lg`} />
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-4">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="rounded-lg border border-line bg-surface p-5">
-              <div className={`${bar} h-5 w-48`} />
-              <SkeletonLine className="mt-4 w-full" />
-              <SkeletonLine className="mt-2 w-11/12" />
-              <SkeletonLine className="mt-2 w-4/5" />
-            </div>
-          ))}
-        </div>
-        <div className={`${bar} h-72 rounded-lg`} />
-      </div>
-    </main>
-  );
-}
