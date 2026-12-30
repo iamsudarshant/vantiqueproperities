@@ -6,7 +6,7 @@ import type { ComponentType } from "react";
 import type { Role } from "@/lib/auth";
 import {
   AddressBook, Bell, Bug, Buildings, CalendarCheck, Certificate, ChartBar, ClockCounterClockwise, CurrencyInr, FileCsv, Files, FlowArrow, Gavel,
-  Handshake, Heartbeat, IdentificationCard, Images, Kanban, ListChecks, LockKey, MapPin, Newspaper, PersonSimpleWalk, Play, Scales, SealCheck,
+  Handshake, Heartbeat, IdentificationCard, Images, Kanban, ListChecks, LockKey, MapPin, Newspaper, NotePencil, PersonSimpleWalk, Play, Scales, SealCheck,
   ShieldWarning, Sparkle, SquaresFour, Target, UploadSimple, UserCircle, UserList, UsersThree,
   type IconProps,
 } from "../icons";
@@ -58,6 +58,7 @@ const GROUPS: NavGroup[] = [
       { href: "/admin/pipeline", label: "Pipeline", icon: FlowArrow },
       { href: "/admin/jobs", label: "Jobs", icon: Play, admin: true },
       { href: "/admin/launch", label: "Launch checklist", icon: ListChecks, admin: true },
+      { href: "/admin/content/blog", label: "Blog", icon: NotePencil },
       { href: "/admin/content", label: "Site content", icon: Newspaper },
       { href: "/admin/public-access", label: "Public access", icon: LockKey, admin: true },
       { href: "/admin/security", label: "Security", icon: ShieldWarning, admin: true },

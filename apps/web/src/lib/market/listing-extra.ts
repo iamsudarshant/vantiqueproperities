@@ -2,6 +2,7 @@ import "server-only";
 import type { RowDataPacket } from "@/lib/pg-compat";
 import { pool, query } from "../db";
 import type { MarketExtract } from "./adapters";
+import { hasSitePinSql, isAreaPin } from "../area-pin";
 
 /**
  * What a portal page adds beyond market facts (Mumbai Property Exchange, owner permission 2026-12-17):
@@ -32,14 +33,14 @@ export async function recordListingExtra(projectId: number, e: MarketExtract): P
   const out: ExtraOutcome = { pin: "none", filled: [] };
   if (!x) return out;
   const sourceId = await mpeSourceId();
-  const [p] = await query<{ location_status: string; address: string | null; pincode: string | null; total_units: number | null }>(
-    "SELECT location_status, address, pincode, total_units FROM projects WHERE id = ?",
+  const [p] = await query<{ location_status: string; location_accuracy_m: number | null; address: string | null; pincode: string | null; total_units: number | null }>(
+    "SELECT location_status, location_accuracy_m, address, pincode, total_units FROM projects WHERE id = ?",
     [projectId],
   );
   if (!p) return out;
 
   if (x.lat != null && x.lng != null) {
-    if (p.location_status !== "pending") out.pin = "located";
+    if (p.location_status !== "pending" && (p.location_status === "verified" || !isAreaPin(p.location_accuracy_m))) out.pin = "located";
     else {
       const [dup] = await query<{ n: number }>("SELECT COUNT(*) n FROM location_candidates WHERE project_id = ? AND source_ref = ?", [projectId, e.url]);
       if (Number(dup?.n) > 0) out.pin = "exists";
@@ -93,8 +94,8 @@ export const FAR_KM = 8;
 /** Distance (km) from the centre of other located projects in the PIN code, or null with fewer than 2 of them. */
 export async function farFromPincode(lat: number, lng: number, pincode: string): Promise<number | null> {
   const [r] = await query<{ clat: number | null; clng: number | null; n: number }>(
-    `SELECT AVG(lat) clat, AVG(lng) clng, COUNT(*) n FROM projects
-      WHERE pincode = ? AND location_status <> 'pending' AND lat IS NOT NULL
+    `SELECT AVG(lat) clat, AVG(lng) clng, COUNT(*) n FROM projects p
+      WHERE pincode = ? AND ${hasSitePinSql()} AND lat IS NOT NULL
         AND location_source_id <> (SELECT id FROM sources WHERE code = 'portal_mpe')`,
     [pincode],
   );

@@ -23,6 +23,7 @@ import { distanceM } from "../src/lib/geo/osm-match";
 import { decidePending, type PendingCand } from "../src/lib/geoverify/apply";
 import { GEOVERIFY_DIR } from "../src/lib/geoverify/paths";
 import { approveCandidate } from "../src/lib/locations";
+import { needsPinSql } from "../src/lib/area-pin";
 
 const REASON = "owner approved bulk apply 2026-11-17";
 
@@ -41,7 +42,7 @@ async function main() {
   const [rows] = await pool().query<RowDataPacket[]>(
     `SELECT c.id, c.project_id, c.lat, c.lng, c.score, c.evidence_json, p.name
        FROM location_candidates c JOIN projects p ON p.id = c.project_id
-      WHERE c.status = 'pending' AND p.location_status = 'pending' ORDER BY c.project_id, c.score DESC`,
+      WHERE c.status = 'pending' AND ${needsPinSql()} ORDER BY c.project_id, c.score DESC`,
   );
   const byProject = new Map<number, { name: string; cands: PendingCand[] }>();
   for (const r of rows) {

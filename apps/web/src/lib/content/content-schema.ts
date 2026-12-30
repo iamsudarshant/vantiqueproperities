@@ -18,7 +18,14 @@ export const EMPLOYMENT_LABEL: Record<(typeof EMPLOYMENT_TYPES)[number], string>
   full_time: "Full-time", part_time: "Part-time", contract: "Contract", internship: "Internship",
 };
 export const CAREER_STATUSES = ["draft", "open", "closed"] as const;
+export const BLOG_CATEGORIES = ["Buyer guides", "RERA and law", "Money and taxes", "Market data", "Areas", "Company news"] as const;
 export const POST_STATUSES = ["draft", "published"] as const;
+
+/** "Thane, carpet area ,thane" → ["Thane", "carpet area"] (at most 8, no repeats). */
+export function parseTags(s: string | null | undefined): string[] {
+  const seen = new Set<string>();
+  return String(s ?? "").split(",").map((t) => t.replace(/\s+/g, " ").trim().replace(/^#/, "")).filter((t) => t && !seen.has(t.toLowerCase()) && seen.add(t.toLowerCase())).slice(0, 8);
+}
 
 /** URL slug from a title: lowercase ASCII words joined by "-", max 120 characters. */
 export function slugify(s: string): string {
@@ -53,6 +60,11 @@ export const blogPostSchema = z
       }
       return s;
     }),
+    category: z.enum(BLOG_CATEGORIES, { message: "Category: choose one from the list." }).optional().or(z.literal("").transform(() => undefined)),
+    tags: trimmed(300, "Tags").optional().transform((s) => parseTags(s).join(", ") || null),
+    metaTitle: trimmed(200, "Search title").optional().transform((s) => s || null),
+    metaDescription: trimmed(320, "Search description").optional().transform((s) => s || null),
+    featured: z.union([z.boolean(), z.string()]).optional().transform((v) => v === true || v === "on" || v === "1"),
     coverAlt: trimmed(250, "Cover description").optional().transform((s) => s || null),
     coverCredit: trimmed(300, "Cover credit").optional().transform((s) => s || null),
     coverRights: z.enum(COVER_RIGHTS).optional().or(z.literal("").transform(() => undefined)),

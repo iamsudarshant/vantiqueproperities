@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { markdownToText, parseInline, parseMarkdown, readingMinutes, safeHref } from "./markdown";
+import { markdownToText, outline, parseInline, parseMarkdown, readingMinutes, safeHref } from "./markdown";
 
 describe("markdown sanitising", () => {
   it("never produces HTML: raw tags stay as text", () => {
@@ -44,5 +44,30 @@ describe("markdown sanitising", () => {
   it("is bounded on deeply nested or pathological input", () => {
     expect(() => parseMarkdown("> ".repeat(50) + "x")).not.toThrow();
     expect(() => parseInline("[".repeat(5000) + "x")).not.toThrow();
+  });
+});
+
+describe("markdown images, tables and outline", () => {
+  it("parses an image on its own line and refuses unsafe addresses", () => {
+    expect(parseMarkdown('![Plan](/uploads/blog/a.webp "Ground floor")')).toEqual([{ type: "image", src: "/uploads/blog/a.webp", alt: "Plan", caption: "Ground floor" }]);
+    expect(parseMarkdown("![x](https://example.test/a.png)")[0]).toMatchObject({ type: "image", caption: null });
+    for (const bad of ["javascript:alert(1)", "http://example.test/a.png", "data:image/svg+xml,x", "mailto:a@b.test"]) {
+      expect(parseMarkdown(`![x](${bad})`)[0].type).toBe("paragraph");
+    }
+  });
+  it("parses tables with alignment, missing cells and inline marks", () => {
+    const [b] = parseMarkdown("| Item | Cost |\n|---|---:|\n| **A** | 5 |\n| B |");
+    expect(b).toMatchObject({ type: "table", align: ["left", "right"], head: [[{ text: "Item" }], [{ text: "Cost" }]] });
+    if (b.type !== "table") return;
+    expect(b.rows).toHaveLength(2);
+    expect(b.rows[0][0][0].type).toBe("strong");
+    expect(b.rows[1][1]).toEqual([]);
+  });
+  it("keeps a pipe in ordinary text, and a table directly after a paragraph", () => {
+    expect(parseMarkdown("this | that\nmore")).toHaveLength(1);
+    expect(parseMarkdown("Intro\n| a | b |\n|---|---|\n| 1 | 2 |").map((x) => x.type)).toEqual(["paragraph", "table"]);
+  });
+  it("lists the top headings with matching anchors", () => {
+    expect(outline("# What it costs\n\ntext\n\n## Detail\n\n# “But why?”")).toEqual([{ id: "what-it-costs", text: "What it costs" }, { id: "but-why", text: "“But why?”" }]);
   });
 });

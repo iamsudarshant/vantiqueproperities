@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { execute, pool, query } from "../db";
 import { sniffType } from "../media";
 import { deleteFile, putFile } from "../storage";
-import { blogPostSchema, careerSchema, coverProblems, fieldErrors, type CoverRights } from "./content-schema";
+import { blogPostSchema, careerSchema, coverProblems, fieldErrors, parseTags, slugify, type CoverRights } from "./content-schema";
 
 /* ================================================================ blog */
 
@@ -13,6 +13,7 @@ export type BlogPost = {
   status: "draft" | "published"; publishedAt: string | null; updatedAt: string; createdAt: string;
   /** Publicly visible now (published and the publish time has arrived). */
   live: boolean;
+  category: string | null; tags: string[]; metaTitle: string | null; metaDescription: string | null; featured: boolean; views: number;
   cover: { url: string; width: number | null; height: number | null; alt: string | null; credit: string | null; rights: CoverRights | null; key: string | null } | null;
 };
 
@@ -20,16 +21,18 @@ type PostRow = {
   id: number; slug: string; title: string; excerpt: string | null; body_md: string; author_name: string | null; status: "draft" | "published";
   published_at: string | null; updated_at: string; created_at: string; cover_url: string | null; cover_key: string | null; cover_width: number | null;
   cover_height: number | null; cover_alt: string | null; cover_credit: string | null; cover_rights: CoverRights | null; live: number;
+  category: string | null; tags: string | null; meta_title: string | null; meta_description: string | null; is_featured: number; view_count: number;
 };
 
 /** Public visibility: published and the publish time has arrived (a future date schedules the post). */
 const PUBLIC = "status = 'published' AND published_at IS NOT NULL AND published_at <= UTC_TIMESTAMP()";
-const POST_COLS = `(${PUBLIC}) AS live, id, slug, title, excerpt, body_md, author_name, status, published_at, updated_at, created_at, cover_url, cover_key, cover_width, cover_height, cover_alt, cover_credit, cover_rights`;
+const POST_COLS = `(${PUBLIC}) AS live, id, slug, title, excerpt, body_md, author_name, status, published_at, updated_at, created_at, cover_url, cover_key, cover_width, cover_height, cover_alt, cover_credit, cover_rights, category, tags, meta_title, meta_description, is_featured, view_count`;
 
 function toPost(r: PostRow): BlogPost {
   return {
     id: Number(r.id), slug: r.slug, title: r.title, excerpt: r.excerpt, body: r.body_md, authorName: r.author_name, status: r.status,
     publishedAt: r.published_at, updatedAt: r.updated_at, createdAt: r.created_at, live: Number(r.live) === 1,
+    category: r.category, tags: parseTags(r.tags), metaTitle: r.meta_title, metaDescription: r.meta_description, featured: Number(r.is_featured) === 1, views: Number(r.view_count),
     cover: r.cover_url
       ? { url: r.cover_url, key: r.cover_key, width: r.cover_width == null ? null : Number(r.cover_width), height: r.cover_height == null ? null : Number(r.cover_height), alt: r.cover_alt, credit: r.cover_credit, rights: r.cover_rights }
       : null,
@@ -37,7 +40,7 @@ function toPost(r: PostRow): BlogPost {
 }
 
 export async function listPublishedPosts(limit = 100): Promise<BlogPost[]> {
-  const rows = await query<PostRow>(`SELECT ${POST_COLS} FROM blog_posts WHERE ${PUBLIC} ORDER BY published_at DESC, id DESC LIMIT ?`, [limit]);
+  const rows = await query<PostRow>(`SELECT ${POST_COLS} FROM blog_posts WHERE ${PUBLIC} ORDER BY is_featured DESC, published_at DESC, id DESC LIMIT ?`, [limit]);
   return rows.map(toPost);
 }
 
@@ -56,7 +59,53 @@ export async function adminGetPost(id: number): Promise<BlogPost | null> {
   return r ? toPost(r) : null;
 }
 
-async function audit(actorId: number, action: string, entityType: string, entityId: number, diff: unknown) {
+/** Up to `n` other public posts: same category first, then shared tags, then newest. */
+export async function relatedPosts(post: BlogPost, n = 3): Promise<BlogPost[]> {
+  const tags = new Set(post.tags.map((t) => t.toLowerCase()));
+  const score = (p: BlogPost) => (p.category && p.category === post.category ? 2 : 0) + p.tags.filter((t) => tags.has(t.toLowerCase())).length;
+  return (await listPublishedPosts()).filter((p) => p.id !== post.id).map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).slice(0, n).map((x) => x.p);
+}
+
+/** Adds one to a public post's view count (aggregate only; nothing about the visitor is stored). */
+export async function countPostView(id: number): Promise<boolean> {
+  return (await execute(`UPDATE blog_posts SET view_count = view_count + 1 WHERE id = ? AND ${PUBLIC}`, [id])).affectedRows > 0;
+}
+
+/** Quick publish / move back to draft from the list. A post published without a date gets "now". */
+export async function setPostStatus(id: number, status: "draft" | "published", actorId: number): Promise<BlogPost | null> {
+  const p = await adminGetPost(id);
+  if (!p) return null;
+  if (p.status === status) return p;
+  await execute("UPDATE blog_posts SET status = ?, published_at = COALESCE(published_at, IF(? = 'published', UTC_TIMESTAMP(), NULL)), updated_by = ?, updated_at = UTC_TIMESTAMP() WHERE id = ?", [status, status, actorId, id]);
+  await audit(actorId, "blog_post.update", "blog_post", id, { slug: p.slug, title: p.title, status, from: { slug: p.slug, status: p.status } });
+  return p;
+}
+
+/** Copies a post's text into a new draft (without the cover file). */
+export async function duplicatePost(id: number, actorId: number): Promise<number | null> {
+  const p = await adminGetPost(id);
+  if (!p) return null;
+  const base = `${slugify(p.slug).slice(0, 110)}-copy`;
+  const taken = new Set((await query<{ slug: string }>("SELECT slug FROM blog_posts WHERE slug LIKE ?", [`${base}%`])).map((r) => r.slug));
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  const r = await savePost(null, {
+    title: `${p.title.slice(0, 190)} (copy)`, slug, excerpt: p.excerpt ?? "", body: p.body, authorName: p.authorName ?? "", status: "draft",
+    category: p.category ?? "", tags: p.tags.join(", "), metaTitle: p.metaTitle ?? "", metaDescription: p.metaDescription ?? "",
+  }, { actorId });
+  return r.ok ? r.id : null;
+}
+
+/** Stores an image for use inside a post. Same checks and re-encoding as a cover. */
+export async function saveBodyImage(buf: Buffer, actorId: number): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  const c = await processCover(buf);
+  if (!c.ok) return c;
+  const stored = await putFile(`blog/inline-${randomBytes(8).toString("hex")}.webp`, c.body, "image/webp");
+  await audit(actorId, "blog_post.image", "blog_post", 0, { key: stored.key, bytes: c.body.length });
+  return { ok: true, url: stored.url };
+}
+
+async function audit(actorId: number | null, action: string, entityType: string, entityId: number, diff: unknown) {
   await execute("INSERT INTO audit_log (actor_id, action, entity_type, entity_id, diff_json) VALUES (?, ?, ?, ?, ?)", [actorId, action, entityType, String(entityId), JSON.stringify(diff)]);
 }
 
@@ -86,7 +135,7 @@ export type SavePostResult = { ok: true; id: number; slug: string } | { ok: fals
 export async function savePost(
   id: number | null,
   raw: Record<string, unknown>,
-  opts: { cover?: Buffer | null; removeCover?: boolean; actorId: number },
+  opts: { cover?: Buffer | null; removeCover?: boolean; actorId: number | null },
 ): Promise<SavePostResult> {
   const parsed = blogPostSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error.issues) };
@@ -124,13 +173,14 @@ export async function savePost(
   try {
     await conn.beginTransaction();
     const cols: Record<string, unknown> = {
-      slug: v.slug, title: v.title, excerpt: v.excerpt, body_md: v.body, author_name: v.authorName, status: v.status, ...coverMeta, ...(coverCols ?? {}), updated_by: opts.actorId,
+      slug: v.slug, title: v.title, excerpt: v.excerpt, body_md: v.body, author_name: v.authorName, status: v.status,
+      category: v.category ?? null, tags: v.tags, meta_title: v.metaTitle, meta_description: v.metaDescription, is_featured: v.featured ? 1 : 0, ...coverMeta, ...(coverCols ?? {}), updated_by: opts.actorId,
     };
     const names = Object.keys(cols);
     const pubSql = v.status === "published" ? (publishedAt ? "?" : "UTC_TIMESTAMP()") : "?";
     const pubParam = v.status === "published" ? (publishedAt ? [publishedAt] : []) : [publishedAt];
     if (id) {
-      await conn.query(`UPDATE blog_posts SET ${names.map((n) => `${n} = ?`).join(", ")}, published_at = ${pubSql} WHERE id = ?`, [...names.map((n) => cols[n]), ...pubParam, id]);
+      await conn.query(`UPDATE blog_posts SET ${names.map((n) => `${n} = ?`).join(", ")}, updated_at = UTC_TIMESTAMP(), published_at = ${pubSql} WHERE id = ?`, [...names.map((n) => cols[n]), ...pubParam, id]);
     } else {
       const [res] = await conn.query(
         `INSERT INTO blog_posts (${names.join(", ")}, created_by, published_at) VALUES (${names.map(() => "?").join(", ")}, ?, ${pubSql})`,

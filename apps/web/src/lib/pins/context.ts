@@ -6,6 +6,7 @@
 import type { RowDataPacket } from "@/lib/pg-compat";
 import { pool } from "../db";
 import { nameKey, polygonAreaKm2, type GeoJsonPolygonish, type ProjectForMatch } from "../geo/osm-match";
+import { isAreaPin } from "../area-pin";
 
 /** Districts this small (Mumbai City ≈ 70 km², Mumbai Suburban ≈ 450 km²) stand in for a missing taluka boundary. */
 export const COMPACT_DISTRICT_KM2 = 600;
@@ -39,7 +40,7 @@ export async function loadMatchContext(): Promise<MatchContext> {
   for (const b of bounds) (b.level === "district" ? districtPolygons : talukaPolygons).set(Number(b.area_id), JSON.parse(String(b.g)));
 
   const [rows] = await pool().query<RowDataPacket[]>(
-    `SELECT p.id, p.name, p.pincode, p.district_id, p.taluka_id, p.derived_status, p.location_status, d.legal_name
+    `SELECT p.id, p.name, p.pincode, p.district_id, p.taluka_id, p.derived_status, p.location_status, p.location_accuracy_m, d.legal_name
        FROM projects p LEFT JOIN developers d ON d.id = p.developer_id`,
   );
   const pincodesByKey = new Map<string, Set<string>>();
@@ -51,7 +52,7 @@ export async function loadMatchContext(): Promise<MatchContext> {
       if (s) s.add(String(r.pincode));
       else pincodesByKey.set(k, new Set([String(r.pincode)]));
     }
-    if (r.location_status !== "pending") continue;
+    if (r.location_status !== "pending" && (r.location_status === "verified" || !isAreaPin(r.location_accuracy_m))) continue;
     projects.push({
       id: Number(r.id),
       name: String(r.name),

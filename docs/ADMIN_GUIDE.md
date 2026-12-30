@@ -21,6 +21,7 @@ The admin area is at **`/admin`** on the site (for example `https://<your-domain
 13. [Security: blocked visitors](#13-security-blocked-visitors)
 14. [Media sources: reviewing project images](#14-media-sources-reviewing-project-images)
 15. [Ground rules](#15-ground-rules)
+16. [Blog](#16-blog)
 
 > **2026-11-23/24 changes not yet reflected in sections 2 and 8:** the enquiries pipeline became the CRM (Admin → Leads, Buyers, Kanban board, follow-ups, site visits, negotiations, closing), and agents now have their own dashboard and CRM pages. See [PRODUCTION_READY_REPORT.md](PRODUCTION_READY_REPORT.md) §B and §C.
 
@@ -404,3 +405,17 @@ Before approving, **open the source page**. Check that the image really shows th
 - **No media without rights.**
 - **Registry values are not edited.** Corrections to the registry belong on the MahaRERA portal.
 - **Personal data stays inside the admin area.**
+
+---
+
+## 16. Blog
+
+**Admin → Blog** (editors and admins).
+
+- **List:** counts of published, scheduled and draft posts, total views, search, filters. **Publish / Unpublish** and **Duplicate** work straight from the list.
+- **Editor:** toolbar for headings, bold, italic, links, lists, quotes, tables and images, with a **Preview** tab. Uploaded images are converted to WebP and their metadata is removed. Use only images you have the right to use.
+- **Topic and search:** category, tags (used to suggest related posts), search title and description for Google, and **Feature this post** (first on the blog).
+- **Scheduling:** set the status to Published with a future date. The post appears on that date.
+- **Views:** a total only. Staff, bots and prefetches are not counted, and nothing about the visitor is stored.
+
+Posts supplied with the code are in `apps/web/content/blog`. `npm run blog:seed` checks them; `npm run blog:seed -- --publish` adds the missing ones and never changes a post that is already there (`--update` does).

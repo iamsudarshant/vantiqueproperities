@@ -3,12 +3,14 @@
 import { useActionState, useState } from "react";
 import { CheckCircle, Eye, FloppyDisk, WarningCircle } from "@/components/icons";
 import { btn, inputCls, labelCls } from "@/components/ui";
-import { COVER_RIGHTS, COVER_RIGHTS_LABEL } from "@/lib/content/content-schema";
+import { BLOG_CATEGORIES, COVER_RIGHTS, COVER_RIGHTS_LABEL } from "@/lib/content/content-schema";
 import { savePostAction, type FormState } from "../../actions";
+import { BodyEditor } from "./BodyEditor";
 
 export type PostFormInitial = {
   id: number | null; title: string; slug: string; excerpt: string; body: string; authorName: string; status: "draft" | "published"; publishedAt: string;
   coverAlt: string; coverCredit: string; coverRights: string; coverUrl: string | null;
+  category: string; tags: string; metaTitle: string; metaDescription: string; featured: string;
 };
 
 function Err({ id, msg }: { id: string; msg?: string }) {
@@ -57,14 +59,43 @@ export function PostForm({ initial, saved }: { initial: PostFormInitial; saved?:
           <Err id="post-excerpt-err" msg={e.excerpt} />
         </div>
         <div>
-          <label htmlFor="post-body" className={labelCls}>Body (Markdown)</label>
-          <textarea {...field("body")} rows={18} defaultValue={v.body} aria-describedby="post-body-hint" className={`mt-1 font-mono ${inputCls}`} />
-          <p id="post-body-hint" className="mt-1 text-xs text-ink-2">
-            ## Heading, **bold**, *italic*, [link](https://…), - lists, &gt; quotes. HTML is not rendered (it shows as text). Do not include statistics or claims you cannot source.
-          </p>
-          <Err id="post-body-err" msg={e.body} />
+          <BodyEditor initial={v.body} error={e.body} />
         </div>
       </section>
+
+      <fieldset className="grid gap-5 rounded-lg border border-line bg-surface p-4 shadow-xs md:grid-cols-2 md:p-5">
+        <legend className="px-1 font-display text-lg font-semibold text-ink">Topic and search</legend>
+        <div>
+          <label htmlFor="post-category" className={labelCls}>Category</label>
+          <select {...field("category")} defaultValue={v.category} className={`mt-1 ${inputCls}`}>
+            <option value="">None</option>
+            {BLOG_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <Err id="post-category-err" msg={e.category} />
+        </div>
+        <div>
+          <label htmlFor="post-tags" className={labelCls}>Tags</label>
+          <input {...field("tags")} defaultValue={v.tags} maxLength={300} placeholder="stamp duty, Thane, first home" className={`mt-1 ${inputCls}`} />
+          <p className="mt-1 text-xs text-ink-2">Separate with commas, up to 8. Used to suggest related posts.</p>
+          <Err id="post-tags-err" msg={e.tags} />
+        </div>
+        <div>
+          <label htmlFor="post-metaTitle" className={labelCls}>Search title</label>
+          <input {...field("metaTitle")} defaultValue={v.metaTitle} maxLength={200} className={`mt-1 ${inputCls}`} />
+          <p className="mt-1 text-xs text-ink-2">Shown by Google. Blank = the title. About 60 characters fit.</p>
+          <Err id="post-metaTitle-err" msg={e.metaTitle} />
+        </div>
+        <div>
+          <label htmlFor="post-metaDescription" className={labelCls}>Search description</label>
+          <textarea {...field("metaDescription")} rows={2} defaultValue={v.metaDescription} maxLength={320} className={`mt-1 ${inputCls}`} />
+          <p className="mt-1 text-xs text-ink-2">Blank = the excerpt. About 155 characters fit.</p>
+          <Err id="post-metaDescription-err" msg={e.metaDescription} />
+        </div>
+        <label className="flex items-center gap-2 text-sm text-ink-2 md:col-span-2">
+          <input type="checkbox" name="featured" value="1" defaultChecked={v.featured === "1"} className="h-5 w-5 accent-accent" />
+          Feature this post at the top of the blog
+        </label>
+      </fieldset>
 
       <fieldset className="space-y-5 rounded-lg border border-line bg-surface p-4 shadow-xs md:p-5">
         <legend className="px-1 font-display text-lg font-semibold text-ink">Cover image (optional)</legend>

@@ -104,6 +104,40 @@ describe.skipIf(!TEST_URL)("site content (integration)", () => {
     expect((await auditRows("blog_post.delete")).length).toBe(1);
   });
 
+  it("blog: category, tags, SEO fields, views, quick publish, duplicate, related posts", async () => {
+    const body = "Enough words for a body that passes validation in this test.";
+    const make = async (title: string, extra: Record<string, unknown>) => {
+      const r = await store.savePost(null, { title, body, status: "published", ...extra }, { actorId: editorId });
+      if (!r.ok) throw new Error(JSON.stringify(r));
+      return r.id;
+    };
+    const a = await make("Alpha", { category: "Money and taxes", tags: "GST, stamp duty, gst", metaTitle: "Alpha for search", metaDescription: "Short", publishedAt: "2026-01-01" });
+    const b = await make("Beta", { category: "Money and taxes", publishedAt: "2026-01-02" });
+    const c = await make("Gamma", { category: "Market data", publishedAt: "2026-01-03" });
+    expect(await store.adminGetPost(a)).toMatchObject({ category: "Money and taxes", tags: ["GST", "stamp duty"], metaTitle: "Alpha for search", metaDescription: "Short", featured: false, views: 0 });
+    expect((await store.savePost(null, { title: "Bad", body, status: "draft", category: "Nope" }, { actorId: editorId })).ok).toBe(false);
+
+    // Featured first, then newest; related: same category first.
+    await store.savePost(a, { title: "Alpha", slug: "alpha", body, status: "published", publishedAt: "2026-01-01", category: "Money and taxes", featured: "1" }, { actorId: editorId });
+    expect((await store.listPublishedPosts()).map((p) => p.slug)).toEqual(["alpha", "gamma", "beta"]);
+    const alpha = (await store.getPublishedPost("alpha"))!;
+    expect((await store.relatedPosts(alpha)).map((p) => p.slug)).toEqual(["beta", "gamma"]);
+
+    // Views count only while the post is public.
+    expect(await store.countPostView(b)).toBe(true);
+    await store.setPostStatus(b, "draft", editorId);
+    expect(await store.getPublishedPost("beta")).toBeNull();
+    expect(await store.countPostView(b)).toBe(false);
+    await store.setPostStatus(b, "published", editorId);
+    expect(await store.getPublishedPost("beta")).toMatchObject({ views: 1, publishedAt: expect.stringMatching(/^2026-01-02/) });
+
+    const copy = await store.duplicatePost(c, editorId);
+    const copy2 = await store.duplicatePost(c, editorId);
+    expect(await store.adminGetPost(copy!)).toMatchObject({ slug: "gamma-copy", status: "draft", category: "Market data", views: 0 });
+    expect((await store.adminGetPost(copy2!))?.slug).toBe("gamma-copy-2");
+    for (const id of [a, b, c, copy!, copy2!]) await store.deletePost(id, editorId);
+  });
+
   it("careers: only open roles are public", async () => {
     const draft = await store.saveCareer(null, { title: "Draft role", employmentType: "full_time", status: "draft" }, editorId);
     const open = await store.saveCareer(null, { title: "Open role", employmentType: "contract", status: "open", location: "Thane" }, editorId);

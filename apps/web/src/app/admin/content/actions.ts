@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { assertRole } from "@/lib/authz";
 import { saveSiteSettings } from "@/lib/content/settings";
 import { SETTING_KEYS } from "@/lib/content/settings-schema";
-import { deleteCareer, deletePost, MAX_COVER_BYTES, saveCareer, savePost } from "@/lib/content/store";
+import { deleteCareer, deletePost, duplicatePost, MAX_COVER_BYTES, saveBodyImage, saveCareer, savePost, setPostStatus } from "@/lib/content/store";
 
 export type FormState = { ok?: boolean; message?: string; errors?: Record<string, string>; values?: Record<string, string> };
 
@@ -43,7 +43,7 @@ export async function savePostAction(_: FormState, form: FormData): Promise<Form
     return { ok: false, message: "Not authorised." };
   }
   const id = parseId(str(form, "id"));
-  const values = Object.fromEntries(["title", "slug", "excerpt", "body", "authorName", "status", "publishedAt", "coverAlt", "coverCredit", "coverRights"].map((k) => [k, str(form, k)]));
+  const values = Object.fromEntries(["title", "slug", "excerpt", "body", "authorName", "status", "publishedAt", "coverAlt", "coverCredit", "coverRights", "category", "tags", "metaTitle", "metaDescription", "featured"].map((k) => [k, str(form, k)]));
   const file = form.get("cover");
   let cover: Buffer | null = null;
   if (file instanceof File && file.size > 0) {
@@ -66,6 +66,39 @@ export async function deletePostAction(form: FormData): Promise<void> {
   revalidatePath("/admin/content/blog");
   revalidatePath("/blog");
   redirect("/admin/content/blog?deleted=1");
+}
+
+/** List: publish now / move to drafts. */
+export async function setPostStatusAction(form: FormData): Promise<void> {
+  const me = await assertRole("editor");
+  const id = parseId(str(form, "id"));
+  const status = str(form, "status") === "published" ? "published" : "draft";
+  const p = id ? await setPostStatus(id, status, me.id) : null;
+  revalidatePath("/admin/content/blog");
+  revalidatePath("/blog");
+  if (p) revalidatePath(`/blog/${p.slug}`);
+}
+
+export async function duplicatePostAction(form: FormData): Promise<void> {
+  const me = await assertRole("editor");
+  const id = parseId(str(form, "id"));
+  const copy = id ? await duplicatePost(id, me.id) : null;
+  revalidatePath("/admin/content/blog");
+  redirect(copy ? `/admin/content/blog/${copy}` : "/admin/content/blog");
+}
+
+/** Editor toolbar: upload an image and get its address. */
+export async function uploadPostImageAction(form: FormData): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  let me;
+  try {
+    me = await assertRole("editor");
+  } catch {
+    return { ok: false, error: "Not authorised." };
+  }
+  const file = form.get("image");
+  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Choose an image." };
+  if (file.size > MAX_COVER_BYTES) return { ok: false, error: "The image must be 8 MB or smaller." };
+  return saveBodyImage(Buffer.from(await file.arrayBuffer()), me.id);
 }
 
 export async function saveCareerAction(_: FormState, form: FormData): Promise<FormState> {

@@ -1,6 +1,8 @@
 import "server-only";
 import type { PoolConnection, RowDataPacket } from "@/lib/pg-compat";
 import { pool } from "./db";
+import { metresOffshore } from "./geo/coast";
+import { needsPinSql } from "./area-pin";
 
 /**
  * Location changes for projects. Rules (docs/DATA_SOURCES_POLICY.md):
@@ -15,6 +17,10 @@ export function assertInMmr(lat: number, lng: number) {
   if (!(lat >= MMR.lat[0] && lat <= MMR.lat[1] && lng >= MMR.lng[0] && lng <= MMR.lng[1])) {
     throw new Error("Location is outside the MMR area.");
   }
+  if (metresOffshore(lat, lng) > 200) throw new Error("This point is in the sea. Check the latitude and longitude.");
+  // 19.000000, 72.900000: a whole or tenth of a degree is a placeholder, not a position (a tenth is about 11 km).
+  const rounded = (v: number) => Math.abs(v * 10 - Math.round(v * 10)) < 1e-6;
+  if (rounded(lat) && rounded(lng)) throw new Error("This point is rounded to a tenth of a degree or more, so it is not a real position.");
 }
 
 async function writeLocation(
@@ -104,7 +110,7 @@ export async function bulkApprove(minScore: number, userId: number): Promise<{ a
   if (!(minScore >= 0.85 && minScore <= 1)) throw new Error("Bulk approval is limited to high-confidence candidates (score ≥ 0.85).");
   const [rows] = await pool().query<RowDataPacket[]>(
     `SELECT c.id FROM location_candidates c JOIN projects p ON p.id = c.project_id
-      WHERE c.status = 'pending' AND c.score >= ? AND p.location_status = 'pending'
+      WHERE c.status = 'pending' AND c.score >= ? AND ${needsPinSql()}
         AND (SELECT COUNT(*) FROM location_candidates c2 WHERE c2.project_id = c.project_id AND c2.status = 'pending') = 1`,
     [minScore],
   );

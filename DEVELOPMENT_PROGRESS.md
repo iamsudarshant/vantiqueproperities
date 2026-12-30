@@ -12,6 +12,18 @@
 | Owner points 1–4 (prices, staff-only login, possession, offline sync), website editing with MPIN, staff notes, optional server in the app | Built and tested; APK rebuilt; **awaiting owner review** | 2026-12-16 | See below |
 | Mumbai Property Exchange import (prices, pins, addresses, photos, floor plans, videos, documents, new projects) | Built and tested; collection running hourly (MPE rate limit) | 2026-12-17 | See below and [docs/MARKET_DATA.md](docs/MARKET_DATA.md) |
 
+## 2026-12-30: Full MahaRERA export import, blog upgrade, 12 posts
+
+- `npm run import:maharera-export` now reads all of `projects/extracted_data` (registrations as of 2026-12-24 and 21,200 detail files) and is safe to re-run. Local result: 2,424 new and 5,786 changed registrations, details for 20,253, projects with a location 1,503 → 8,845 of 25,098, 732 more in Location review.
+- `npm run locations:recover` (new; dry run unless `-- --publish`) finds more locations from the same files and OpenStreetMap: another registration of the same project or plot, the same promoter in the same village, a named street, or a geotag typed as degrees-minutes-seconds. Local result: 2,751 new locations and 23 wrong pins found (5 of them in the sea; 14 moved, 9 cleared). 11,956 of 25,098 located, 0 in the sea.
+- Owner decision 2026-12-30: the rest are placed at the middle of their PIN code or locality (`locations:recover -- --area`), labelled approximate. **25,018 of 25,098 are on the map**: 12,095 at the site or street, 12,923 area pins (±1.5-8 km); 80 have no usable PIN code. Rules: `src/lib/area-pin.ts`, docs/PINS.md. The map feed limit went from 20,000 to 50,000 pins.
+- Approving a candidate or placing a pin now refuses points in the sea and points rounded to a tenth of a degree (`src/lib/geo/coast.ts`, `assertInMmr`). The sea pins came from approving low-score candidates in Location review.
+- Geotags skipped: not filled in (0,0) or outside MMR 6,651; same placeholder point in several PIN codes or used by 5+ promoters 3,634; too far from the PIN code 836; imprecise 90. Existing locations were not moved.
+- Not imported on purpose: PAN, Aadhaar, phone, e-mail, home addresses, photos, account numbers, names of partners, individual landowners and complainants. Complaints and cases are `pending` review.
+- Data caveats for anyone doing statistics: MahaRERA's August 2026 order moved most ongoing projects by four months (120 to 122 days), and `total_units` is missing for most completed projects, so filtering on units overstates delays.
+- Blog: migration 005 (category, tags, search fields, featured, view count), Admin → Blog, topic filter, contents list, related posts, share links, tables and images in posts. 12 posts in `apps/web/content/blog`, published with `npm run blog:seed`.
+- Production still needs: deploy (runs migration 005), then the import and `blog:seed -- --publish` against the production database.
+
 ## 2026-12-17: Mumbai Property Exchange import (owner permission)
 
 ### Built

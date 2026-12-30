@@ -42,12 +42,21 @@ describe.skipIf(!TEST_URL)("bulk location review (integration)", () => {
       )).insertId;
       ids.push((await db.execute(
         "INSERT INTO location_candidates (project_id, lat, lng, method, score, source_id, source_ref) VALUES (?, ?, ?, 'osm_name_match', 0.90, ?, ?)",
-        [pid, 19.1 + i * 0.001, 72.9, src.id, `https://www.openstreetmap.org/way/${tag}`],
+        [pid, 19.1012 + i * 0.001, 72.9034, src.id, `https://www.openstreetmap.org/way/${tag}`],
       )).insertId);
     }
     return ids;
   };
   const count = async (sql: string, params: unknown[]) => Number((await db.query<{ n: number }>(sql, params))[0].n);
+
+  it("refuses points in the sea and rounded points", async () => {
+    const ids = await seed(3);
+    await db.execute("UPDATE location_candidates SET lat = 19.051026, lng = 72.493929 WHERE id = ?", [ids[0]]);
+    await db.execute("UPDATE location_candidates SET lat = 19, lng = 72.9 WHERE id = ?", [ids[1]]);
+    const r = await actions.bulkCandidatesAction({ mode: "ids", decision: "approve", ids });
+    expect(r).toMatchObject({ done: 1, failed: 2 });
+    expect(await count(`SELECT COUNT(*) n FROM projects p JOIN location_candidates c ON c.project_id = p.id WHERE c.id IN (${ids[0]},${ids[1]}) AND p.lat IS NOT NULL`, [])).toBe(0);
+  });
 
   it("approves 3 selected candidates: 3 per-item audit rows + 1 summary row", async () => {
     const ids = await seed(3);

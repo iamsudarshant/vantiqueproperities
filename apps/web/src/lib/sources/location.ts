@@ -18,6 +18,7 @@ import { pointInPolygon, type GeoJsonPolygonish } from "../geo/osm-match";
 import { bboxAround, haversineM, pointToLineM, type LngLat } from "./geo-math";
 import { LAYER_POI, locationFlags, POI_RADIUS_M, POI_STATUSES, poiName, type Area, type OsmPoi, type PoiType } from "./location-rules";
 import { inTransaction, logConflict, recordJob } from "./store";
+import { hasSitePinSql } from "../area-pin";
 
 export type LocatedRegistration = {
   reraId: string;
@@ -36,7 +37,7 @@ export async function listLocatedRegistrations(reraIds?: string[]): Promise<Loca
             pc.district_id pin_district_id, pa.name pin_district_name
        FROM rera_registrations r
        LEFT JOIN rera_project_details d ON d.rera_id = r.rera_id
-       LEFT JOIN projects p ON p.id = r.project_id AND p.location_status <> 'pending'
+       LEFT JOIN projects p ON p.id = r.project_id AND ${hasSitePinSql()}
        LEFT JOIN geo_areas da ON da.id = r.district_id
        LEFT JOIN pincodes pc ON pc.pincode = r.pincode
        LEFT JOIN geo_areas pa ON pa.id = pc.district_id
@@ -238,7 +239,7 @@ export async function locationCounts(): Promise<{ located: number; withContext: 
   const [[a], [b], [c]] = await Promise.all([
     query<{ n: number }>(
       `SELECT COUNT(*) n FROM rera_registrations r LEFT JOIN rera_project_details d ON d.rera_id = r.rera_id
-         LEFT JOIN projects p ON p.id = r.project_id AND p.location_status <> 'pending' WHERE d.latitude IS NOT NULL OR p.lat IS NOT NULL`,
+         LEFT JOIN projects p ON p.id = r.project_id AND ${hasSitePinSql()} WHERE d.latitude IS NOT NULL OR p.lat IS NOT NULL`,
     ),
     query<{ regs: number; n: number }>("SELECT COUNT(DISTINCT rera_id) regs, COUNT(*) n FROM location_context"),
     query<{ n: number }>("SELECT COUNT(*) n FROM ready_reckoner_rates"),

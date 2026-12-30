@@ -8,6 +8,7 @@ import { ADMIN_EDIT_SOURCE_TYPE, adminHoldsField, adminHoldsSection, docCategory
 export { docCategory, forumForCourt };
 import { MAHARERA_ASSESSMENT_LABEL, MAHARERA_ASSESSMENT_SHORT } from "./source-label";
 import { cleanText, distanceM, nameKey, normalizeIfsc, parseNumber, sameName, CIN_RE, LLPIN_RE } from "./normalize";
+import { hasSitePinSql, isAreaPin } from "../area-pin";
 
 /**
  * Stage 8 (application update): consolidated L1 values → L3 (rera_project_details, rera_buildings, rera_unit_types,
@@ -653,7 +654,7 @@ export async function findCentroid(conn: PoolConnection, c: Capture): Promise<{ 
     if (g) return { lat: Number(g.label_lat), lng: Number(g.label_lng), label: `${g.name} (pincode ${c.address.pincode})` };
     // Pincode centroid = median of the already verified / approved project pins in that pincode (needs ≥ 3).
     const [pts] = await conn.query<RowDataPacket[]>(
-      "SELECT lat, lng FROM projects WHERE pincode = ? AND location_status IN ('verified','geocoded') AND lat IS NOT NULL", [c.address.pincode],
+      `SELECT lat, lng FROM projects p WHERE pincode = ? AND ${hasSitePinSql()} AND lat IS NOT NULL`, [c.address.pincode],
     );
     if (pts.length >= 3) {
       const med = (xs: number[]) => {
@@ -685,8 +686,8 @@ async function mergeLocation(ctx: Ctx, projectId: number | null) {
   // A project that already has a map location (approved candidate, editor pin) is settled: no new candidate,
   // no new location-research row. Re-runs therefore never re-flag or duplicate reviewed locations.
   if (projectId) {
-    const [[p]] = await ctx.conn.query<RowDataPacket[]>("SELECT location_status FROM projects WHERE id = ?", [projectId]);
-    if (p && p.location_status !== "pending") {
+    const [[p]] = await ctx.conn.query<RowDataPacket[]>("SELECT location_status, location_accuracy_m FROM projects WHERE id = ?", [projectId]);
+    if (p && p.location_status !== "pending" && (p.location_status === "verified" || !isAreaPin(p.location_accuracy_m))) {
       ctx.report.location = { action: "exists", reason: `project already located (${p.location_status})` };
       return;
     }

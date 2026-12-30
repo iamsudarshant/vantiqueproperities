@@ -2,6 +2,7 @@ import "server-only";
 import type { ResultSetHeader, RowDataPacket } from "@/lib/pg-compat";
 import { hasRole, type Role, type SessionUser } from "./auth";
 import { pool, query } from "./db";
+import { isAreaPin } from "./area-pin";
 
 /**
  * Access policy for the project page (single policy module; docs/PRODUCTION_READY_PLAN.md F1, F2, F11).
@@ -276,7 +277,7 @@ export const STAFF_MAP_FULL_CAP = 1000;
  * pins), and the browser keeps them (Explorer: Cache Storage + ETag), so no viewport is needed. This replaces the
  * 2026-11-24 limit of 1,000 pins per viewport. Pins carry header fields only; cards stay capped (PUBLIC_MAP_FULL_CAP).
  */
-export const PUBLIC_MAP_SLIM_CAP = 20000;
+export const PUBLIC_MAP_SLIM_CAP = 50000;
 
 /** Is `page` beyond what this viewer may open? (public visitors only) */
 export function publicPageCapped(r: Pick<AccessResolver, "staff">, page: number): boolean {
@@ -386,7 +387,8 @@ export function redactCard<T extends CardLike>(c: T, a: PublicAccess): T {
     pincode: f.address ? c.pincode : null,
     lat: f.pin ? c.lat : null,
     lng: f.pin ? c.lng : null,
-    accuracyM: f.accuracy ? c.accuracyM : null,
+    // An area pin is never shown as if it were exact: whoever sees the pin also gets its "approximate" label.
+    accuracyM: f.accuracy || (f.pin && isAreaPin(c.accuracyM)) ? c.accuracyM : null,
   };
 }
 
@@ -410,7 +412,7 @@ export function redactMapProps<T extends MapPropsLike>(p: T, a: PublicAccess): T
     units: f.units ? p.units : null,
     ptype: f.type ? p.ptype : null,
     addr: f.address ? p.addr : null,
-    acc: f.accuracy ? p.acc : null,
+    acc: f.accuracy || (f.pin && isAreaPin(p.acc)) ? p.acc : null,
     ...(f.price ? {} : { priceMin: null, priceConf: "unavailable", priceMax: null, priceBasis: null, priceLabel: null, priceAsOf: null }),
     ...(f.media ? {} : { img: null, imgW: null, imgH: null, imgCredit: null }),
   };

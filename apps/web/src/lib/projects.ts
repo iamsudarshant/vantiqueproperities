@@ -9,6 +9,7 @@ import { developerInitials, resolveBadges } from "./map-badge";
 import type { PublicBasis } from "./market/best";
 import { priceLabel as marketPriceLabel } from "./market/sources";
 import { bboxAround } from "./sources/geo-math";
+import { hasSitePinSql, isAreaPin } from "./area-pin";
 
 export const PAGE_SIZE = 24;
 
@@ -146,12 +147,12 @@ export function buildWhere(f: Filters): Where {
 }
 
 /** The previous default order (also the fallback while migration 028 is not applied). */
-const RELEVANCE = "(p.location_status <> 'pending') DESC, (p.latest_completion >= CURDATE()) DESC, p.latest_completion IS NULL, p.latest_completion ASC, p.id";
+const RELEVANCE = `${hasSitePinSql()} DESC, (p.latest_completion >= CURDATE()) DESC, p.latest_completion IS NULL, p.latest_completion ASC, p.id`;
 
 const ORDER: Record<Filters["sort"], string> = {
   // Area first (owner request 2026-11-18: Malad, Kandivali, Goregaon, Jogeshwari, Andheri, Borivali; lib/area-rank),
   // then located first, then upcoming completions (soonest first), then overdue/unknown.
-  relevance: "COALESCE(p.area_rank, 99) ASC, (p.location_status <> 'pending') DESC, (p.latest_completion >= CURDATE()) DESC, p.latest_completion IS NULL, p.latest_completion ASC, p.id",
+  relevance: `COALESCE(p.area_rank, 99) ASC, ${RELEVANCE}`,
   completion_asc: "p.latest_completion IS NULL, p.latest_completion ASC, p.id",
   completion_desc: "p.latest_completion IS NULL, p.latest_completion DESC, p.id",
   units_desc: "p.total_units IS NULL, p.total_units DESC, p.id",
@@ -372,12 +373,15 @@ export type MapPinCollection = {
   features: Array<{ type: "Feature"; id: number; geometry: { type: "Point"; coordinates: [number, number] }; properties: MapPinProps }>;
 };
 
+/** Above every project we hold (25,098 on 2026-12-30), so no pin is dropped; one more than PUBLIC_MAP_SLIM_CAP (lib/access), so a cut can be reported. */
+const MAP_PINS_MAX = 50_001;
+
 /**
  * Slim pins for the main map (perf 2026-11-18): ~6x smaller than mapPoints, normally limited to the (padded)
  * viewport via `f.view`. Same filters, same badge rules.
  */
-export async function mapPins(f: Filters, limit = 20000): Promise<MapPinCollection> {
-  const cap = Math.max(1, Math.min(20000, Math.floor(limit)));
+export async function mapPins(f: Filters, limit = MAP_PINS_MAX): Promise<MapPinCollection> {
+  const cap = Math.max(1, Math.min(MAP_PINS_MAX, Math.floor(limit)));
   const w = buildWhere({ ...f, located: true });
   const rows = await query<{
     id: number; slug: string; name: string; status: string; developer: string | null; lat: string; lng: string; loc: string;
@@ -389,7 +393,7 @@ export async function mapPins(f: Filters, limit = 20000): Promise<MapPinCollecti
             (SELECT m.storage_key FROM media_assets m WHERE m.id = d.logo_asset_id AND m.asset_type = 'logo' AND ${APPROVED_MEDIA}) dev_logo
        FROM projects p ${w.joins}
        LEFT JOIN developer_groups g ON g.id = COALESCE(p.developer_group_id, d.group_id)
-      WHERE ${w.sql} ORDER BY ${cap < 20000 ? "COALESCE(p.area_rank, 99), " : ""}p.id LIMIT ?`,
+      WHERE ${w.sql} ORDER BY ${cap < MAP_PINS_MAX - 1 ? "COALESCE(p.area_rank, 99), " : ""}p.id LIMIT ?`,
     [...w.params, cap],
   );
   const { publicUrl } = await import("./storage");
@@ -759,7 +763,7 @@ function httpUrlOrNull(u: string | null): string | null {
 export async function getProject(slug: string, opts: { withNearby?: boolean } = {}): Promise<ProjectDetail | null> {
   const base = await loadProject(slug);
   if (!base) return null;
-  const nearby = opts.withNearby !== false && base.lat != null && base.lng != null ? await nearbyCached(base.lat, base.lng) : [];
+  const nearby = opts.withNearby !== false && base.lat != null && base.lng != null && !isAreaPin(base.locationAccuracyM) ? await nearbyCached(base.lat, base.lng) : [];
   return { ...base, nearby };
 }
 

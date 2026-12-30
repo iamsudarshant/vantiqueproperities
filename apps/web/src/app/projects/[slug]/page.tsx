@@ -65,6 +65,7 @@ import { publicBrandOfProject } from "@/lib/developer-directory";
 import { buildersOfProject } from "@/lib/builders";
 import { qaLabel } from "@/lib/qa-flags";
 import { optimizedSrc, optimizedSrcSet } from "@/lib/image-url";
+import { isAreaPin } from "@/lib/area-pin";
 
 export const dynamic = "force-dynamic";
 
@@ -324,7 +325,7 @@ export default async function ProjectPage({ params }: Props) {
   const jsonLd = projectJsonLd(facts, {
     team,
     locationPublic: geoPublic || addrPublic,
-    geo: geoPublic && p.lat != null && p.lng != null ? { lat: p.lat, lng: p.lng } : null,
+    geo: geoPublic && !isAreaPin(p.locationAccuracyM) && p.lat != null && p.lng != null ? { lat: p.lat, lng: p.lng } : null,
     street: addrPublic ? p.address : null,
     postalCode: addrPublic ? p.pincode : null,
   });

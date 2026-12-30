@@ -6,7 +6,8 @@
  *
  * Supported: # / ## / ### headings (shifted down one level: the page title is the only h1), paragraphs, line breaks
  * (two trailing spaces or a backslash), **bold**, *italic* / _italic_, `code`, [links](https://…), - / * / 1. lists,
- * > blockquotes, --- rules and ``` fenced code blocks.
+ * > blockquotes, --- rules, ``` fenced code blocks, | tables | with a |---| line, and images on a line of their own:
+ * ![description](/uploads/… "caption"). Image addresses must be https: or on this site.
  */
 
 export type Inline =
@@ -23,6 +24,8 @@ export type Block =
   | { type: "list"; ordered: boolean; items: Inline[][] }
   | { type: "quote"; blocks: Block[] }
   | { type: "code"; text: string }
+  | { type: "image"; src: string; alt: string; caption: string | null }
+  | { type: "table"; head: Inline[][]; rows: Inline[][][]; align: ("left" | "right" | "center")[] }
   | { type: "hr" };
 
 const MAX_INPUT = 200_000;
@@ -150,6 +153,30 @@ const RE_UL = /^\s{0,3}[-*+]\s+(.*)$/;
 const RE_OL = /^\s{0,3}\d{1,9}[.)]\s+(.*)$/;
 const RE_QUOTE = /^\s{0,3}>\s?(.*)$/;
 const RE_FENCE = /^\s{0,3}```/;
+const RE_IMAGE = /^\s{0,3}!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)\s*$/;
+const RE_TABLE_RULE = /^\s{0,3}\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+
+const isTable = (lines: string[], i: number) => lines[i].includes("|") && i + 1 < lines.length && lines[i + 1].includes("|") && RE_TABLE_RULE.test(lines[i + 1]);
+const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+
+/** Image address, or null when it must not be loaded. */
+export function safeImageSrc(raw: string): string | null {
+  const safe = safeHref(raw);
+  return safe && (safe.href.startsWith("/") || safe.href.startsWith("https:")) ? safe.href : null;
+}
+
+/** Anchor id of a heading ("What it costs" → "what-it-costs"). */
+export function headingId(children: Inline[]): string {
+  const t = (xs: Inline[]): string => xs.map((x) => (x.type === "br" ? " " : "text" in x ? x.text : t(x.children))).join("");
+  return t(children).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "section";
+}
+
+/** Second-level headings, for "In this article". */
+export function outline(src: string): { id: string; text: string }[] {
+  const t = (xs: Inline[]): string => xs.map((x) => (x.type === "br" ? " " : "text" in x ? x.text : t(x.children))).join("");
+  return parseMarkdown(src).flatMap((b) => (b.type === "heading" && b.level <= 3 ? [{ level: b.level, id: headingId(b.children), text: t(b.children) }] : []))
+    .filter((h, _, all) => h.level === Math.min(...all.map((x) => x.level))).map(({ id, text }) => ({ id, text }));
+}
 
 function parseLines(lines: string[], depth: number): Block[] {
   const blocks: Block[] = [];
@@ -169,6 +196,25 @@ function parseLines(lines: string[], depth: number): Block[] {
     if (h) {
       blocks.push({ type: "heading", level: Math.min(4, h[1].length + 1) as 2 | 3 | 4, children: parseInline(h[2]) });
       i++;
+      continue;
+    }
+    const img = line.match(RE_IMAGE);
+    if (img) {
+      const src = safeImageSrc(img[2]);
+      blocks.push(src ? { type: "image", src, alt: img[1].trim(), caption: img[3]?.trim() || null } : { type: "paragraph", children: [{ type: "text", text: img[1] }] });
+      i++;
+      continue;
+    }
+    if (isTable(lines, i)) {
+      const head = cells(line);
+      const align = cells(lines[i + 1]).map((c) => (/^:-+:$/.test(c) ? "center" : /-:$/.test(c) ? "right" : "left") as "left" | "right" | "center");
+      const rows: Inline[][][] = [];
+      i += 2;
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        const row = cells(lines[i++]);
+        rows.push(head.map((_, k) => parseInline(row[k] ?? "")));
+      }
+      blocks.push({ type: "table", head: head.map((c) => parseInline(c)), rows, align: head.map((_, k) => align[k] ?? "left") });
       continue;
     }
     if (RE_HR.test(line)) { blocks.push({ type: "hr" }); i++; continue; }
@@ -196,7 +242,7 @@ function parseLines(lines: string[], depth: number): Block[] {
     while (
       i < lines.length && lines[i].trim() &&
       !RE_HEADING.test(lines[i]) && !RE_HR.test(lines[i]) && !RE_QUOTE.test(lines[i]) && !RE_FENCE.test(lines[i]) &&
-      !RE_UL.test(lines[i]) && !RE_OL.test(lines[i])
+      !RE_UL.test(lines[i]) && !RE_OL.test(lines[i]) && !RE_IMAGE.test(lines[i]) && !(para.length > 0 && isTable(lines, i))
     ) para.push(lines[i++]);
     blocks.push({ type: "paragraph", children: parseInline(para.join("\n")) });
   }
@@ -212,7 +258,7 @@ export function parseMarkdown(src: string): Block[] {
 export function markdownToText(src: string): string {
   const inl = (xs: Inline[]): string => xs.map((x) => (x.type === "text" || x.type === "code" ? x.text : x.type === "br" ? " " : inl(x.children))).join("");
   const blk = (bs: Block[]): string[] =>
-    bs.flatMap((b) => (b.type === "heading" || b.type === "paragraph" ? [inl(b.children)] : b.type === "list" ? b.items.map(inl) : b.type === "quote" ? blk(b.blocks) : b.type === "code" ? [b.text] : []));
+    bs.flatMap((b) => (b.type === "heading" || b.type === "paragraph" ? [inl(b.children)] : b.type === "list" ? b.items.map(inl) : b.type === "quote" ? blk(b.blocks) : b.type === "table" ? [...b.head.map(inl), ...b.rows.flat().map(inl)] : b.type === "code" ? [b.text] : []));
   return blk(parseMarkdown(src)).join(" ").replace(/\s+/g, " ").trim();
 }
 

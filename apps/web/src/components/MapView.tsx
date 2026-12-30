@@ -637,12 +637,12 @@ function stackHtml(list: PointProps[], total: number): string {
       <a href="${href}" class="vp-stack-link" aria-label="View project: ${esc(p.name)}">View project</a>
     </li>`;
   }).join("");
-  const more = total > list.length ? `<p class="vp-stack-more">Showing ${list.length} of ${total}. Zoom in or use the list to see the rest.</p>` : "";
+  const more = total > list.length ? `<p class="vp-stack-more">Showing ${list.length} of ${total}. Search by name or use the project list to find the rest.</p>` : "";
   return `<div class="vp-card vp-stack">
     <p class="vp-stack-head" id="vp-stack-head">${total} projects at this location</p>
     <ul class="vp-stack-list" aria-labelledby="vp-stack-head">${rows}</ul>
     ${more}
-    <p class="vp-stack-note">${list.every((p) => p.loc === "verified") ? "Location verified" : "Location indicative (open data)"}: these projects share one map position.</p>
+    <p class="vp-stack-note">${list.every((p) => p.loc === "verified") ? "Location verified" : "Location indicative (open data)"}: these projects share one map position. Where the exact site is not known, the pin marks the middle of the PIN code or locality.</p>
   </div>`;
 }
 
@@ -1865,7 +1865,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(
               </li>
             </ul>
             <p className="mt-2 border-t border-line pt-2 text-xs text-ink-2">
-              Pins appear only for verified or reviewed (OpenStreetMap) locations. Projects with a pending location are listed, not pinned.
+              Pins use verified locations, or indicative ones from MahaRERA geotags and OpenStreetMap. Where the site is not known, the pin marks the middle of the PIN code or locality and is labelled approximate. Projects with a pending location are listed, not pinned.
             </p>
           </div>
           <button

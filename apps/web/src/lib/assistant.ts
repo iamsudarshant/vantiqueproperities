@@ -140,7 +140,7 @@ async function runTool(name: string, input: Record<string, unknown>, access?: Ac
           units: f.units ? p.totalUnits ?? "Unavailable" : L, address: f.address ? p.rawAddress ?? "Unavailable" : L,
           price: !f.price ? L : p.priceMin ? { from: formatInr(p.priceMin), to: p.priceMax ? formatInr(p.priceMax) : null, confidence: p.priceConfidence } : "Unavailable",
           configurations: !f.configurations ? L : p.configurations.map((c) => ({ label: c.label, carpet_sqft: [c.carpetMin, c.carpetMax], price: [formatInr(c.priceMin), formatInr(c.priceMax)], confidence: c.confidence, retrieved: c.retrievedAt.slice(0, 10) })),
-          location: p.locationStatus === "pending" ? "pending (no verified coordinates)" : p.locationStatus,
+          location: p.locationStatus === "pending" ? "pending (no verified coordinates)" : p.approximate ? `${p.locationStatus}; ${p.approximate}` : p.locationStatus,
           nearby_straight_line: !f.nearby ? L : p.nearby.map((n) => ({ name: n.name, type: n.label, status: n.status, metres: n.distanceM })),
           registrations: p.registrations.map((x) => ({
             rera_id: x.reraId, registered_name: x.registeredName, status: x.status, registered: f.registrationDates ? x.registrationDate : L,

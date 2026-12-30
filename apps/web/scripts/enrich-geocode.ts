@@ -16,6 +16,7 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { pool } from "../src/lib/db";
 import { buildGeocodeQuery, NominatimClient, scoreResults } from "../src/lib/enrich/geocode";
 import type { GeoJsonPolygonish } from "../src/lib/geo/osm-match";
+import { needsPinSql } from "../src/lib/area-pin";
 
 const CACHE = path.resolve(__dirname, "..", "..", "..", "data", "raw", "nominatim-geocode");
 
@@ -39,7 +40,7 @@ async function main() {
   // Pending projects with an address and no pending geocoder candidate yet; active projects first.
   const [projects] = await pool().query<RowDataPacket[]>(
     `SELECT p.id, p.name, p.address, p.pincode, p.district_id FROM projects p
-      WHERE p.location_status = 'pending' AND p.address IS NOT NULL AND TRIM(p.address) <> '' AND p.district_id IS NOT NULL
+      WHERE ${needsPinSql()} AND p.address IS NOT NULL AND TRIM(p.address) <> '' AND p.district_id IS NOT NULL
         AND NOT EXISTS (SELECT 1 FROM location_candidates c WHERE c.project_id = p.id AND c.method = 'geocoder' AND c.status = 'pending' AND c.source_id = ?)
       ORDER BY p.derived_status IN ('ongoing','ongoing_extended') DESC, p.id LIMIT ?`,
     [src.id, limit],

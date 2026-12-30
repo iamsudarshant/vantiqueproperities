@@ -29,6 +29,7 @@ import { OSM_FEATURES_FILE, GEOVERIFY_DIR } from "../src/lib/geoverify/paths";
 import { checkBoundary, guardNameMatch, PincodeIndex, verify, VERSION, type Observation, type SourceFamily, type Verified } from "../src/lib/geoverify/score";
 import { loadMatchContext, sourceId, toMatchInput, type PendingProject } from "../src/lib/pins/context";
 import { parseBuildings, type SparqlJson } from "../src/lib/pins/wikidata";
+import { needsPinSql } from "../src/lib/area-pin";
 
 const WIKIDATA_CACHE = path.resolve(process.cwd(), "..", "..", "data", "raw", "wikidata", "mmr-buildings.json");
 const SITE_OBS_FILE = path.join(GEOVERIFY_DIR, "site-observations.json");
@@ -80,7 +81,7 @@ async function main() {
   }
 
   const ctx = await loadMatchContext();
-  const [meta] = await pool().query<RowDataPacket[]>("SELECT id, total_units FROM projects WHERE location_status = 'pending'");
+  const [meta] = await pool().query<RowDataPacket[]>(`SELECT id, total_units FROM projects p WHERE ${needsPinSql()}`);
   const units = new Map(meta.map((r) => [Number(r.id), Number(r.total_units ?? 0)]));
   const rank = (p: PendingProject) => (p.derivedStatus === "ongoing" || p.derivedStatus === "ongoing_extended" ? 0 : p.derivedStatus === "completed" ? 1 : 2);
   let projects = ctx.projects
@@ -96,7 +97,7 @@ async function main() {
   const [pend] = await pool().query<RowDataPacket[]>(
     `SELECT c.id, c.project_id, c.lat, c.lng, c.score, c.method, c.source_ref, s.code
        FROM location_candidates c JOIN sources s ON s.id = c.source_id JOIN projects p ON p.id = c.project_id
-      WHERE c.status = 'pending' AND p.location_status = 'pending'`,
+      WHERE c.status = 'pending' AND ${needsPinSql()}`,
   );
   const pendingBy = new Map<number, RowDataPacket[]>();
   for (const r of pend) {

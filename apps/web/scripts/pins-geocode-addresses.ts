@@ -18,6 +18,7 @@ import { buildGeocodeQuery, NominatimClient, scoreResults } from "../src/lib/enr
 import type { GeoJsonPolygonish } from "../src/lib/geo/osm-match";
 import { sourceId } from "../src/lib/pins/context";
 import { writeCandidates, type PinCandidate } from "../src/lib/pins/write";
+import { needsPinSql } from "../src/lib/area-pin";
 
 const CACHE = path.resolve(__dirname, "..", "..", "..", "data", "raw", "nominatim-geocode");
 
@@ -37,7 +38,7 @@ async function main() {
             SUM(d.address_line IS NOT NULL AND TRIM(d.address_line) <> '') with_rera_address,
             SUM(p.derived_status IN ('ongoing','ongoing_extended') AND (TRIM(COALESCE(p.address,'')) <> '' OR TRIM(COALESCE(d.address_line,'')) <> '')) active_with_address
        FROM projects p LEFT JOIN rera_project_details d ON d.rera_id = p.seed_rera_id
-      WHERE p.location_status = 'pending'`,
+      WHERE ${needsPinSql()}`,
   );
   console.log(
     `Pending projects: ${counts.total}; with projects.address: ${Number(counts.with_project_address ?? 0)}; ` +
@@ -55,7 +56,7 @@ async function main() {
             COALESCE(NULLIF(TRIM(p.address), ''), NULLIF(TRIM(d.address_line), '')) address,
             IF(NULLIF(TRIM(p.address), '') IS NULL, 'rera_project_details.address_line', 'projects.address') address_field
        FROM projects p LEFT JOIN rera_project_details d ON d.rera_id = p.seed_rera_id
-      WHERE p.location_status = 'pending' AND p.district_id IS NOT NULL
+      WHERE ${needsPinSql()} AND p.district_id IS NOT NULL
         AND COALESCE(NULLIF(TRIM(p.address), ''), NULLIF(TRIM(d.address_line), '')) IS NOT NULL
         AND NOT EXISTS (SELECT 1 FROM location_candidates c WHERE c.project_id = p.id AND c.source_id = ? AND c.status = 'pending')
       ORDER BY p.derived_status IN ('ongoing','ongoing_extended') DESC, p.id`,

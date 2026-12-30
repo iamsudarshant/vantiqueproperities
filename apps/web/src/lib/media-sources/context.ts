@@ -3,6 +3,7 @@ import type { RowDataPacket } from "@/lib/pg-compat";
 import { pool } from "../db";
 import { parseOsmRef } from "./osm-tags";
 import type { MediaSource, ProjectCtx } from "./types";
+import { isAreaPin } from "../area-pin";
 
 /**
  * What we already hold that ties a project to an image source (read-only queries):
@@ -16,14 +17,14 @@ export async function loadProjects(ids: number[]): Promise<ProjectCtx[]> {
   if (!ids.length) return [];
   const db = pool();
   const [rows] = await db.query<RowDataPacket[]>(
-    "SELECT id, name, developer_id, lat, lng, location_status FROM projects WHERE id IN (?) ORDER BY id",
+    "SELECT id, name, developer_id, lat, lng, location_status, location_accuracy_m FROM projects WHERE id IN (?) ORDER BY id",
     [ids],
   );
   const map = new Map<number, ProjectCtx>();
   for (const r of rows) {
     map.set(Number(r.id), {
       id: Number(r.id), name: String(r.name), developerId: r.developer_id == null ? null : Number(r.developer_id),
-      lat: r.lat == null ? null : Number(r.lat), lng: r.lng == null ? null : Number(r.lng), locationStatus: String(r.location_status),
+      lat: r.lat == null ? null : Number(r.lat), lng: r.lng == null ? null : Number(r.lng), locationStatus: isAreaPin(r.location_accuracy_m) && r.location_status !== "verified" ? "pending" : String(r.location_status),
       pages: [], osm: [], wikidata: [], brochures: [], publicImages: 0,
     });
   }

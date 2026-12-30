@@ -119,3 +119,5 @@ export { GearSix } from "@phosphor-icons/react/dist/ssr";
 export { Desktop, Moon, Sun } from "@phosphor-icons/react/dist/ssr";
 export { Bug } from "@phosphor-icons/react/dist/ssr";
 export { Cookie } from "@phosphor-icons/react/dist/ssr";
+// Admin → Blog editor toolbar and the public share row.
+export { Image as ImageIcon, ListNumbers, Quotes, ShareNetwork, Table, TextB, TextHTwo, TextItalic } from "@phosphor-icons/react/dist/ssr";

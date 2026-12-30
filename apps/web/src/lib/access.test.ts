@@ -243,6 +243,13 @@ describe("cardFields", () => {
 });
 
 describe("redactCard / redactCards", () => {
+  it("an area pin keeps its accuracy for the public, so it is labelled approximate; a finer one stays hidden", () => {
+    expect(redactCard({ ...CARD, accuracyM: 2500 }, defaultAccess()).accuracyM).toBe(2500);
+    expect(redactMapProps({ ...PROPS, acc: 2500 }, defaultAccess()).acc).toBe(2500);
+    expect(redactMapProps({ ...PROPS, acc: 1000 }, defaultAccess()).acc).toBeNull();
+    const noPin = resolvePublicAccess(new Map([["lists.mapPins", false]]), new Map());
+    expect(redactCard({ ...CARD, accuracyM: 2500 }, noPin).accuracyM).toBeNull();
+  });
   it("default policy: street address, PIN code and accuracy are dropped; everything else stays", () => {
     const c = redactCard(CARD, defaultAccess());
     expect(c).toMatchObject({ address: null, pincode: null, accuracyM: null, totalUnits: 4371, completion: "2028-06-30", lat: 19.12, taluka: "Malad" });

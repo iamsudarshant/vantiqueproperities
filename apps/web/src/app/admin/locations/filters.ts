@@ -1,4 +1,5 @@
 import { Where, type FilterSpec, type ParsedFilters } from "@/lib/admin-filters";
+import { needsPinSql } from "@/lib/area-pin";
 
 /** Filters for the location-candidate queue: shared by the page and the bulk action so "all matching" means exactly this. */
 export const LOC_STATUSES = ["ongoing", "ongoing_extended", "completed", "lapsed", "deregistered", "abeyance", "unknown"] as const;
@@ -27,7 +28,7 @@ export function candidateWhere(f: ParsedFilters, opts: { approveAll?: boolean } 
   w.range("c.score", f.min, f.max);
   w.dateRange("c.created_at", f.from, f.to);
   if (opts.approveAll) {
-    w.add("p.location_status = 'pending'");
+    w.add(needsPinSql());
     w.add("(SELECT COUNT(*) FROM location_candidates c2 WHERE c2.project_id = c.project_id AND c2.status = 'pending') = 1");
   }
   return w;

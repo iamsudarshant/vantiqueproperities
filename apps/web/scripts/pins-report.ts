@@ -10,6 +10,7 @@
 import type { RowDataPacket } from "mysql2/promise";
 import { pool } from "../src/lib/db";
 import { pointInPolygon, type GeoJsonPolygonish } from "../src/lib/geo/osm-match";
+import { needsPinSql } from "../src/lib/area-pin";
 
 function arg(name: string): string | undefined {
   return process.argv.find((x) => x.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -41,7 +42,7 @@ async function main() {
   const ready = (m: number) =>
     q(
       `SELECT c.id, c.project_id, p.derived_status FROM location_candidates c JOIN projects p ON p.id = c.project_id
-        WHERE c.status = 'pending' AND c.score >= ? AND p.location_status = 'pending'
+        WHERE c.status = 'pending' AND c.score >= ? AND ${needsPinSql()}
           AND (SELECT COUNT(*) FROM location_candidates c2 WHERE c2.project_id = c.project_id AND c2.status = 'pending') = 1`,
       [m],
     );

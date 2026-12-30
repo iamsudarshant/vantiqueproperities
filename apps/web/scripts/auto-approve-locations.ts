@@ -13,6 +13,7 @@
 import type { RowDataPacket } from "../src/lib/pg-compat";
 import { pool } from "../src/lib/db";
 import { approveCandidate } from "../src/lib/locations";
+import { needsPinSql } from "../src/lib/area-pin";
 
 async function main() {
   const minArg = process.argv.find((a) => a.startsWith("--min="))?.slice(6);
@@ -31,12 +32,12 @@ async function main() {
   const [rows] = await pool().query<RowDataPacket[]>(
     `SELECT c.id, c.project_id, c.score, c.method, c.source_ref
        FROM location_candidates c JOIN projects p ON p.id = c.project_id
-      WHERE c.status = 'pending' AND c.score >= ? AND p.location_status = 'pending'
+      WHERE c.status = 'pending' AND c.score >= ? AND ${needsPinSql()}
         AND (SELECT COUNT(*) FROM location_candidates c2 WHERE c2.project_id = c.project_id AND c2.status = 'pending') = 1
       ORDER BY c.score DESC`,
     [min],
   );
-  console.log(`${rows.length} candidate(s) eligible (score >= ${min}, single pending candidate, project still pending).`);
+  console.log(`${rows.length} candidate(s) eligible (score >= ${min}, single pending candidate, project without its own pin).`);
   if (dry) return;
 
   let applied = 0, failed = 0;

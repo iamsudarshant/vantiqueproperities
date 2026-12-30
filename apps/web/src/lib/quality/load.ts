@@ -5,6 +5,7 @@
  */
 import { validate, type Issue, type RuleId, type RuleInput } from "./rules";
 import { computeScore, LITIGATION_SOURCES, type LitigationSource, type ScoreInput, type ScoreResult } from "./score";
+import { isAreaPin } from "../area-pin";
 
 export type QueryFn = <T>(sql: string, params?: unknown[]) => Promise<T[]>;
 
@@ -40,7 +41,7 @@ export async function loadQualityInputs(q: QueryFn, reraIds: string[]): Promise<
     `SELECT r.rera_id, r.project_id, r.developer_id, r.registered_name, r.promoter_name_raw, r.project_type, r.status,
             COALESCE(di.name, r.raw_district) district, COALESCE(t.name, r.raw_taluka) taluka, r.pincode,
             DATE_FORMAT(r.registration_date,'%Y-%m-%d') registration_date, DATE_FORMAT(r.original_completion,'%Y-%m-%d') original_completion,
-            DATE_FORMAT(r.proposed_completion,'%Y-%m-%d') proposed_completion, r.total_units, p.lat p_lat, p.lng p_lng, p.location_status
+            DATE_FORMAT(r.proposed_completion,'%Y-%m-%d') proposed_completion, r.total_units, p.lat p_lat, p.lng p_lng, p.location_status, p.location_accuracy_m p_acc
        FROM rera_registrations r
        LEFT JOIN geo_areas di ON di.id = r.district_id LEFT JOIN geo_areas t ON t.id = r.taluka_id
        LEFT JOIN projects p ON p.id = r.project_id
@@ -185,7 +186,7 @@ export async function loadQualityInputs(q: QueryFn, reraIds: string[]): Promise<
     const uRows = uBy.get(reraId) ?? [];
     const coordinates: RuleInput["coordinates"] = [];
     if (d && num(d.latitude) != null && num(d.longitude) != null) coordinates.push({ lat: num(d.latitude)!, lng: num(d.longitude)!, field: "rera_project_details.latitude/longitude" });
-    if (num(r.p_lat) != null && num(r.p_lng) != null && r.location_status !== "pending") coordinates.push({ lat: num(r.p_lat)!, lng: num(r.p_lng)!, field: "projects.lat/lng" });
+    if (num(r.p_lat) != null && num(r.p_lng) != null && r.location_status !== "pending" && !isAreaPin(num(r.p_acc))) coordinates.push({ lat: num(r.p_lat)!, lng: num(r.p_lng)!, field: "projects.lat/lng" });
 
     const rule: RuleInput = {
       reraId,

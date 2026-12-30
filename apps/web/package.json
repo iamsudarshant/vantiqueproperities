@@ -76,6 +76,8 @@
     "security:cleanup": "tsx --conditions=react-server --env-file=.env.local scripts/security-cleanup.ts",
     "jobs:run": "tsx --conditions=react-server --env-file=.env.local scripts/jobs.ts",
     "perf:vitals": "node scripts/perf/vitals.mjs",
+    "locations:recover": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/locations-recover.ts",
+    "blog:seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/blog-seed.ts",
     "import:maharera-export": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/import-maharera-export.ts"
   },
   "dependencies": {

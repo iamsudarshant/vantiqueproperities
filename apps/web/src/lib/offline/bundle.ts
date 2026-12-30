@@ -4,6 +4,7 @@ import { listContacts } from "../field/contacts";
 import { listProjectMedia } from "../field/media-store";
 import { getPossession } from "../field/possession";
 import { getProject, type ProjectDetail } from "../projects";
+import { isAreaPin } from "../area-pin";
 
 /**
  * Project data for the offline staff app (docs/OFFLINE_SYNC_API.md): the public-shape ProjectDetail plus a `staff`
@@ -71,7 +72,8 @@ export function offlineIndexRow(p: ProjectDetail, staff?: Pick<StaffBlock, "conf
   const asks = (staff?.configurations ?? []).map((c) => c.askingPrice).filter((v): v is number => v != null);
   return {
     id: p.id, s: p.slug, n: p.name, st: p.status, t: p.projectType, d: p.developer, di: p.district, ta: p.taluka,
-    pin: p.pincode, c: p.completion, u: p.totalUnits, ls: p.locationStatus, lat: p.lat, lng: p.lng, r: p.reraIds,
+    pin: p.pincode, c: p.completion, u: p.totalUnits, // An area pin has no label offline, so it is left out like a pending one.
+    ...(isAreaPin(p.locationAccuracyM) && p.locationStatus !== "verified" ? { ls: "pending" as const, lat: null, lng: null } : { ls: p.locationStatus, lat: p.lat, lng: p.lng }), r: p.reraIds,
     pm: p.priceMin, px: p.priceMax, pc: p.priceConfidence, a: p.address,
     img: cover !== undefined ? cover : p.media.find((m) => m.kind === "image")?.url ?? null,
     ini: p.badge.ini, logo: logo !== undefined ? logo : p.badge.logo,

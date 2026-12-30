@@ -17,7 +17,7 @@ Policy: `docs/DATA_SOURCES_POLICY.md` and `prompt/rera_enrichment_multi_agent_pr
 | Nominatim (OSM geocoder) | ODbL | `scripts/pins-geocode-addresses.ts` (reuses `src/lib/enrich/geocode.ts`) | `method='geocoder'`, source `nominatim` | Queries only projects that have an address (`projects.address` or `rera_project_details.address_line`). Never used as a name search. 1 request/s, `countrycodes=in`, cached in `data/raw/nominatim-geocode/`, at most 300 requests per run by default. Scores are capped at 0.80, so these are never bulk-approvable |
 | Official developer websites (approved in `/admin/enrichment`) | facts only | the existing enrich module (`npm run enrich:sites`) | schema.org `geo` facts become a `geocoder` candidate (score 0.60) when an editor approves the fact | Not re-implemented here |
 
-Not used: Google Maps/Search, Bing, listing portals (99acres, Housing, MagicBricks, NoBroker, SquareYards), MahaRERA private APIs. Pincode or locality centroids are never used as pins. Every candidate points at one named building or estate, or at a street-level-or-finer address result.
+Not used: Google Maps/Search, Bing, listing portals (99acres, Housing, MagicBricks, NoBroker, SquareYards), MahaRERA private APIs. Candidates never use pincode or locality centroids: each points at one named building or estate, or at a street-level-or-finer address result. Projects with no such location get an area pin (owner decision 2026-12-30, see "Area pins").
 
 ## Matching and scoring (`src/lib/geo/osm-match.ts`, shared by OSM and Wikidata)
 
@@ -82,6 +82,27 @@ Evidence stored in `evidence_json`:
 - `matcher` (`pins-v3`).
 
 **Re-runs.** These are idempotent, keyed by `(project_id, source_ref)`. Only pending candidates are refreshed. Reviewed ones (approved, rejected, superseded) are never changed. A complete OSM run deletes this source's stale pending candidates. The Wikidata run does the same. The Wikidata run also skips a pin that lies within 100 m of another source's pending pin for the same project, because a duplicate would block approval. A matcher run may emit two candidates for one project (two sites). That is intended: competing candidates are never auto-approved.
+
+## Recovering locations from the MahaRERA export (`locations:recover`)
+
+Run after `import:maharera-export`. Needs `data/raw/geoverify/osm-mmr-reference.json` (`npx tsx scripts/geo-reference-extract.ts`, reads the local OSM extract). No network.
+
+| Method | What it uses | Measured on projects with a good geotag | Stored accuracy |
+|---|---|---|---|
+| reading | geotag typed as degrees-minutes-seconds ("19.051026" = 19°05'10.26") or swapped, near its PIN code | not measured (few cases) | 150 m |
+| filed | filed geotag that the import skipped, near its PIN code or at the named village | not measured | 150-1000 m |
+| sibling | same project or same plot, already located | half within 13-31 m, 92-96% within 500 m | 150-300 m |
+| nearby | same promoter, village and PIN code | half within 88 m, 81% within 500 m | 500 m |
+| street | street named in the address (OSM) | half within about 220 m, 75-79% within 500 m | 500-1000 m |
+
+Anything over 250 m shows as "Location approximate". The run also moves or clears pins that cannot be right (in the sea, rounded, or far from the PIN code and the named village); verified pins are never touched. ### Area pins (`-- --area`)
+
+Owner decision 2026-12-30: projects whose site is not known are placed at the middle of their PIN code, or of their locality where the PIN code is wide.
+
+- The stored accuracy (1.5-8 km) is the distance that covers 80% of the known projects in that PIN code. It always shows as "Location approximate (± …)".
+- An area pin still counts as needing a pin (`src/lib/area-pin.ts`): it is in Admin → Location review → "Unpinned projects" as approximate, and any better location replaces it, including from the import and `locations:auto-approve`.
+- Area pins are not used for nearby distances, structured data (JSON-LD), PIN-code distance checks, street photos or the offline map.
+- To remove them all: clear projects whose current location provenance has a `source_ref` starting `recover:area:`.
 
 ## How to re-run
 
